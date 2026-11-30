@@ -38,12 +38,12 @@
       <GameId game="CK3TFE">k_comes_britanniae</GameId> <!--  -->
       <GameId game="CK3TFE">k_comes_galliae</GameId> <!--  -->
       <GameId game="CK3TFE">k_comes_illyrici</GameId> <!--  -->
-      <GameId game="IR_INV">9140</GameId> <!-- -->
-      <GameId game="IR_INV">9141</GameId> <!-- -->
-      <GameId game="IR_INV">9142</GameId> <!-- -->
-      <GameId game="IR_INV">9143</GameId> <!-- -->
-      <GameId game="IR_INV">9144</GameId> <!-- -->
-      <GameId game="IR_INV">9145</GameId> <!-- -->
+      <GameId game="IR_INV">9140</GameId> <!--  -->
+      <GameId game="IR_INV">9141</GameId> <!--  -->
+      <GameId game="IR_INV">9142</GameId> <!--  -->
+      <GameId game="IR_INV">9143</GameId> <!--  -->
+      <GameId game="IR_INV">9144</GameId> <!--  -->
+      <GameId game="IR_INV">9145</GameId> <!--  -->
       <GameId game="IR_TBA">6913</GameId> <!-- 6913 -->
       <GameId game="IR_TBA">6914</GameId> <!-- 6914 -->
       <GameId game="IR_TBA">6915</GameId> <!-- 6915 -->
@@ -3418,6 +3418,70 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
+    <Id>a_coruna</Id>
+    <WikidataId>Q8757</WikidataId>
+    <GameIds>
+      <GameId game="CK2">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK2HIP">b_corunya</GameId> <!-- Coruña -->
+      <GameId game="CK2RoI">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK3">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK3AEP">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK3CE">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK3CMH">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK3IBL">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="CK3MBP">b_corunna</GameId> <!-- A Coruña -->
+      <GameId game="CK3SoW">b_corunna</GameId> <!-- A Corunnã -->
+      <GameId game="HOI4" type="City" parent="171">758</GameId> <!-- La Coruña -->
+      <GameId game="HOI4MDM" type="City" parent="944">758</GameId> <!-- La Coruña -->
+      <GameId game="HOI4TGW" type="City" parent="171">758</GameId> <!-- La Coruña -->
+      <GameId game="IR_ABW">3179</GameId> <!-- A Coruna -->
+      <GameId game="Vic3" type="Hub">STATE_GALICIA_port</GameId> <!-- Corunna -->
+    </GameIds>
+    <Names>
+      <Name language="Arabic" value="Qarǧiṭaẗ" comment="found in 4118Htm" />
+      <Name language="Aragonese" value="Corunya" />
+      <Name language="Basque" value="Korunia" />
+      <Name language="Catalan" value="La Corunya" />
+      <Name language="Dalmatian_Medieval" value="La Koruna" />
+      <Name language="French_Old" value="La Corogne" />
+      <Name language="Galician" value="A Coruña" />
+      <Name language="Greek" value="Brigantion" />
+      <Name language="Iberian_Romance" value="Caronium" />
+      <Name language="Irish_Middle" value="an Choróin" comment="IDK if it is this old" />
+      <Name language="Irish" value="Cathair na Cruinne" />
+      <Name language="Latgalian" value="Akoruna" />
+      <Name language="Latin" value="Brigantium" adjective="Brigantianus" />
+      <Name language="Lithuanian" value="Korunja" />
+      <Name language="Nahuatl" value="In Coruña" />
+      <Name language="Occitan" value="La Coronha" />
+      <Name language="Portuguese_Old" value="Corunna" />
+      <Name language="Portuguese" value="A Corunha" />
+      <Name language="Spanish" value="La Coruña" />
+      <Name language="Tuscan_Medieval" value="La Corugna" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>a_coruna_county</Id>
+    <WikidataId>Q82119</WikidataId>
+    <GameIds>
+      <GameId game="CK2">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK2HIP">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK2RoI">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK3">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK3AEP">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK3CE">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK3SoW">c_coruna</GameId> <!-- Coruna -->
+      <GameId game="CK3TFE">c_coruna</GameId> <!-- Brigantium -->
+    </GameIds>
+    <FallbackLocations>
+      <LocationId>a_coruna</LocationId>
+    </FallbackLocations>
+    <Names>
+      <Name language="Arabic" value="Qarǧiṭaẗ" comment="found in 4118Htm" />
+      <Name language="Latin" value="Bricantia" adjective="Bricantianus" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>aachen_rhineland</Id>
     <GeoNamesId>3247449</GeoNamesId>
     <WikidataId>Q1017</WikidataId>
@@ -5792,6 +5856,23 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>adamstown_pitcairnislands</Id>
+    <WikidataId>Q48273</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">182</GameId> <!-- Adamstown -->
+    </GameIds>
+    <Names>
+      <Name language="Azeri" value="Adamstaun" />
+      <Name language="English_Old" value="Adamustūn" comment="Constructed" />
+      <Name language="English" value="Adamstown" />
+      <Name language="Esperanto" value="Adamstaŭno" />
+      <Name language="Latvian" value="Adamstauna" />
+      <Name language="Lithuanian" value="Adamstaunas" />
+      <Name language="Pitkern" value="Adamstaun" comment="Or Adamstoen" />
+      <Name language="Uzbek" value="Adamstaŭno" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>adana</Id>
     <WikidataId>Q38545</WikidataId>
     <GameIds>
@@ -6227,7 +6308,6 @@
       <GameId game="IR">7843</GameId> <!-- Adranon -->
       <GameId game="IR_ABW">1923</GameId> <!-- Adrano -->
       <GameId game="IR_AoE">7843</GameId> <!-- Adranon -->
-      <GameId game="IR_INV">7843</GameId> <!-- Adranon -->
       <GameId game="IR_TI">7843</GameId> <!-- Adranon -->
     </GameIds>
     <Names>
@@ -8737,6 +8817,19 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>ain_defla</Id>
+    <WikidataId>Q168846</WikidataId>
+    <GameIds>
+      <GameId game="CK2">b_aindefla</GameId> <!-- Aïn Defla -->
+      <GameId game="CK2RoI">b_aindefla</GameId> <!-- Aïn Defla -->
+      <GameId game="IR_ABW">887</GameId> <!-- Ain Defla -->
+    </GameIds>
+    <Names>
+      <Name language="Azeri" value="Əyn-Dəfla" />
+      <Name language="Kabyle" value="Ɛin Defla" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>ain_sefra</Id>
     <GeoNamesId>2507943</GeoNamesId>
     <WikidataId>Q2745712</WikidataId>
@@ -8858,6 +8951,21 @@
       <Name language="Chinese" value="Āyīnsà" />
       <Name language="French_Middle" value="Aïnse" />
       <Name language="Spanish" value="Aínsa" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>aire_sur_ladour</Id>
+    <WikidataId>Q408608</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">3531</GameId> <!-- Aire-sur-l'Adour -->
+    </GameIds>
+    <Names>
+      <Name language="French_Before1962" value="Aire" />
+      <Name language="French" value="Aire-sur-l'Adour" />
+      <Name language="Latin_Classical" value="Vicus Julii" />
+      <Name language="Latin" value="Aturum" />
+      <Name language="Occitan_Before1962" value="Aira" />
+      <Name language="Occitan" value="Aira d'Ador" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -10538,7 +10646,6 @@
     </GameIds>
     <Names>
       <Name language="Arabic" value="al-ʿUqayla" />
-      <Name language="Arabic" value="al-Aghāyilah" />
       <Name language="Azeri" value="Əl Ağeyla" />
       <Name language="Greek_Ancient" value="Automalax" />
       <Name language="Latin" value="Anabucis" />
@@ -13142,27 +13249,9 @@
       <GameId game="CK2">b_aleppo</GameId> <!-- Aleppo -->
       <GameId game="CK2HIP">b_aleppo</GameId> <!-- Halab -->
       <GameId game="CK2RoI">b_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK2RoI">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK2RoI">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3AEP">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3AEP">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3CE">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3CE">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3CMH">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3CMH">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3IBL">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3IBL">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3MBP">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3MBP">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3SoW">c_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3SoW">d_aleppo</GameId> <!-- Aleppo -->
       <GameId game="HOI4" type="City" parent="677">12473</GameId> <!-- Aleppo -->
-      <GameId game="HOI4" type="State">677</GameId> <!-- Aleppo -->
       <GameId game="HOI4MDM" type="City" parent="566">12473</GameId> <!-- Aleppo -->
       <GameId game="HOI4MDM" type="City" parent="566">12473</GameId> <!-- Halab -->
-      <GameId game="HOI4MDM" type="State">566</GameId> <!-- Aleppo -->
       <GameId game="HOI4TGW" type="City" parent="677">12473</GameId> <!-- Aleppo -->
       <GameId game="IR_ABW">3979</GameId> <!-- Aleppo -->
       <GameId game="Vic3" type="Hub">STATE_ALEPPO_city</GameId> <!-- Aleppo -->
@@ -13273,7 +13362,6 @@
       <GameId game="CK3MBP">d_aleppo</GameId> <!-- Aleppo -->
       <GameId game="CK3SoW">c_aleppo</GameId> <!-- Aleppo -->
       <GameId game="CK3SoW">d_aleppo</GameId> <!-- Aleppo -->
-      <GameId game="CK3TFE">c_aleppo</GameId> <!-- Aleppo -->
       <GameId game="HOI4" type="State">677</GameId> <!-- Aleppo -->
       <GameId game="HOI4MDM" type="State">566</GameId> <!-- Aleppo -->
       <GameId game="HOI4TGW" type="State">677</GameId> <!-- Aleppo -->
@@ -35948,6 +36036,7 @@
     <GameIds>
       <GameId game="CK2">b_bakhchisaray</GameId> <!-- Bakhchisaray -->
       <GameId game="CK2RoI">b_bakhchisaray</GameId> <!-- Bakhchisaray -->
+      <GameId game="IR_ABW">1643</GameId> <!-- Bakhchysarai -->
     </GameIds>
     <Names>
       <Name language="Asturian" value="Bajchisarái" />
@@ -43095,15 +43184,8 @@
     <GameIds>
       <GameId game="HOI4" type="City" parent="608">9843</GameId> <!-- Beijing -->
       <GameId game="HOI4" type="State">608</GameId> <!-- Beijing -->
-      <GameId game="CK3">b_hanbalik</GameId> <!-- Hanbalik -->
       <GameId game="CK3AEP">b_Beiping_Wangdu</GameId> <!-- Beiping -->
-      <GameId game="CK3AEP">b_hanbalik</GameId> <!-- Hanbalik -->
-      <GameId game="CK3CE">b_hanbalik</GameId> <!-- Hanbalik -->
-      <GameId game="CK3CMH">b_hanbalik</GameId> <!-- Hanbalik -->
-      <GameId game="CK3IBL">b_hanbalik</GameId> <!-- Hanbalik -->
       <GameId game="CK3MBP">b_beiping_wangdu_china</GameId> <!-- Beiping -->
-      <GameId game="CK3MBP">b_hanbalik</GameId> <!-- Hanbalik -->
-      <GameId game="CK3SoW">b_hanbalik</GameId> <!-- Hanbalik -->
       <GameId game="HOI4" type="City" parent="608">9843</GameId> <!-- Beiping -->
       <GameId game="HOI4" type="State">608</GameId> <!-- Beiping -->
       <GameId game="HOI4MDM" type="City" parent="547">11761</GameId> <!-- Beijing -->
@@ -43264,37 +43346,6 @@
     <Id>beirut</Id>
     <WikidataId>Q3820</WikidataId>
     <GameIds>
-      <GameId game="CK2">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK2">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK2HIP">b_beirut</GameId> <!-- Beyrouth -->
-      <GameId game="CK2HIP">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK2RoI">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK2RoI">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3AEP">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3AEP">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3CE">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3CE">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3CMH">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3CMH">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3IBL">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3IBL">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3MBP">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3MBP">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3SoW">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3SoW">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3TBA">c_beirut</GameId> <!-- Berot -->
-      <GameId game="CK3TFE">b_beirut</GameId> <!-- Beirut -->
-      <GameId game="CK3TFE">c_beirut</GameId> <!-- Beirut -->
-      <GameId game="HOI4" type="City" parent="553">792</GameId> <!-- Beirut -->
-      <GameId game="HOI4MDM" type="City" parent="202">792</GameId> <!-- Bayrūt -->
-      <GameId game="HOI4TGW" type="City" parent="553">792</GameId> <!-- Beirut -->
-      <GameId game="IR">748</GameId> <!-- Berytus -->
-      <GameId game="IR_AoE">748</GameId> <!-- Berytus -->
-      <GameId game="IR_INV">748</GameId> <!-- Berytus -->
-      <GameId game="IR_TI">748</GameId> <!-- Berytus -->
-      <GameId game="Vic3" type="Hub">STATE_LEBANON_city</GameId> <!-- Beirut -->
       <GameId game="CK2" defaultLanguage="Arabic">b_beirut</GameId> <!-- Beirut -->
       <GameId game="CK2" defaultLanguage="Arabic">c_beirut</GameId> <!-- Beirut -->
       <GameId game="CK2HIP" defaultLanguage="Arabic">b_beirut</GameId> <!-- Beyrouth -->
@@ -49731,7 +49782,6 @@
       <GameId game="CK3IBL">b_bijeljina</GameId> <!-- Bijeljina -->
       <GameId game="CK3MBP">b_bijeljina</GameId> <!-- Bijeljina -->
       <GameId game="CK3SoW">b_bijeljina</GameId> <!-- Bijeljina -->
-      <GameId game="CK3TFE">b_bijeljina</GameId> <!-- Bijeljina -->
       <GameId game="IR_ABW">3190</GameId> <!-- Bijeljina -->
     </GameIds>
     <Names>
@@ -66805,6 +66855,7 @@
       <GameId game="EU5" type="Location">camaguey</GameId> <!-- Camaguey -->
       <GameId game="HOI4MDM" type="City" parent="855">4476</GameId> <!-- Camagüey -->
       <GameId game="HOI4MDM" type="State">855</GameId> <!-- Camagüey -->
+      <GameId game="IR_ABW">4842</GameId> <!-- Camaguey -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Kāmāġwy" />
@@ -68528,7 +68579,7 @@
       <GameId game="CK3TFE">c_apulia</GameId> <!-- Canusium -->
       <GameId game="IR">39</GameId> <!-- Canusium -->
       <GameId game="IR_AoE">39</GameId> <!-- Canusium -->
-      <GameId game="IR_INV">39</GameId> <!-- Canusium -->
+      <GameId game="IR_INV">39</GameId> <!-- Cannae -->
       <GameId game="IR_TI">39</GameId> <!-- Canusium -->
     </GameIds>
     <Names>
@@ -92359,29 +92410,17 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>dardanelles</Id>
+    <Id>canakkale</Id>
     <WikidataId>Q199712</WikidataId>
     <GameIds>
-      <GameId game="CK3">c_helenopontus</GameId> <!-- Helenopontus -->
-      <GameId game="CK3AEP">c_helenopontus</GameId> <!-- Helenopontus -->
-      <GameId game="CK3ATHA">k_hellespontine_phrygia</GameId> <!-- Hellēspontos -->
-      <GameId game="CK3CE">c_helenopontus</GameId> <!-- Helenopontus -->
-      <GameId game="CK3CMH">c_helenopontus</GameId> <!-- Helenopontus -->
-      <GameId game="CK3IBL">c_helenopontus</GameId> <!-- Helenopontus -->
-      <GameId game="CK3SoW">c_helenopontus</GameId> <!-- Helenopontus -->
-      <GameId game="CK3TFE">d_armeniac</GameId> <!-- Helenopontus -->
-      <GameId game="CK3TFE">d_hellespontus</GameId> <!-- Hellespontus -->
-      <GameId game="IR">2618</GameId> <!-- Hellespontus -->
-      <GameId game="IR_AoE">2618</GameId> <!-- Hellespontus -->
-      <GameId game="IR_INV">2618</GameId> <!-- Hellespontus -->
-      <GameId game="IR_TI">2618</GameId> <!-- Hellespontus -->
+      <GameId game="IR_ABW">3460</GameId> <!-- Canakkale -->
       <GameId game="Vic3" type="Hub">STATE_AYDIN_port</GameId> <!-- Kale-i Sultaniye -->
     </GameIds>
     <Names>
       <Name language="Albanian" value="Çanakalaja" />
       <Name language="Azeri" value="Çanaqqala" />
       <Name language="Dutch" value="Dardanellen" />
-      <Name language="English" value="Dardanelles" adjective="Dardanellian" />
+      <Name language="English_Before1920" value="Dardanelles" adjective="Dardanellian" />
       <Name language="Greek_Ancient" value="Hellēspontos" />
       <Name language="Greek_Medieval" value="Hellēspontos" comment="Or Dardanéllia" />
       <Name language="Greek" value="Dardanéllia" />
@@ -92394,6 +92433,46 @@
       <Name language="Turkish_Old" value="Kale-i Sultaniye" />
       <Name language="Turkish" value="Çanakkale" />
       <Name language="Uzbek" value="Chanoqqalʼa" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>hellespontus</Id>
+    <WikidataId>Q3129863</WikidataId>
+    <GameIds>
+      <GameId game="CK3">c_helenopontus</GameId> <!-- Helenopontus -->
+      <GameId game="CK3AEP">c_helenopontus</GameId> <!-- Helenopontus -->
+      <GameId game="CK3ATHA">k_hellespontine_phrygia</GameId> <!-- Hellēspontos -->
+      <GameId game="CK3CE">c_helenopontus</GameId> <!-- Helenopontus -->
+      <GameId game="CK3CMH">c_helenopontus</GameId> <!-- Helenopontus -->
+      <GameId game="CK3IBL">c_helenopontus</GameId> <!-- Helenopontus -->
+      <GameId game="CK3SoW">c_helenopontus</GameId> <!-- Helenopontus -->
+      <GameId game="CK3TFE">d_armeniac</GameId> <!-- Helenopontus -->
+      <GameId game="CK3TFE">d_hellespontus</GameId> <!-- Hellespontus -->
+    </GameIds>
+    <Names>
+      <Name language="Greek_Ancient" value="Hellēspontos" />
+      <Name language="Greek_Medieval" value="Hellēspontos" comment="Or Dardanéllia" />
+      <Name language="Latin" value="Hellespontus" adjective="Hellespontensis" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>dardanelles</Id>
+    <WikidataId>Q6514</WikidataId>
+    <GameIds>
+      <GameId game="IR">2618</GameId> <!-- Hellespontus -->
+      <GameId game="IR_AoE">2618</GameId> <!-- Hellespontus -->
+      <GameId game="IR_INV">2618</GameId> <!-- Hellespontus -->
+      <GameId game="IR_TI">2618</GameId> <!-- Hellespontus -->
+    </GameIds>
+    <Names>
+      <Name language="Danish" value="Dardanellerne" />
+      <Name language="English" value="Dardanelles" />
+      <Name language="German" value="Dardanellen" />
+      <Name language="Greek_Ancient" value="Hellēspontos" />
+      <Name language="Greek_Medieval" value="Hellēspontos" comment="Or Dardanéllia" />
+      <Name language="Hungarian" value="Dardanellák" />
+      <Name language="Latin" value="Hellespontus" adjective="Hellespontensis" />
+      <Name language="Spanish" value="Dardanelos" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -106327,6 +106406,7 @@
       <GameId game="CK2HIP">b_lekef</GameId> <!-- Sicca Veneria -->
       <GameId game="CK2RoI">b_lekef</GameId> <!-- Le Kef -->
       <GameId game="IR">3234</GameId> <!-- Sicca Veneria -->
+      <GameId game="IR_ABW">365</GameId> <!-- El Kef -->
       <GameId game="IR_AoE">3234</GameId> <!-- Sicca Veneria -->
       <GameId game="IR_INV">3234</GameId> <!-- Sicca Veneria -->
       <GameId game="IR_TI">3234</GameId> <!-- Sicca Veneria -->
@@ -120810,17 +120890,9 @@
       <GameId game="CK3SoW">b_ganzhou</GameId> <!-- Ganzhou -->
       <GameId game="CK3SoW">c_ganzhou</GameId> <!-- Ganzhou -->
       <GameId game="CK3SoW">d_ganzhou</GameId> <!-- Ganzhou -->
-      <GameId game="CK3TFE">b_ganzhou</GameId> <!-- Ganzhou -->
-      <GameId game="CK3TFE">c_ganzhou</GameId> <!-- Ganzhou -->
-      <GameId game="CK3TFE">d_ganzhou</GameId> <!-- Ganzhou -->
-    </GameIds>
-    <Names>
-      <Name language="Chinese_Mandarin" value="Gānzhōu" />
-      <Name language="Chinese_Min_South" value="Kam-chiu" />
       <GameId game="HOI4" type="City" parent="600">7199</GameId> <!-- Ganzhou -->
       <GameId game="HOI4MDM" type="City" parent="562">9942</GameId> <!-- Ganzhou -->
       <GameId game="HOI4TGW" type="City" parent="600">7199</GameId> <!-- Ganzhou -->
-      <GameId game="IR_ABW">722</GameId> <!-- Ganzhou -->
       <GameId game="Vic3" type="Hub">STATE_JIANGXI_mine</GameId> <!-- Ganzhou -->
     </GameIds>
     <Names>
@@ -131429,28 +131501,17 @@
     <GameIds>
       <GameId game="CK2">b_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK2RoI">b_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3">d_guiyi</GameId> <!-- Guazhou -->
       <GameId game="CK2RoI">d_guiyi</GameId> <!-- Guiyi -->
       <GameId game="CK3AEP">b_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK3CE">c_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3CE">d_guiyi</GameId> <!-- Guazhou -->
       <GameId game="CK3AEP">c_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK3AEP">d_guiyi</GameId> <!-- Guazhou -->
-      <GameId game="CK3CMH">b_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3CMH">c_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3CMH">d_guiyi</GameId> <!-- Guazhou -->
-      <GameId game="CK3IBL">b_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3IBL">c_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3IBL">d_guiyi</GameId> <!-- Guazhou -->
       <GameId game="CK3MBP">b_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK3MBP">c_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK3MBP">d_guiyi</GameId> <!-- Guazhou -->
       <GameId game="CK3SoW">b_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK3SoW">c_guazhou</GameId> <!-- Guazhou -->
       <GameId game="CK3SoW">d_guiyi</GameId> <!-- Guazhou -->
-      <GameId game="CK3TFE">b_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3TFE">c_guazhou</GameId> <!-- Guazhou -->
-      <GameId game="CK3TFE">d_guiyi</GameId> <!-- Guazhou -->
     </GameIds>
     <Names>
       <Name language="Chinese_Before1913" value="Guāzhōu" />
@@ -131678,6 +131739,16 @@
       <Name language="Suebi_Medieval" value="Gotheim" />
       <Name language="Swedish_Old" value="Gudhem" />
       <Name language="Ukrainian" value="Hudkhiem" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>gueckedou</Id>
+    <WikidataId>Q740687</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">944</GameId> <!-- Gueckedou -->
+    </GameIds>
+    <Names>
+      <Name language="French" value="Guéckédou" comment="Or Guéckédougou, Gueckedou, Guékédou" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -132016,6 +132087,17 @@
       <Name language="Telugu" value="Guyiḍimākā" />
       <Name language="Thai" value="Gui Dì Maā Gaā" />
       <Name language="Ukrainian" value="Gidimaka" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>guigang</Id>
+    <WikidataId>Q571808</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">179</GameId> <!-- Guigang -->
+    </GameIds>
+    <Names>
+      <Name language="Vietnamese" value="Quý Cảng" />
+      <Name language="Zhuang" value="Gveigangj" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -151106,7 +151188,6 @@
       <GameId game="CK3IBL">b_baris</GameId> <!-- Baris -->
       <GameId game="CK3MBP">b_baris</GameId> <!-- Baris -->
       <GameId game="CK3SoW">b_baris</GameId> <!-- Baris -->
-      <GameId game="CK3TFE">b_baris</GameId> <!-- Baris -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Bārīs" />
@@ -163853,7 +163934,6 @@
       <GameId game="EU5" type="Location">karvuna</GameId> <!-- Karvuna -->
       <GameId game="IR">4249</GameId> <!-- Krounoi -->
       <GameId game="IR_AoE">4249</GameId> <!-- Krounoi -->
-      <GameId game="IR_INV">4249</GameId> <!-- Krounoi -->
       <GameId game="IR_TI">4249</GameId> <!-- Krounoi -->
     </GameIds>
     <Names>
@@ -169841,6 +169921,7 @@
     <WikidataId>Q41474</WikidataId>
     <GameIds>
       <GameId game="HOI4MDM" type="City" parent="866">379</GameId> <!-- Kingstown -->
+      <GameId game="IR_ABW">3453</GameId> <!-- Kingstown -->
       <GameId game="Vic3" type="Hub">STATE_WEST_INDIES_mine</GameId> <!-- Kingstown -->
     </GameIds>
     <Names>
@@ -169859,8 +169940,12 @@
       <Name language="Japanese" value="Kingusutaun" />
       <Name language="Latvian" value="Kingstauna" />
       <Name language="Lithuanian" value="Kingstaunas" />
+      <Name language="Livvi" value="Kingstaun" />
       <Name language="Marathi" value="Chiṅgasṭāun" />
       <Name language="Tamil" value="Kiṅcuṭavuṉ" />
+      <Name language="Uzbek" value="Kingstaun" />
+      <Name language="Vepsian" value="Kingstaun" />
+      <Name language="Zulu" value="i-Kingstown" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -170221,6 +170306,7 @@
       <GameId game="HOI4" type="City" parent="49">804</GameId> <!-- Kırıkkale -->
       <GameId game="HOI4MDM" type="City" parent="159">804</GameId> <!-- Kirikkale -->
       <GameId game="HOI4TGW" type="City" parent="49">804</GameId> <!-- Kırıkkale -->
+      <GameId game="IR_ABW">2025</GameId> <!-- Kirikkale -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Kīrkālī" />
@@ -177225,7 +177311,6 @@
       <GameId game="CK3IBL">b_krizevci</GameId> <!-- Krizevci -->
       <GameId game="CK3MBP">b_krizevci</GameId> <!-- Krizevci -->
       <GameId game="CK3SoW">b_krizevci</GameId> <!-- Krizevci -->
-      <GameId game="CK3TFE">b_krizevci</GameId> <!-- Krizevci -->
       <GameId game="IR_ABW">2422</GameId> <!-- Krizevci -->
     </GameIds>
     <Names>
@@ -179310,15 +179395,6 @@
   <LocationEntity>
     <Id>kutlovitsa</Id>
     <WikidataId>Q2016221</WikidataId>
-    <GameIds>
-      <GameId game="CK3">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3AEP">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3CE">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3CMH">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3IBL">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3MBP">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3SoW">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-    </GameIds>
     <Names>
       <Name language="Belarussian" value="Kutlovica" />
       <Name language="Bulgarian" value="Kutlovitsa" />
@@ -179342,7 +179418,6 @@
       <GameId game="CK3IBL">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
       <GameId game="CK3MBP">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
       <GameId game="CK3SoW">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
-      <GameId game="CK3TFE">b_kutlovitsa</GameId> <!-- Kutlovitsa -->
       <GameId game="IR_ABW">4572</GameId> <!-- Montana -->
     </GameIds>
     <Names>
@@ -185765,6 +185840,7 @@
       <GameId game="CK3MBP">c_laval</GameId> <!-- Laval -->
       <GameId game="CK3SoW">b_laval</GameId> <!-- Laval -->
       <GameId game="CK3TFE">b_laval</GameId> <!-- Laval -->
+      <GameId game="IR_ABW">3315</GameId> <!-- Laval -->
       <GameId game="Vic3" type="Hub">STATE_MAINE_ANJOU_mine</GameId> <!-- Laval -->
     </GameIds>
     <Names>
@@ -208281,7 +208357,7 @@
   </LocationEntity>
   <LocationEntity>
     <Id>mayenne</Id>
-    <WikidataId>Q12620</WikidataId>
+    <WikidataId>Q213513</WikidataId>
     <GameIds>
       <GameId game="CK2">b_mayenne</GameId> <!-- Mayenne -->
       <GameId game="CK2HIP">b_mayenne</GameId> <!-- Mayenne -->
@@ -208294,6 +208370,7 @@
       <GameId game="CK3MBP">b_mayenne</GameId> <!-- Mayenne -->
       <GameId game="CK3SoW">b_mayenne</GameId> <!-- Mayenne -->
       <GameId game="CK3TFE">b_mayenne</GameId> <!-- Mayenne -->
+      <GameId game="IR_ABW">3404</GameId> <!-- Mayenne -->
     </GameIds>
     <Names>
       <Name language="Armenian" value="Mayen" />
@@ -214428,6 +214505,7 @@
       <GameId game="CK3SoW">c_millau</GameId> <!-- Millau -->
       <GameId game="CK3TFE" defaultLanguage="Gaulish">b_millau</GameId> <!-- Condatomagus -->
       <GameId game="CK3TFE" defaultLanguage="Gaulish">c_millau</GameId> <!-- Condatomagus -->
+      <GameId game="IR_ABW">3301</GameId> <!-- Millau -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Mīlū" />
@@ -229961,6 +230039,7 @@
       <GameId game="CK3SoW">b_neubrandenburg</GameId> <!-- Neubrandenburg -->
       <GameId game="CK3TFE">b_neubrandenburg</GameId> <!-- Neubrandenburg -->
       <GameId game="EU4" type="Province">4749</GameId> <!-- Neubrandenburg -->
+      <GameId game="IR_ABW">4433</GameId> <!-- Neubrandenburg -->
       <GameId game="Vic3" type="Hub">STATE_MECKLENBURG_farm</GameId> <!-- Neubrandenburg -->
     </GameIds>
     <Names>
@@ -230047,6 +230126,7 @@
       <GameId game="CK3MBP">b_neumunster</GameId> <!-- Neumünster -->
       <GameId game="CK3SoW">b_neumunster</GameId> <!-- Neumünster -->
       <GameId game="CK3TFE">b_neumunster</GameId> <!-- Neumunster -->
+      <GameId game="IR_ABW">2807</GameId> <!-- Neumunster -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Nwymūnstr" />
@@ -233335,7 +233415,6 @@
       <GameId game="CK3IBL">b_nizhny_novgorod</GameId> <!-- $c_nizhny_novgorod$ -->
       <GameId game="CK3MBP">b_nizhny_novgorod</GameId> <!-- $c_nizhny_novgorod$ -->
       <GameId game="CK3SoW">b_nizhny_novgorod</GameId> <!-- $c_nizhny_novgorod$ -->
-      <GameId game="CK3TFE">b_nizhny_novgorod</GameId> <!-- $c_nizhny_novgorod$ -->
       <GameId game="HOI4MDM" type="City" parent="660">11375</GameId> <!-- Nizhny Novgorod -->
       <GameId game="IR_ABW">4297</GameId> <!-- Nizhniy Novgorod -->
       <GameId game="CK3SoW">c_nizhny_novgorod</GameId> <!-- Obran Osh -->
@@ -239273,6 +239352,7 @@
     <WikidataId>Q34863</WikidataId>
     <GameIds>
       <GameId game="HOI4MDM" type="City" parent="799">5103</GameId> <!-- Oklahoma City -->
+      <GameId game="IR_ABW">111</GameId> <!-- Oklahoma City -->
       <GameId game="Vic3" type="Hub">STATE_OKLAHOMA_farm</GameId> <!-- Oklahoma City -->
     </GameIds>
     <FallbackLocations>
@@ -240615,15 +240695,15 @@
   <LocationEntity>
     <Id>onega_peninsula</Id>
     <WikidataId>Q1316284</WikidataId>
-    <FallbackLocations>
-      <LocationId>onega</LocationId>
-    </FallbackLocations>
     <GameIds>
       <GameId game="CK2">b_onega_peninsula</GameId> <!-- Onega -->
       <GameId game="CK2">c_onega_peninsula</GameId> <!-- Onega -->
       <GameId game="CK2RoI">b_onega_peninsula</GameId> <!-- Onega -->
       <GameId game="CK2RoI">c_onega_peninsula</GameId> <!-- Onega -->
     </GameIds>
+    <FallbackLocations>
+      <LocationId>onega</LocationId>
+    </FallbackLocations>
     <Names>
       <Name language="Azeri" value="Oneqa Yarımadası" />
       <Name language="Cebuano" value="Onezhskiy Poluostrov" />
@@ -240929,6 +241009,7 @@
       <GameId game="CK3MBP">b_opoczno</GameId> <!-- Opoczno -->
       <GameId game="CK3SoW">b_opoczno</GameId> <!-- Opoczno -->
       <GameId game="CK3TFE">b_opoczno</GameId> <!-- Opoczno -->
+      <GameId game="IR_ABW">3725</GameId> <!-- Opoczno -->
     </GameIds>
     <Names>
       <Name language="Belarussian" value="Apočna" />
@@ -241332,7 +241413,6 @@
       <GameId game="CK3IBL">b_oranienburg</GameId> <!-- Oranienburg -->
       <GameId game="CK3MBP">b_oranienburg</GameId> <!-- Oranienburg -->
       <GameId game="CK3SoW">b_oranienburg</GameId> <!-- Oranienburg -->
-      <GameId game="CK3TFE">b_oranienburg</GameId> <!-- Oranienburg -->
       <GameId game="IR_ABW">3185</GameId> <!-- Oranienburg -->
     </GameIds>
     <Names>
@@ -242385,6 +242465,7 @@
     <Id>ormond_by_the_sea</Id>
     <WikidataId>Q2307186</WikidataId>
     <GameIds>
+      <GameId game="IR_ABW">4970</GameId> <!-- Ormond-by-the-Sea -->
     </GameIds>
     <Names>
       <Name language="English" value="Ormond-by-the-Sea" />
@@ -249042,16 +249123,6 @@
   <LocationEntity>
     <Id>pavlovo___common</Id>
     <WikidataId>Q1231652</WikidataId>
-    <GameIds>
-      <GameId game="CK2HIP">b_pavlovomorom</GameId> <!-- Pavlovo -->
-      <GameId game="CK3">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3AEP">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3CE">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3CMH">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3IBL">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3MBP">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3SoW">b_pavlovo</GameId> <!-- Pavlovo -->
-    </GameIds>
     <Names>
       <Name language="Bulgarian" value="Pavlovo" />
       <Name language="Finnish" value="Paulova" />
@@ -249092,7 +249163,6 @@
       <GameId game="CK3IBL">b_pavlovo</GameId> <!-- Pavlovo -->
       <GameId game="CK3MBP">b_pavlovo</GameId> <!-- Pavlovo -->
       <GameId game="CK3SoW">b_pavlovo</GameId> <!-- Pavlovo -->
-      <GameId game="CK3TFE">b_pavlovo</GameId> <!-- Pavlovo -->
       <GameId game="HOI4MDM" type="City" parent="660">6299</GameId> <!-- Pavlovo -->
       <GameId game="IR_ABW">3603</GameId> <!-- Pavlovo -->
     </GameIds>
@@ -252316,6 +252386,8 @@
       <GameId game="HOI4" type="City" parent="216">11159</GameId> <!-- Petrozavodsk -->
       <GameId game="HOI4MDM" type="City" parent="1128">11159</GameId> <!-- Petrozavodsk -->
       <GameId game="HOI4TGW" type="City" parent="216">11159</GameId> <!-- Petrozavodsk -->
+      <GameId game="IR_ABW">2540</GameId> <!-- Petrozavodsk -->
+      <GameId game="IR_ABW">3565</GameId> <!-- Petrozavodsk -->
       <GameId game="Vic3" type="Hub">STATE_EAST_KARELIA_city</GameId> <!-- Petrozavodsk -->
     </GameIds>
     <Names>
@@ -252331,11 +252403,13 @@
       <Name language="Greek" value="Petrozabóntsk" />
       <Name language="Gujarati" value="Peṭrozavoḍska" />
       <Name language="Hungarian" value="Petrozavodszk" adjective="Petrozavodszki" />
+      <Name language="Karelian" value="Petrouskoi" />
       <Name language="Korean" value="Peteurojabocheukeu" />
       <Name language="Latin" value="Petri Fabrica" />
       <Name language="Latvian" value="Petrozavodska" />
       <Name language="Lithuanian" value="Petrozavodskas" />
       <Name language="Livvi" value="Petroskoi" />
+      <Name language="Ludic" value="Petrouskoi" />
       <Name language="Marathi" value="Petrojhevodsk" />
       <Name language="Mongol" value="Pyetrozavodsk" />
       <Name language="Polish" value="Pietrozawodsk" />
@@ -253064,9 +253138,6 @@
   <LocationEntity>
     <Id>phoenice_libanensis</Id>
     <WikidataId>Q11921789</WikidataId>
-    <GameIds>
-      <GameId game="CK3TFE">d_palmyra</GameId> <!-- Phoenice Libanensis -->
-    </GameIds>
     <Names>
       <Name language="Arabic" value="Fīnīqiyā al-Libanāniyyah" />
       <Name language="Catalan" value="Fenícia Libanesa" />
@@ -253080,9 +253151,6 @@
   <LocationEntity>
     <Id>phoenicia</Id>
     <WikidataId>Q41642</WikidataId>
-    <GameIds>
-      <GameId game="CK3TFE">d_lebanon</GameId> <!-- Phoenice -->
-    </GameIds>
     <Names>
       <Name language="Afrikaans" value="Fenisië" />
       <Name language="Albanian" value="Fenikasit" />
@@ -253876,7 +253944,6 @@
       <GameId game="CK3IBL">b_pikalyovo</GameId> <!-- Pikalyovo -->
       <GameId game="CK3MBP">b_pikalyovo</GameId> <!-- Pikalyovo -->
       <GameId game="CK3SoW">b_pikalyovo</GameId> <!-- Pikalyovo -->
-      <GameId game="CK3TFE">b_pikalyovo</GameId> <!-- Pikalyovo -->
       <GameId game="IR_ABW">4641</GameId> <!-- Pikalevo -->
     </GameIds>
     <Names>
@@ -256142,7 +256209,6 @@
       <GameId game="CK3IBL">b_podporozhye</GameId> <!-- Podporozhye -->
       <GameId game="CK3MBP">b_podporozhye</GameId> <!-- Podporozhye -->
       <GameId game="CK3SoW">b_podporozhye</GameId> <!-- Podporozhye -->
-      <GameId game="CK3TFE">b_podporozhye</GameId> <!-- Podporozhye -->
       <GameId game="IR_ABW">879</GameId> <!-- Podporozhye -->
     </GameIds>
     <Names>
@@ -260988,8 +261054,6 @@
       <GameId game="CK3MBP">c_kakisalmi</GameId> <!-- Käkisalmi -->
       <GameId game="CK3SoW">b_kakisalmi</GameId> <!-- Kakisalmi -->
       <GameId game="CK3SoW">c_kakisalmi</GameId> <!-- Kakisalmi -->
-      <GameId game="CK3TFE">b_kakisalmi</GameId> <!-- Kakisalmi -->
-      <GameId game="CK3TFE">c_kakisalmi</GameId> <!-- Käkisalmi -->
       <GameId game="IR_ABW">4029</GameId> <!-- Priozersk -->
     </GameIds>
     <Names>
@@ -281513,7 +281577,6 @@
       <GameId game="CK3IBL">b_salacgriva</GameId> <!-- Salatsi -->
       <GameId game="CK3MBP">b_salacgriva</GameId> <!-- Salacgrīva -->
       <GameId game="CK3SoW">b_salacgriva</GameId> <!-- Salatsi -->
-      <GameId game="CK3TFE">b_salacgriva</GameId> <!-- Salatsi -->
       <GameId game="IR_ABW">5614</GameId> <!-- Salacgriva -->
     </GameIds>
     <Names>
@@ -299947,7 +300010,6 @@
       <GameId game="CK3TFE">b_siponto</GameId> <!-- Sipontum -->
       <GameId game="IR">38</GameId> <!-- Sipontum -->
       <GameId game="IR_AoE">38</GameId> <!-- Sipontum -->
-      <GameId game="IR_INV">38</GameId> <!-- Sipontum -->
       <GameId game="IR_TI">38</GameId> <!-- Sipontum -->
     </GameIds>
     <Names>
@@ -300118,7 +300180,6 @@
       <GameId game="CK3IBL">b_sisak</GameId> <!-- Sisak -->
       <GameId game="CK3MBP">b_sisak</GameId> <!-- Sisak -->
       <GameId game="CK3SoW">b_sisak</GameId> <!-- Sisak -->
-      <GameId game="CK3TFE">b_sisak</GameId> <!-- Siscia -->
       <GameId game="IR_ABW">4871</GameId> <!-- Sisak -->
       <GameId game="Vic3" type="Hub">STATE_CROATIA_farm</GameId> <!-- Sisak -->
     </GameIds>
@@ -308690,6 +308751,17 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>streaky_bay</Id>
+    <WikidataId>Q918732</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">5543</GameId> <!-- Streaky Bay -->
+    </GameIds>
+    <Names>
+      <Name language="English_Before1940" value="Flinders" />
+      <Name language="English" value="Streaky Bay" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>strehaia</Id>
     <WikidataId>Q777619</WikidataId>
     <GameIds>
@@ -309119,7 +309191,7 @@
       <GameId game="CK3ATHA">b_stymphalos_mantineia</GameId> <!-- Stýmphalos -->
       <GameId game="IR">448</GameId> <!-- Stymphalia -->
       <GameId game="IR_AoE">448</GameId> <!-- Stymphalia -->
-      <GameId game="IR_INV">448</GameId> <!-- Stymphalia -->
+      <GameId game="IR_INV">448</GameId> <!-- Stymphalos -->
       <GameId game="IR_TI">448</GameId> <!-- Stymphalia -->
     </GameIds>
     <Names>
@@ -309677,6 +309749,17 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>suhescun</Id>
+    <WikidataId>Q385408</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">2904</GameId> <!-- Suhescun -->
+    </GameIds>
+    <Names>
+      <Name language="Basque" value="Suhuskune" />
+      <Name language="French" value="Suhescun" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>suhut</Id>
     <GeoNamesId>300273</GeoNamesId>
     <WikidataId>Q1947545</WikidataId>
@@ -309836,6 +309919,17 @@
       <Name language="Vepsian" value="Suhum" />
       <Name language="Volapuk" value="Akva" />
       <Name language="Welsh" value="Aqua" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>sulaiman_range</Id>
+    <WikidataId>Q784189</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">5690</GameId> <!-- Suleiman Range -->
+    </GameIds>
+    <Names>
+      <Name language="English" value="Sulaiman Range" />
+      <Name language="Ladin" value="Crëps de Sulaiman" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -311760,6 +311854,32 @@
       <Name language="Russian" value="Sverg" />
       <Name language="Swedish" value="Sveg" />
       <Name language="Ukrainian" value="Sveh" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>svencionys</Id>
+    <WikidataId>Q137863</WikidataId>
+    <GameIds>
+      <GameId game="CK2">b_svencionys</GameId> <!-- Svencionys -->
+      <GameId game="CK2HIP">b_svencionys</GameId> <!-- Svencionys -->
+      <GameId game="CK2RoI">b_svencionys</GameId> <!-- Svencionys -->
+      <GameId game="CK3MBP">b_svencionys</GameId> <!-- Švenčionys -->
+      <GameId game="IR_ABW">3252</GameId> <!-- Svencionys -->
+      <GameId game="Vic3" type="Hub">STATE_VILNIUS_wood</GameId> <!-- Švenčionys -->
+    </GameIds>
+    <Names>
+      <Name language="Belarussian" value="Svianciany" />
+      <Name language="Czech" value="Svíczany" />
+      <Name language="Dutch_Middle" value="Swenziany" />
+      <Name language="German" value="Swenziany" adjective="Swenzianyisch" comment="Or Schwintzen" />
+      <Name language="Latvian" value="Švenčoņi" />
+      <Name language="Lithuanian" value="Švenčionys" />
+      <Name language="Polish" value="Święciany" />
+      <Name language="Russian" value="Sventiany" />
+      <Name language="Samogitian" value="Švėnčiuonē" />
+      <Name language="Slovak" value="Svíczany" />
+      <Name language="Sorbian" value="Swieciany" />
+      <Name language="Yiddish" value="Svintsyán" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -315686,6 +315806,52 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>taizz</Id>
+    <WikidataId>Q466216</WikidataId>
+    <GameIds>
+      <GameId game="CK2">b_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2">c_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2">d_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2HIP">b_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2HIP">c_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2RoI">b_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2RoI">c_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK2RoI">d_taizz</GameId> <!-- Taizz -->
+      <GameId game="CK3">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3AEP">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3AEP">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3AEP">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3CE">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3CE">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3CE">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3CMH">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3CMH">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3CMH">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3IBL">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3IBL">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3IBL">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3MBP">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3MBP">c_taizz</GameId> <!-- Taʿizz -->
+      <GameId game="CK3MBP">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3SoW">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3SoW">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3SoW">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3TFE">b_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3TFE">c_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="CK3TFE">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="HOI4" type="City" parent="293">10752</GameId> <!-- Taizz -->
+      <GameId game="HOI4MDM" type="City" parent="197">10752</GameId> <!-- Ta'izz -->
+      <GameId game="HOI4TGW" type="City" parent="293">10752</GameId> <!-- Taizz -->
+      <GameId game="IR_ABW">794</GameId> <!-- Ta`izz -->
+      <GameId game="Vic3" type="Hub">STATE_YEMEN_wood</GameId> <!-- Taizz -->
+    </GameIds>
+    <Names>
+      <Name language="Arabic" value="Taʿizz" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>tajikistan</Id>
     <WikidataId>Q863</WikidataId>
     <GameIds>
@@ -316474,6 +316640,21 @@
       <Name language="Wolof" value="Talin" />
       <Name language="Yiddish" value="Revl" />
       <Name language="Zazaki_Dimli" value="Talin" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>tamale_ghana</Id>
+    <WikidataId>Q217040</WikidataId>
+    <GameIds>
+      <GameId game="CK3CMH">b_tamale</GameId> <!-- Tamale -->
+      <GameId game="CK3IBL">b_tamale</GameId> <!-- Tamale -->
+      <GameId game="HOI4MDM" type="City" parent="348">8039</GameId> <!-- Tamale -->
+      <GameId game="IR_ABW">323</GameId> <!-- Tamale -->
+      <GameId game="Vic3" type="Hub">STATE_GOLD_COAST_mine</GameId> <!-- Tamale -->
+    </GameIds>
+    <Names>
+      <Name language="Dagbani" value="Tamali" />
+      <Name language="Lithuanian" value="Tamalė" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -324459,7 +324640,6 @@
       <GameId game="CK3SoW">k_tahert</GameId> <!-- Tahert -->
       <GameId game="CK3TFE">b_tahart</GameId> <!-- Tahart -->
       <GameId game="CK3TFE">c_tahert</GameId> <!-- Tahert -->
-      <GameId game="CK3TFE">d_tahert</GameId> <!-- Tahert -->
       <GameId game="CK3TFE">k_tahert</GameId> <!-- Caesarensis -->
       <GameId game="HOI4MDM" type="City" parent="383">12020</GameId> <!-- Tiaret -->
       <GameId game="IR_ABW">4149</GameId> <!-- Tiaret -->
@@ -331103,6 +331283,7 @@
       <GameId game="CK3TFE">b_trenscen</GameId> <!-- Trenčín -->
       <GameId game="CK3TFE">c_trenscen</GameId> <!-- Trenčín -->
       <GameId game="IR">4866</GameId> <!-- Laugaricio -->
+      <GameId game="IR_ABW">4138</GameId> <!-- Trencin -->
       <GameId game="IR_AoE">4866</GameId> <!-- Laugaricio -->
       <GameId game="IR_INV">4866</GameId> <!-- Laugaricio -->
       <GameId game="IR_TI">4866</GameId> <!-- Laugaricio -->
@@ -331364,7 +331545,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>treviso</Id>
+    <Id>treviso_italy</Id>
     <WikidataId>Q5475</WikidataId>
     <GameIds>
       <GameId game="CK2">b_treviso</GameId> <!-- Treviso -->
@@ -331391,6 +331572,7 @@
       <GameId game="CK3TFE">b_treviso</GameId> <!-- Tarvisium -->
       <GameId game="CK3TFE">c_treviso</GameId> <!-- Tarvisium -->
       <GameId game="IR">3599</GameId> <!-- Tarvisium -->
+      <GameId game="IR_ABW">3737</GameId> <!-- Treviso -->
       <GameId game="IR_AoE">3599</GameId> <!-- Tarvisium -->
       <GameId game="IR_INV">3599</GameId> <!-- Tarvisium -->
       <GameId game="IR_TI">3599</GameId> <!-- Tarvisium -->
@@ -351729,7 +351911,6 @@
       <GameId game="CK3SoW">b_vratsa</GameId> <!-- Vratsa -->
       <GameId game="CK3SoW">c_vratsa</GameId> <!-- Vratsa -->
       <GameId game="CK3TFE">b_vratsa</GameId> <!-- Vratsa -->
-      <GameId game="CK3TFE">c_vratsa</GameId> <!-- Vratsa -->
       <GameId game="IR_ABW">4033</GameId> <!-- Vratsa -->
     </GameIds>
     <Names>
@@ -351786,7 +351967,6 @@
       <GameId game="CK3IBL">c_vrbas</GameId> <!-- Vrbas -->
       <GameId game="CK3MBP">c_vrbas</GameId> <!-- Orbász -->
       <GameId game="CK3SoW">c_vrbas</GameId> <!-- Vrbas -->
-      <GameId game="CK3TFE">c_vrbas</GameId> <!-- Vrbas -->
       <GameId game="IR_ABW">4019</GameId> <!-- Vrbas -->
     </GameIds>
     <Names>
@@ -356352,7 +356532,6 @@
       <GameId game="CK3IBL">b_whitehaven</GameId> <!-- Whitehaven -->
       <GameId game="CK3MBP">b_whitehaven</GameId> <!-- Whitehaven -->
       <GameId game="CK3SoW">b_whitehaven</GameId> <!-- Whitehaven -->
-      <GameId game="CK3TFE">b_whitehaven</GameId> <!-- Whitehaven -->
       <GameId game="IR_ABW">3204</GameId> <!-- Whitehaven -->
     </GameIds>
     <Names>
@@ -366774,6 +366953,21 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>zhangjiajie</Id>
+    <WikidataId>Q197379</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">1051</GameId> <!-- Zhangjiajie -->
+      <GameId game="Vic3" type="Hub">STATE_HUNAN_mine</GameId> <!-- Zhangjiajie -->
+    </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Zhāngjiājiè" />
+      <Name language="Hungarian" value="Csangcsiacsie" />
+      <Name language="Latvian" value="Džangdziadzie" />
+      <Name language="Lithuanian" value="Džangdziadzie" />
+      <Name language="Tujia" value="Zanxjiaxgaif" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>zhangjiakou</Id>
     <WikidataId>Q58650</WikidataId>
     <GameIds>
@@ -366784,6 +366978,24 @@
       <Name language="Hungarian" value="Csangcsiakou" />
       <Name language="Latvian" value="Žamgdziakou" />
       <Name language="Lithuanian" value="Žamgdziakou" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>zhanjiang</Id>
+    <WikidataId>Q59144</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">55</GameId> <!-- Zhanjiang -->
+    </GameIds>
+    <Names>
+      <Name language="Chinese_Cantonese" value="Jaamgōng" />
+      <Name language="Chinese_Hakka" value="Chhám-kông" />
+      <Name language="Chinese_Hokkien" value="Tām-kang" />
+      <Name language="Chinese_Leizhou" value="Tchiàm-kōng" />
+      <Name language="Chinese_Mandarin" value="Zhànjiāng" />
+      <Name language="Chinese_Wu" value="Zae Kaon" />
+      <Name language="Esperanto" value="Ĝanczjan" />
+      <Name language="Latvian" value="Žandzianga" />
+      <Name language="Lithuanian" value="Žandziangas" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -366851,6 +367063,28 @@
       <Name language="Uzbek" value="Chjetszyan" />
       <Name language="Vietnamese" value="Chiết Giang" />
       <Name language="Zhuang" value="Cezgyangh" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>zheleznodorozhny_kaliningrad</Id>
+    <WikidataId>Q1897000</WikidataId>
+    <GameIds>
+      <GameId game="CK2HIP">b_gierdawy</GameId> <!-- Gerdauen -->
+    </GameIds>
+    <Names>
+      <Name language="Czech_Before1946" value="Gierdawy" />
+      <Name language="Dutch_Middle" value="Gerdauen" />
+      <Name language="Dutch" value="Zjeleznodorozjnyj" />
+      <Name language="German_Before1946" value="Gerdauen" adjective="Gerdauenisch" />
+      <Name language="German" value="Schelesnodoroschny" />
+      <Name language="Latgalian_Before1946" value="Girdau" />
+      <Name language="Lithuanian_Medieval" value="Girdau" />
+      <Name language="Lithuanian_Before1946" value="Girdava" />
+      <Name language="Polish_Before1946" value="Gierdawy" />
+      <Name language="Polish" value="Żeleznodorożnyj" />
+      <Name language="Prussian_Old" value="Girdau" />
+      <Name language="Slovak_Before1946" value="Gierdawy" />
+      <Name language="Sorbian_Before1946" value="Gierdawy" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -367052,6 +367286,22 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>zhoukou</Id>
+    <WikidataId>Q198061</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">392</GameId> <!-- Zhoukou -->
+      <GameId game="Vic3" type="Hub">STATE_NORTHERN_ANHUI_city</GameId> <!-- Zhoukou -->
+    </GameIds>
+    <Names>
+      <Name language="Esperanto" value="Ĝoukou" />
+      <Name language="Hungarian" value="Csoukou" />
+      <Name language="Latvian" value="Žoukou" />
+      <Name language="Lithuanian" value="Džoukou" />
+      <Name language="Slovene" value="Žoukou" />
+      <Name language="Vietnamese" value="Chu Khẩu" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>zhovnek</Id>
     <WikidataId>Q694090</WikidataId>
     <GameIds>
@@ -367065,6 +367315,16 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>zhugang</Id>
+    <WikidataId>Q15928908</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">5172</GameId> <!-- Zhugang -->
+    </GameIds>
+    <Names>
+      <Name language="Chinese" value="Zhūgǎng" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>zhugentan</Id>
     <WikidataId>Q14160525</WikidataId>
     <GameIds>
@@ -367074,6 +367334,40 @@
     <Names>
       <Name language="Chinese" value="Zhúgēntān" />
       <Name language="Japanese" value="Take Ne Nada" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>zhuhai</Id>
+    <WikidataId>Q59095</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">5311</GameId> <!-- Zhuhai -->
+    </GameIds>
+    <Names>
+      <Name language="Chinese_Cantonese" value="Jyū-hói" />
+      <Name language="Chinese_Hakka" value="Zu-hoi" />
+      <Name language="Chinese_Mandarin" value="Zhūhǎi" />
+      <Name language="Esperanto" value="Ĝuhaj" />
+      <Name language="Hungarian" value="Csuhaj" />
+      <Name language="Latvian" value="Žučai" />
+      <Name language="Lithuanian" value="Džuchai" />
+      <Name language="Slovene" value="Žuhaj" />
+      <Name language="Vietnamese" value="Châu Hải" />
+      <Name language="Zhuang" value="Cuhhaij" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>zhumadian</Id>
+    <WikidataId>Q198240</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">228</GameId> <!-- Zhumadian -->
+      <GameId game="Vic3" type="Hub">STATE_HENAN_wood</GameId> <!-- Zhumadian -->
+    </GameIds>
+    <Names>
+      <Name language="Esperanto" value="Ĝumadian" />
+      <Name language="Hungarian" value="Csumatien" />
+      <Name language="Latvian" value="Žumadiana" />
+      <Name language="Lithuanian" value="Džumadianas" />
+      <Name language="Vietnamese" value="Trú Mã Điếm" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -368042,6 +368336,23 @@
       <Name language="Portuguese" value="Zorgo" />
       <Name language="Russian" value="Zorgo" />
       <Name language="Ukrainian" value="Zorho" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>zrenjanin</Id>
+    <WikidataId>Q201125</WikidataId>
+    <GameIds>
+      <GameId game="IR_ABW">3045</GameId> <!-- Zrenjanin -->
+      <GameId game="Vic3" type="Hub">STATE_DELVIDEK_farm</GameId> <!-- Veliki Bečkerek -->
+    </GameIds>
+    <Names>
+      <Name language="German" value="Großbetschkerek" />
+      <Name language="Hungarian" value="Nagybecskerek" />
+      <Name language="Romanian" value="Becicherecu Mare" />
+      <Name language="SerboCroatian_Before1935" value="Veliki Bečkerek" />
+      <Name language="SerboCroatian_Before1946" value="Petrovgrad" />
+      <Name language="SerboCroatian" value="Zrenjanin" />
+      <Name language="Slovak" value="Zreňanin" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -371980,7 +372291,6 @@
       <GameId game="CK3IBL">b_steyr</GameId> <!-- Steyr -->
       <GameId game="CK3MBP">b_steyr</GameId> <!-- Steyr -->
       <GameId game="CK3SoW">b_steyr</GameId> <!-- Steyr -->
-      <GameId game="CK3TFE">b_steyr</GameId> <!-- Steyr -->
       <GameId game="IR_ABW">2357</GameId> <!-- Steyr -->
     </GameIds>
     <FallbackLocations>
@@ -378296,8 +378606,6 @@
       <GameId game="CK3MBP">c_bezichi</GameId> <!-- Bezichi -->
       <GameId game="CK3SoW">b_bezichi</GameId> <!-- Bezichi -->
       <GameId game="CK3SoW">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3TFE">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3TFE">c_bezichi</GameId> <!-- Bezichi -->
     </GameIds>
     <Names>
       <Name language="Dutch" value="Bezjitsji" />
@@ -382558,8 +382866,6 @@
       <GameId game="CK3MBP">c_qinnasrin</GameId> <!-- Qinnasrin -->
       <GameId game="CK3SoW">b_qinnasrin</GameId> <!-- Qinnasrin -->
       <GameId game="CK3SoW">c_qinnasrin</GameId> <!-- Qinnasrin -->
-      <GameId game="CK3TFE">b_qinnasrin</GameId> <!-- Qinnasrin -->
-      <GameId game="CK3TFE">c_qinnasrin</GameId> <!-- Qinnasrin -->
       <GameId game="IR">797</GameId> <!-- Chalcis ad Belum -->
       <GameId game="IR_AoE">797</GameId> <!-- Chalcis ad Belum -->
       <GameId game="IR_INV">797</GameId> <!-- Chalcis ad Belum -->
@@ -390297,70 +390603,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>a_coruna</Id>
-    <WikidataId>Q8757</WikidataId>
-    <GameIds>
-      <GameId game="CK2">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK2HIP">b_corunya</GameId> <!-- Coruña -->
-      <GameId game="CK2RoI">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK3">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK3AEP">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK3CE">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK3CMH">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK3IBL">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="CK3MBP">b_corunna</GameId> <!-- A Coruña -->
-      <GameId game="CK3SoW">b_corunna</GameId> <!-- A Corunnã -->
-      <GameId game="HOI4" type="City" parent="171">758</GameId> <!-- La Coruña -->
-      <GameId game="HOI4MDM" type="City" parent="944">758</GameId> <!-- La Coruña -->
-      <GameId game="HOI4TGW" type="City" parent="171">758</GameId> <!-- La Coruña -->
-      <GameId game="IR_ABW">3179</GameId> <!-- A Coruna -->
-      <GameId game="Vic3" type="Hub">STATE_GALICIA_port</GameId> <!-- Corunna -->
-    </GameIds>
-    <Names>
-      <Name language="Arabic" value="Qarǧiṭaẗ" comment="found in 4118Htm" />
-      <Name language="Aragonese" value="Corunya" />
-      <Name language="Basque" value="Korunia" />
-      <Name language="Catalan" value="La Corunya" />
-      <Name language="Dalmatian_Medieval" value="La Koruna" />
-      <Name language="French_Old" value="La Corogne" />
-      <Name language="Galician" value="A Coruña" />
-      <Name language="Greek" value="Brigantion" />
-      <Name language="Iberian_Romance" value="Caronium" />
-      <Name language="Irish_Middle" value="an Choróin" comment="IDK if it is this old" />
-      <Name language="Irish" value="Cathair na Cruinne" />
-      <Name language="Latgalian" value="Akoruna" />
-      <Name language="Latin" value="Brigantium" adjective="Brigantianus" />
-      <Name language="Lithuanian" value="Korunja" />
-      <Name language="Nahuatl" value="In Coruña" />
-      <Name language="Occitan" value="La Coronha" />
-      <Name language="Portuguese_Old" value="Corunna" />
-      <Name language="Portuguese" value="A Corunha" />
-      <Name language="Spanish" value="La Coruña" />
-      <Name language="Tuscan_Medieval" value="La Corugna" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>a_coruna_county</Id>
-    <WikidataId>Q82119</WikidataId>
-    <GameIds>
-      <GameId game="CK2">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK2HIP">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK2RoI">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK3">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK3AEP">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK3CE">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK3SoW">c_coruna</GameId> <!-- Coruna -->
-      <GameId game="CK3TFE">c_coruna</GameId> <!-- Brigantium -->
-    </GameIds>
-    <FallbackLocations>
-      <LocationId>a_coruna</LocationId>
-    </FallbackLocations>
-    <Names>
-      <Name language="Arabic" value="Qarǧiṭaẗ" comment="found in 4118Htm" />
-      <Name language="Latin" value="Bricantia" adjective="Bricantianus" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>lugo_italy</Id>
     <GameIds>
       <GameId game="CK3MBP">b_lugoItaly</GameId> <!-- Lugio -->
@@ -396287,32 +396529,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>svencionys</Id>
-    <WikidataId>Q137863</WikidataId>
-    <GameIds>
-      <GameId game="CK2">b_svencionys</GameId> <!-- Svencionys -->
-      <GameId game="CK2HIP">b_svencionys</GameId> <!-- Svencionys -->
-      <GameId game="CK2RoI">b_svencionys</GameId> <!-- Svencionys -->
-      <GameId game="CK3MBP">b_svencionys</GameId> <!-- Švenčionys -->
-      <GameId game="IR_ABW">3252</GameId> <!-- Svencionys -->
-      <GameId game="Vic3" type="Hub">STATE_VILNIUS_wood</GameId> <!-- Švenčionys -->
-    </GameIds>
-    <Names>
-      <Name language="Belarussian" value="Svianciany" />
-      <Name language="Czech" value="Svíczany" />
-      <Name language="Dutch_Middle" value="Swenziany" />
-      <Name language="German" value="Swenziany" adjective="Swenzianyisch" comment="Or Schwintzen" />
-      <Name language="Latvian" value="Švenčoņi" />
-      <Name language="Lithuanian" value="Švenčionys" />
-      <Name language="Polish" value="Święciany" />
-      <Name language="Russian" value="Sventiany" />
-      <Name language="Samogitian" value="Švėnčiuonē" />
-      <Name language="Slovak" value="Svíczany" />
-      <Name language="Sorbian" value="Swieciany" />
-      <Name language="Yiddish" value="Svintsyán" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>iuje</Id>
     <GameIds>
       <GameId game="CK2">b_iuje</GameId> <!-- Iuje -->
@@ -396971,28 +397187,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>zheleznodorozhny_kaliningrad</Id>
-    <WikidataId>Q1897000</WikidataId>
-    <GameIds>
-      <GameId game="CK2HIP">b_gierdawy</GameId> <!-- Gerdauen -->
-    </GameIds>
-    <Names>
-      <Name language="Czech_Before1946" value="Gierdawy" />
-      <Name language="Dutch_Middle" value="Gerdauen" />
-      <Name language="Dutch" value="Zjeleznodorozjnyj" />
-      <Name language="German_Before1946" value="Gerdauen" adjective="Gerdauenisch" />
-      <Name language="German" value="Schelesnodoroschny" />
-      <Name language="Latgalian_Before1946" value="Girdau" />
-      <Name language="Lithuanian_Medieval" value="Girdau" />
-      <Name language="Lithuanian_Before1946" value="Girdava" />
-      <Name language="Polish_Before1946" value="Gierdawy" />
-      <Name language="Polish" value="Żeleznodorożnyj" />
-      <Name language="Prussian_Old" value="Girdau" />
-      <Name language="Slovak_Before1946" value="Gierdawy" />
-      <Name language="Sorbian_Before1946" value="Gierdawy" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>heilsberg</Id>
     <GameIds>
       <GameId game="CK2">b_heilsberg</GameId> <!-- Heilsberg -->
@@ -397366,7 +397560,6 @@
       <GameId game="CK3IBL">b_krupa</GameId> <!-- Krupa -->
       <GameId game="CK3MBP">b_krupa</GameId> <!-- Krupa -->
       <GameId game="CK3SoW">b_krupa</GameId> <!-- Krupa -->
-      <GameId game="CK3TFE">b_krupa</GameId> <!-- Krupa -->
       <GameId game="IR_ABW">2145</GameId> <!-- Bosanska Krupa -->
     </GameIds>
     <Names>
@@ -398270,7 +398463,6 @@
       <GameId game="CK3MBP">b_ajadabiya</GameId> <!-- Ajdābiyā -->
       <GameId game="CK3MBP">c_ajadabiya</GameId> <!-- Ajdābiyā -->
       <GameId game="CK3SoW">b_ajadabiya</GameId> <!-- Ajadabiya -->
-      <GameId game="CK3TFE">b_ajadabiya</GameId> <!-- Ajadabiya -->
       <GameId game="HOI4MDM" type="City" parent="397">1127</GameId> <!-- Agdābiyā -->
       <GameId game="IR">3343</GameId> <!-- Corniclanum -->
       <GameId game="HOI4MDM" type="City" parent="397">1127</GameId> <!-- Ajdabiya -->
@@ -414595,52 +414787,23 @@
     <Id>kaiserslautern</Id>
     <WikidataId>Q3758</WikidataId>
     <GameIds>
-      <GameId game="CK2HIP">b_lautern</GameId> <!-- Lautern -->
-      <GameId game="CK3">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3AEP">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3CE">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3CMH">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3IBL">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3MBP">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3SoW">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3TFE">b_kaiserslautern</GameId> <!-- Lautern -->
-    </GameIds>
-    <Names>
-      <Name language="Dutch_Middle" value="Louter" />
-      <Name language="English_Old" value="Lutoran" />
-      <Name language="Frankish" value="Lutaren" />
-      <Name language="Frisian_Old" value="Lutteran" />
-      <Name language="German_Middle_High" value="Loutern" adjective="Louternis" />
-      <Name language="German_Old_Low" value="Luttaren" adjective="Luttarenisk" />
-      <Name language="German_Palatine" value="Lautre" />
-      <Name language="German" value="Lautern" adjective="Lauternisch" />
-      <Name language="Latin" value="Lutra" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>kaiserslautern</Id> <!-- TODO: Which GameId goes to kaiserslautern, and which goes to lautern? -->
-    <GameIds>
       <GameId game="CK2">b_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK2HIP">b_lautern</GameId> <!-- Lautern -->
       <GameId game="CK2RoI">b_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3AEP">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3AEP">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3CE">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3CE">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3CMH">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3CMH">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3IBL">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3IBL">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3MBP">b_kaiserslautern</GameId> <!-- Lautern -->
       <GameId game="CK3SoW">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3SoW">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="CK3TFE">b_kaiserslautern</GameId> <!-- Lautern -->
-      <GameId game="CK3TFE">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
       <GameId game="IR_ABW">2140</GameId> <!-- Kaiserslautern -->
       <GameId game="Vic3" type="Hub">STATE_RHINELAND_mine</GameId> <!-- Kaiserslautern -->
     </GameIds>
+    <FallbackLocations>
+      <LocationId>kaiserslautern_district</LocationId>
+    </FallbackLocations>
     <Names>
       <Name language="Dutch_Before1322" value="Louter" />
       <Name language="Dutch_Middle" value="Keizerslouter" />
@@ -414653,14 +414816,34 @@
       <Name language="Frisian_Old" value="Kaisereshlutteran" />
       <Name language="German_Before1322" value="Loutern" adjective="Louternis" />
       <Name language="German_Middle_High" value="Keyserslûtern" adjective="Lûternis" />
-      <Name language="German" value="Kaiserslautern" adjective="Kaiserslauternisch" />
       <Name language="German_Low_Before1322" value="Luttaren" adjective="Luttarenisk" />
       <Name language="German_Old_Low" value="Kesureshluttaren" adjective="Kesureshluttarenisk" />
       <Name language="German_Palatine_Before1322" value="Lautre" />
+      <Name language="German" value="Kaiserslautern" adjective="Kaiserslauternisch" />
       <Name language="Latin_Before1322" value="Lutra" />
       <Name language="Latin" value="Caesarea Lutra" />
       <Name language="Latvian" value="Kaizerslauterne" />
       <Name language="Lithuanian" value="Kaizerslauternas" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>kaiserslautern_district</Id>
+    <WikidataId>Q8559</WikidataId>
+    <GameIds>
+      <GameId game="CK3">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+      <GameId game="CK3AEP">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+      <GameId game="CK3CE">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+      <GameId game="CK3CMH">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+      <GameId game="CK3IBL">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+      <GameId game="CK3SoW">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+      <GameId game="CK3TFE">c_kaiserslautern</GameId> <!-- Kaiserslautern -->
+    </GameIds>
+    <FallbackLocations>
+      <LocationId>kaiserslautern</LocationId>
+    </FallbackLocations>
+    <Names>
+      <Name language="Japanese_Before1322" value="Rauterun" />
+      <Name language="Japanese" value="Kaizāsurauterun" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -450009,7 +450192,6 @@
       <GameId game="CK3IBL">b_at-tur</GameId> <!-- At-Tur -->
       <GameId game="CK3MBP">b_at-tur</GameId> <!-- At-Tur -->
       <GameId game="CK3SoW">b_at-tur</GameId> <!-- At-Tur -->
-      <GameId game="CK3TFE">b_at-tur</GameId> <!-- At-Tur -->
       <GameId game="IR_ABW">4242</GameId> <!-- At Tur -->
     </GameIds>
   </LocationEntity>
@@ -452999,24 +453181,6 @@
       <GameId game="CK3MBP">b_bhadracala</GameId> <!-- Bhadracala -->
       <GameId game="CK3SoW">b_bhadracala</GameId> <!-- Bhadracala -->
       <GameId game="CK3TFE">b_bhadracala</GameId> <!-- Bhadracala -->
-    <Id>bezichi</Id>
-    <GameIds>
-      <GameId game="CK2">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK2RoI">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3AEP">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3AEP">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3CE">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3CE">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3CMH">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3CMH">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3IBL">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3IBL">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3MBP">b_bezichi</GameId> <!-- Bezhichi -->
-      <GameId game="CK3MBP">c_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3SoW">b_bezichi</GameId> <!-- Bezichi -->
-      <GameId game="CK3SoW">c_bezichi</GameId> <!-- Bezichi -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -461040,9 +461204,6 @@
     <Id>gaolan</Id>
     <GameIds>
       <GameId game="CK3AEP">b_gaolan</GameId> <!-- Gaolan -->
-      <GameId game="CK3CE">b_gaolan</GameId> <!-- Gaolan -->
-      <GameId game="CK3CMH">b_gaolan</GameId> <!-- Gaolan -->
-      <GameId game="CK3IBL">b_gaolan</GameId> <!-- Gaolan -->
       <GameId game="CK3MBP">b_gaolan</GameId> <!-- Gaolan -->
       <GameId game="CK3AEP">c_gaolan</GameId> <!-- Gaolan -->
       <GameId game="CK3MBP">b_gaolan</GameId> <!-- Gāolán -->
@@ -478215,81 +478376,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>naxcivan_azerbaijan</Id>
-    <WikidataId>Q230104</WikidataId>
-    <GameIds>
-      <GameId game="CK3">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3AEP">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3CE">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3CMH">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3IBL">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3MBP">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3SoW">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="CK3TFE">b_naxcivan</GameId> <!-- Naxcivan -->
-      <GameId game="IR_ABW">2739</GameId> <!-- Naxcivan -->
-    </GameIds>
-    <Names>
-      <Name language="Afrikaans" value="Nachitsjewan" />
-      <Name language="Albanian" value="Nahçivani" />
-      <Name language="Arabic_Egyptian" value="Nāẖitšīfān" />
-      <Name language="Arabic" value="Naẖǧwān" />
-      <Name language="Armenian_Classical" value="Naxčawan" comment="Not sure which time period it belongs to, but it is old" />
-      <Name language="Armenian" value="Naxiǰewan" />
-      <Name language="Azeri" value="Naxçıvan" />
-      <Name language="Bashkir" value="Nahčivan" />
-      <Name language="Basque" value="Nakhitxevan" />
-      <Name language="Belarussian" value="Nachičevań" />
-      <Name language="Bengali" value="Nākhacibhāna" />
-      <Name language="Bulgarian" value="Nahichevan" />
-      <Name language="Chinese" value="Nàxīqiēwàn" />
-      <Name language="Chuvash" value="Nakhičevan" />
-      <Name language="Czech" value="Nachičevan" />
-      <Name language="Danish" value="Nakhitjevan" />
-      <Name language="Dutch" value="Nachitsjevan" />
-      <Name language="English" value="Nakhchivan" />
-      <Name language="Esperanto" value="Naĥiĉevano" />
-      <Name language="Finnish" value="Nahitševan" />
-      <Name language="Georgian" value="Nakhichevani" />
-      <Name language="Greek_Ancient" value="Naxouána" />
-      <Name language="Greek" value="Nachitseván" />
-      <Name language="Hindi" value="Nakhchiwān" />
-      <Name language="Hungarian" value="Nahicseván" />
-      <Name language="Japanese" value="Nahichievuan" />
-      <Name language="Kannada" value="Nakhcivan" />
-      <Name language="Kazakh" value="Nahşyvan" />
-      <Name language="Korean" value="Nahicheban" />
-      <Name language="Kyrgyz" value="Nahičevan" />
-      <Name language="Latin" value="Naxuana" />
-      <Name language="Latvian" value="Nahčivana" />
-      <Name language="Lithuanian" value="Nachičevanė" />
-      <Name language="Macedonian_Slavic" value="Nahičevan" />
-      <Name language="Marathi" value="Nakhichivan" />
-      <Name language="Norwegian" value="Nachitjevan" />
-      <Name language="Novial" value="Nakichevan" />
-      <Name language="Ossetic" value="Nahičevan’" />
-      <Name language="Persian" value="Nakhjavan" />
-      <Name language="Polish" value="Nachiczewan" />
-      <Name language="Portuguese" value="Naquichevão" />
-      <Name language="Romanian" value="Nahicevan" />
-      <Name language="Russian" value="Nakhichevan" />
-      <Name language="SerboCroatian" value="Nakhčivan" />
-      <Name language="Silesian" value="Nachiczewan" />
-      <Name language="Sinhala" value="Naksivan" />
-      <Name language="Slavonic_Church" value="Naxičevan" />
-      <Name language="Slovak" value="Nachičevan" />
-      <Name language="Slovene" value="Nahičevan" />
-      <Name language="Spanish" value="Najicheván" />
-      <Name language="Swedish" value="Nachitjevan" />
-      <Name language="Tamil" value="Nak̲kucivāṉ" />
-      <Name language="Telugu" value="Nākcivan" />
-      <Name language="Turkish" value="Nahçıvan" />
-      <Name language="Turkmen" value="Nahiçewan" />
-      <Name language="Ukrainian" value="Nakhichevan" />
-      <Name language="Uzbek" value="Naxichevan" />
-      <Name language="Vepsian" value="Nahičevan" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>nayagarh</Id>
     <GameIds>
       <GameId game="CK2">b_nayagarh</GameId> <!-- Nayagarh -->
@@ -480940,7 +481026,8 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>pavlovsk</Id>
+    <Id>pavlovsk_voronezh</Id>
+    <WikidataId>Q177867</WikidataId>
     <GameIds>
       <GameId game="CK3">b_pavlovsk</GameId> <!-- Pavlovsk -->
       <GameId game="CK3AEP">b_pavlovsk</GameId> <!-- Pavlovsk -->
@@ -480953,11 +481040,15 @@
       <GameId game="IR_ABW">691</GameId> <!-- Pavlovsk -->
     </GameIds>
     <Names>
+      <Name language="Catalan" value="Pàvlovsk" />
+      <Name language="German" value="Pawlowsk" />
       <Name language="Mari" value="Varakavir" />
       <Name language="Merya" value="Varakavir" />
       <Name language="Meshchera" value="Varakavir" />
       <Name language="Moksha" value="Varakavir" />
       <Name language="Muroma" value="Varakavir" />
+      <Name language="Sorbian_Upper" value="Pawlowsk" />
+      <Name language="Spanish" value="Pávlovsk" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -493962,7 +494053,6 @@
       <GameId game="CK3IBL">b_verevce</GameId> <!-- Verevce -->
       <GameId game="CK3MBP">b_verevce</GameId> <!-- Verevce -->
       <GameId game="CK3SoW">b_verevce</GameId> <!-- Verevce -->
-      <GameId game="CK3TFE">b_verevce</GameId> <!-- Verevce -->
       <GameId game="EU5" type="Location">virovitica</GameId> <!-- Virovitica -->
       <GameId game="IR_ABW">3610</GameId> <!-- Virovitica -->
     </GameIds>
@@ -501409,7 +501499,6 @@
       <GameId game="CK3MBP">c_pudozh</GameId> <!-- Pudozh -->
       <GameId game="CK3SoW">b_pudozh</GameId> <!-- Pudozh -->
       <GameId game="CK3SoW">c_pudozh</GameId> <!-- Pudozh -->
-      <GameId game="CK3TFE">b_pudozh</GameId> <!-- Pudozh -->
       <GameId game="CK3TFE">c_pudozh</GameId> <!-- Pudozh -->
       <GameId game="IR_ABW">1517</GameId> <!-- Pudozh -->
     </GameIds>
@@ -504887,52 +504976,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>taizz</Id>
-    <WikidataId>Q466216</WikidataId>
-    <GameIds>
-      <GameId game="CK2">b_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2">c_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2">d_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2HIP">b_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2HIP">c_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2RoI">b_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2RoI">c_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK2RoI">d_taizz</GameId> <!-- Taizz -->
-      <GameId game="CK3">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3AEP">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3AEP">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3AEP">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3CE">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3CE">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3CE">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3CMH">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3CMH">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3CMH">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3IBL">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3IBL">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3IBL">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3MBP">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3MBP">c_taizz</GameId> <!-- Taʿizz -->
-      <GameId game="CK3MBP">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3SoW">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3SoW">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3SoW">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3TFE">b_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3TFE">c_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="CK3TFE">d_taizz</GameId> <!-- Ta'izz -->
-      <GameId game="HOI4" type="City" parent="293">10752</GameId> <!-- Taizz -->
-      <GameId game="HOI4MDM" type="City" parent="197">10752</GameId> <!-- Ta'izz -->
-      <GameId game="HOI4TGW" type="City" parent="293">10752</GameId> <!-- Taizz -->
-      <GameId game="IR_ABW">794</GameId> <!-- Ta`izz -->
-      <GameId game="Vic3" type="Hub">STATE_YEMEN_wood</GameId> <!-- Taizz -->
-    </GameIds>
-    <Names>
-      <Name language="Arabic" value="Taʿizz" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>tarbagatai</Id>
     <GameIds>
       <GameId game="CK2">b_tarbagatai</GameId> <!-- Tarbagatai -->
@@ -506519,19 +506562,6 @@
       <GameId game="CK2">b_ain_bishay</GameId> <!-- Ain Bishay -->
       <GameId game="CK2RoI">b_ain_bishay</GameId> <!-- Ain Bishay -->
     </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>ain_defla</Id>
-    <WikidataId>Q168846</WikidataId>
-    <GameIds>
-      <GameId game="CK2">b_aindefla</GameId> <!-- Aïn Defla -->
-      <GameId game="CK2RoI">b_aindefla</GameId> <!-- Aïn Defla -->
-      <GameId game="IR_ABW">887</GameId> <!-- Ain Defla -->
-    </GameIds>
-    <Names>
-      <Name language="Azeri" value="Əyn-Dəfla" />
-      <Name language="Kabyle" value="Ɛin Defla" />
-    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>ain_della</Id>
@@ -527738,11 +527768,18 @@
   </LocationEntity>
   <LocationEntity>
     <Id>kostomuksha</Id>
+    <WikidataId>Q155379</WikidataId>
     <GameIds>
       <GameId game="CK2">b_kostomuksha</GameId> <!-- Kostomuksha -->
       <GameId game="CK2RoI">b_kostomuksha</GameId> <!-- Kostomuksha -->
       <GameId game="HOI4MDM" type="City" parent="1128">6175</GameId> <!-- Kostomuksha -->
+      <GameId game="IR_ABW">3058</GameId> <!-- Kostomuksha -->
     </GameIds>
+    <Names>
+      <Name language="Finnish" value="Kostamus" />
+      <Name language="Karelian" value="Koštamuš" />
+      <Name language="Vepsian" value="Kostamukš" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>kotappakonda</Id>
@@ -556936,7 +556973,6 @@
       <GameId game="CK3CMH">c_inari</GameId> <!-- Inari -->
       <GameId game="CK3IBL">c_inari</GameId> <!-- Inari -->
       <GameId game="CK3SoW">c_inari</GameId> <!-- Inari -->
-      <GameId game="CK3TFE">c_inari</GameId> <!-- Inari -->
       <GameId game="EU4" type="Province">4151</GameId> <!-- Enare -->
       <GameId game="HOI4" type="City" parent="148">6142</GameId> <!-- Inari -->
       <GameId game="HOI4TGW" type="City" parent="148">6142</GameId> <!-- Inari -->
@@ -569563,21 +569599,6 @@
       <GameId game="CK3CMH">b_taburba</GameId> <!-- Taburba -->
       <GameId game="CK3IBL">b_taburba</GameId> <!-- Taburba -->
     </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>tamale_ghana</Id>
-    <WikidataId>Q217040</WikidataId>
-    <GameIds>
-      <GameId game="CK3CMH">b_tamale</GameId> <!-- Tamale -->
-      <GameId game="CK3IBL">b_tamale</GameId> <!-- Tamale -->
-      <GameId game="HOI4MDM" type="City" parent="348">8039</GameId> <!-- Tamale -->
-      <GameId game="IR_ABW">323</GameId> <!-- Tamale -->
-      <GameId game="Vic3" type="Hub">STATE_GOLD_COAST_mine</GameId> <!-- Tamale -->
-    </GameIds>
-    <Names>
-      <Name language="Dagbani" value="Tamali" />
-      <Name language="Lithuanian" value="Tamalė" />
-    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>tarfala</Id>
@@ -614662,12 +614683,36 @@
   </LocationEntity>
   <LocationEntity>
     <Id>nakhon_sawan</Id>
+    <WikidataId>Q1012434</WikidataId>
     <GameIds>
       <GameId game="CK3AEP">b_nakhon_sawan</GameId> <!-- Nakhon Sawan -->
-      <GameId game="CK3AEP">c_nakhon_sawan</GameId> <!-- Nakhon Sawan -->
       <GameId game="HOI4MDM" type="City" parent="507">10411</GameId> <!-- Nakhon Sawan -->
+      <GameId game="IR_ABW">1242</GameId> <!-- Nakhon Sawan -->
       <GameId game="Vic3" type="Hub">STATE_BANGKOK_wood</GameId> <!-- Nakhon Sawan -->
     </GameIds>
+    <FallbackLocations>
+      <LocationId>nakhon_sawan_province</LocationId>
+    </FallbackLocations>
+    <Names>
+      <Name language="Esperanto" value="Nakhonsavan" />
+      <Name language="Hungarian" value="Nakhonszavan" />
+      <Name language="Latvian" value="Nakhonsavana" />
+      <Name language="Lithuanian" value="Nakhonsavanas" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>nakhon_sawan_province</Id>
+    <WikidataId>Q239844</WikidataId>
+    <GameIds>
+      <GameId game="CK3AEP">c_nakhon_sawan</GameId> <!-- Nakhon Sawan -->
+    </GameIds>
+    <FallbackLocations>
+      <LocationId>nakhon_sawan</LocationId>
+    </FallbackLocations>
+    <Names>
+      <Name language="Latvian" value="Nakhonsavana" />
+      <Name language="Lithuanian" value="Nakon Savanas" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>jailolo</Id>
@@ -656478,16 +656523,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>aginnum</Id>
-    <GameIds>
-      <GameId game="CK2TWK">c_aginnum</GameId> <!-- Aginnum -->
-    <Id>agernacum</Id>
-    <GameIds>
-      <GameId game="CK2TWK">b_agernacumtown</GameId> <!-- Agernacum -->
-      <GameId game="CK2TWK">c_agernacum</GameId> <!-- Agernacum -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>agmundrnes</Id>
     <GameIds>
       <GameId game="CK2TWK">d_danelancaster</GameId> <!-- Agmundrnes -->
@@ -676965,23 +677000,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>adamstown_pitcairnislands</Id>
-    <WikidataId>Q48273</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">182</GameId> <!-- Adamstown -->
-    </GameIds>
-    <Names>
-      <Name language="Azeri" value="Adamstaun" />
-      <Name language="English_Old" value="Adamustūn" comment="Constructed" />
-      <Name language="English" value="Adamstown" />
-      <Name language="Esperanto" value="Adamstaŭno" />
-      <Name language="Latvian" value="Adamstauna" />
-      <Name language="Lithuanian" value="Adamstaunas" />
-      <Name language="Pitkern" value="Adamstaun" comment="Or Adamstoen" />
-      <Name language="Uzbek" value="Adamstaŭno" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>adelaide_river</Id>
     <WikidataId>Q17903</WikidataId>
     <GameIds>
@@ -677170,21 +677188,6 @@
     <GameIds>
       <GameId game="IR_ABW">4114</GameId> <!-- Aine Draham -->
     </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>aire_sur_ladour</Id>
-    <WikidataId>Q408608</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">3531</GameId> <!-- Aire-sur-l'Adour -->
-    </GameIds>
-    <Names>
-      <Name language="French_Before1962" value="Aire" />
-      <Name language="French" value="Aire-sur-l'Adour" />
-      <Name language="Latin_Classical" value="Vicus Julii" />
-      <Name language="Latin" value="Aturum" />
-      <Name language="Occitan_Before1962" value="Aira" />
-      <Name language="Occitan" value="Aira d'Ador" />
-    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>aix_en_provence</Id>
@@ -679351,22 +679354,20 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>bakhchysarai</Id>
-    <GameIds>
-      <GameId game="IR_ABW">1643</GameId> <!-- Bakhchysarai -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>bakhmach</Id>
     <GameIds>
       <GameId game="IR_ABW">4078</GameId> <!-- Bakhmach -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>bakovka_citonja</Id>
+    <Id>bakovicka_citonja</Id>
+    <WikidataId>Q2880335</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">901</GameId> <!-- Bakovka Citonja -->
     </GameIds>
+    <Names>
+      <Name language="SerboCroatian" value="Bakovićka Citonja" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>balakan</Id>
@@ -682000,12 +682001,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>camaguey</Id>
-    <GameIds>
-      <GameId game="IR_ABW">4842</GameId> <!-- Camaguey -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>cambrai</Id>
     <GameIds>
       <GameId game="IR_ABW">1752</GameId> <!-- Cambrai -->
@@ -682101,12 +682096,6 @@
     <Id>can</Id>
     <GameIds>
       <GameId game="IR_ABW">3013</GameId> <!-- Can -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>canakkale</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3460</GameId> <!-- Canakkale -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -685458,19 +685447,24 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>el_alto</Id>
+    <Id>el_alto_spain</Id>
     <GameIds>
       <GameId game="IR_ABW">2566</GameId> <!-- El Alto -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>el_bayadh</Id>
+    <Id>el_bayadh_algeria</Id>
+    <WikidataId>Q648784</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">4683</GameId> <!-- El Bayadh -->
     </GameIds>
+    <Names>
+      <Name language="Kabyle" value="Lbeyyeḍ" />
+      <Name language="Lithuanian" value="Bajadas" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>el_bayadh</Id>
+    <Id>el_bayadh_wales</Id>
     <GameIds>
       <GameId game="IR_ABW">4692</GameId> <!-- El Bayadh -->
     </GameIds>
@@ -685499,15 +685493,23 @@
   </LocationEntity>
   <LocationEntity>
     <Id>el_eulma</Id>
+    <GeoNamesId>Q401747</GeoNamesId>
     <GameIds>
       <GameId game="IR_ABW">4860</GameId> <!-- El Eulma -->
     </GameIds>
+    <Names>
+      <Name language="Kabyle" value="Lɛelma" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>el_feidh</Id>
+    <GeoNamesId>Q1649560</GeoNamesId>
     <GameIds>
       <GameId game="IR_ABW">2148</GameId> <!-- El Feidh -->
     </GameIds>
+    <Names>
+      <Name language="Kabyle" value="Lfiḍ" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>el_hamamda</Id>
@@ -685520,16 +685522,14 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>el_kef</Id>
-    <GameIds>
-      <GameId game="IR_ABW">365</GameId> <!-- El Kef -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>el_kelaa_des_srarhna</Id>
+    <GeoNamesId>Q3985724</GeoNamesId>
     <GameIds>
       <GameId game="IR_ABW">1422</GameId> <!-- El Kelaa des Srarhna -->
     </GameIds>
+    <Names>
+      <Name language="Arabic" value="Qalʿat as-Sarāḡina" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>el_maknassi</Id>
@@ -685934,12 +685934,6 @@
     <Id>eryopusios</Id>
     <GameIds>
       <GameId game="IR_ABW">5183</GameId> <!-- Eryopusios -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>erzincan</Id>
-    <GameIds>
-      <GameId game="IR_ABW">4469</GameId> <!-- Erzincan -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -687741,16 +687735,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>gueckedou</Id>
-    <WikidataId>Q740687</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">944</GameId> <!-- Gueckedou -->
-    </GameIds>
-    <Names>
-      <Name language="French" value="Guéckédou" comment="Or Guéckédougou, Gueckedou, Guékédou" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>guelma</Id>
     <GameIds>
       <GameId game="IR_ABW">3722</GameId> <!-- Guelma -->
@@ -687761,17 +687745,6 @@
     <GameIds>
       <GameId game="IR_ABW">4412</GameId> <!-- Gueret -->
     </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>guigang</Id>
-    <WikidataId>Q571808</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">179</GameId> <!-- Guigang -->
-    </GameIds>
-    <Names>
-      <Name language="Vietnamese" value="Quý Cảng" />
-      <Name language="Zhuang" value="Gveigangj" />
-    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>guilin</Id>
@@ -691331,24 +691304,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>kingstown_saintvincent</Id>
-    <WikidataId>Q41474</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">3453</GameId> <!-- Kingstown -->
-    </GameIds>
-    <Names>
-      <Name language="Azeri" value="Kinqstaun" />
-      <Name language="English" value="Kingstown" />
-      <Name language="Esperanto" value="Kingstaŭno" />
-      <Name language="Latvian" value="Kingstauna" />
-      <Name language="Lithuanian" value="Kingstaunas" />
-      <Name language="Livvi" value="Kingstaun" />
-      <Name language="Uzbek" value="Kingstaun" />
-      <Name language="Vepsian" value="Kingstaun" />
-      <Name language="Zulu" value="i-Kingstown" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>kiniatrias</Id>
     <GameIds>
       <GameId game="IR_ABW">5388</GameId> <!-- Kiniatrias -->
@@ -691386,12 +691341,6 @@
       <Name language="Lithuanian" value="Kirauskas" />
       <Name language="Polish" value="Kirowsk" />
     </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>kirikkale</Id>
-    <GameIds>
-      <GameId game="IR_ABW">2025</GameId> <!-- Kirikkale -->
-    </GameIds>
   </LocationEntity>
   <LocationEntity>
     <Id>kirklareli</Id>
@@ -691971,12 +691920,6 @@
     <Id>kosice</Id>
     <GameIds>
       <GameId game="IR_ABW">3426</GameId> <!-- Kosice -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>kostomuksha</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3058</GameId> <!-- Kostomuksha -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -693171,12 +693114,6 @@
     <Id>lausanne</Id>
     <GameIds>
       <GameId game="IR_ABW">2977</GameId> <!-- Lausanne -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>laval</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3315</GameId> <!-- Laval -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -695312,12 +695249,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>mayenne</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3404</GameId> <!-- Mayenne -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>maykop</Id>
     <GameIds>
       <GameId game="IR_ABW">34</GameId> <!-- Maykop -->
@@ -695912,13 +695843,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>millau</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3301</GameId> <!-- Millau -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>millau</Id>
+    <Id>millau_syria</Id>
     <GameIds>
       <GameId game="IR_ABW">3868</GameId> <!-- Millau -->
     </GameIds>
@@ -700316,12 +700241,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>nakhon_sawan</Id>
-    <GameIds>
-      <GameId game="IR_ABW">1242</GameId> <!-- Nakhon Sawan -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>naklo_nad_notecia</Id>
     <WikidataId>Q988576</WikidataId>
     <GameIds>
@@ -700718,12 +700637,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>neubrandenburg</Id>
-    <GameIds>
-      <GameId game="IR_ABW">4433</GameId> <!-- Neubrandenburg -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>neuburg</Id>
     <GameIds>
       <GameId game="IR_ABW">2167</GameId> <!-- Neuburg -->
@@ -700742,16 +700655,16 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>neumunster</Id>
-    <GameIds>
-      <GameId game="IR_ABW">2807</GameId> <!-- Neumunster -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>neunburg_vorm_wald</Id>
+    <WikidataId>Q237699</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">2040</GameId> <!-- Neunburg vorm Wald -->
     </GameIds>
+    <Names>
+      <Name language="Bavarian" value="Neinburg vorm Woid" />
+      <Name language="German" value="Neunburg vorm Wald" />
+      <Name language="Kazakh" value="Noýnbwrg-form-Valʹd" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>neuquen</Id>
@@ -701639,12 +701552,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>oklahoma_city</Id>
-    <GameIds>
-      <GameId game="IR_ABW">111</GameId> <!-- Oklahoma City -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>oktyabrskiy</Id>
     <GameIds>
       <GameId game="IR_ABW">1947</GameId> <!-- Oktyabr'skiy -->
@@ -701890,12 +701797,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>opoczno</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3725</GameId> <!-- Opoczno -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>opuhermisos</Id>
     <GameIds>
       <GameId game="IR_ABW">5276</GameId> <!-- Opuhermisos -->
@@ -702100,12 +702001,6 @@
     <Id>ormaroatrea</Id>
     <GameIds>
       <GameId game="IR_ABW">5337</GameId> <!-- Ormaroatrea -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>ormond_by_the_sea</Id>
-    <GameIds>
-      <GameId game="IR_ABW">4970</GameId> <!-- Ormond-by-the-Sea -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -702629,12 +702524,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>pavlovsk</Id>
-    <GameIds>
-      <GameId game="IR_ABW">691</GameId> <!-- Pavlovsk -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>pazardzhik</Id>
     <GameIds>
       <GameId game="IR_ABW">3103</GameId> <!-- Pazardzhik -->
@@ -703032,18 +702921,6 @@
     <Id>petrovsk</Id>
     <GameIds>
       <GameId game="IR_ABW">4584</GameId> <!-- Petrovsk -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>petrozavodsk</Id>
-    <GameIds>
-      <GameId game="IR_ABW">2540</GameId> <!-- Petrozavodsk -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>petrozavodsk</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3565</GameId> <!-- Petrozavodsk -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -708230,17 +708107,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>streaky_bay</Id>
-    <WikidataId>Q918732</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">5543</GameId> <!-- Streaky Bay -->
-    </GameIds>
-    <Names>
-      <Name language="English_Before1940" value="Flinders" />
-      <Name language="English" value="Streaky Bay" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>strelichevsky</Id>
     <GameIds>
       <GameId game="IR_ABW">3973</GameId> <!-- Strelichevsky -->
@@ -708295,20 +708161,14 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>suhescun</Id>
-    <WikidataId>Q385408</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">2904</GameId> <!-- Suhescun -->
-    </GameIds>
-    <Names>
-      <Name language="Basque" value="Suhuskune" />
-      <Name language="French" value="Suhescun" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>suhl</Id>
     <GameIds>
       <GameId game="IR_ABW">1852</GameId> <!-- Suhl -->
+    </GameIds>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>mudanjiang</Id>
+    <GameIds>
       <GameId game="CK3">b_FIC_Liao_Mudanjiang</GameId> <!-- Mudanjiang -->
       <GameId game="CK3CE">b_FIC_Liao_Mudanjiang</GameId> <!-- Mudanjiang -->
       <GameId game="CK3CMH">b_FIC_Liao_Mudanjiang</GameId> <!-- Mudanjiang -->
@@ -712090,45 +711950,51 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>suihua</Id>
-    <GameIds>
-      <GameId game="IR_ABW">1162</GameId> <!-- Suihua -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>sukkozerkoe</Id>
+    <WikidataId>Q16702960</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">2725</GameId> <!-- Sukkozerkoe -->
     </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>sulaiman_range</Id>
-    <WikidataId>Q784189</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">5690</GameId> <!-- Suleiman Range -->
-    </GameIds>
     <Names>
-      <Name language="English" value="Sulaiman Range" />
-      <Name language="Ladin" value="Crëps de Sulaiman" />
+      <Name language="English" value="Sukkozerskoye" />
+      <Name language="German" value="Sukkoserskoje" />
     </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sulmona</Id>
+    <WikidataId>Q50157</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">1365</GameId> <!-- Sulmona -->
     </GameIds>
+    <Names>
+      <Name language="Italian" value="Sulmona" />
+      <Name language="Latin" value="Sulmo" />
+      <Name language="Neapolitan_Abruzzese" value="Sulmóne" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sulzbach_rosenberg</Id>
+    <WikidataId>Q503633</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">1820</GameId> <!-- Sulzbach-Rosenberg -->
     </GameIds>
+    <Names>
+      <Name language="Bavarian_North" value="Suizboch-Rosnberg" />
+      <Name language="Bavarian" value="Suizbåch-Rosnberg" />
+      <Name language="German" value="Sulzbach-Rosenberg" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sumbawanga</Id>
+    <WikidataId>Q115323</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">845</GameId> <!-- Sumbawanga -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Sunbawanga" />
+      <Name language="Latvian" value="Sumbavanga" />
+      <Name language="Lithuanian" value="Sumbavanga" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sumqayit</Id>
@@ -713256,7 +713122,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>tongshan_xuzhou<Id>
+    <Id>tongshan_xuzhou</Id>
     <GeoNamesId>1787824</GeoNamesId>
     <WikidataId>Q1197650</WikidataId>
     <GameIds>
@@ -713326,9 +713192,19 @@
   </LocationEntity>
   <LocationEntity>
     <Id>torrevieja</Id>
+    <WikidataId>Q221749</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">4459</GameId> <!-- Torrevieja -->
     </GameIds>
+    <Names>
+      <Name language="Aragonese" value="Torrevella" />
+      <Name language="Azeri" value="Torrevyexa" />
+      <Name language="Catalan" value="Torrevella" />
+      <Name language="Interlingua" value="Torrevella" />
+      <Name language="Latvian" value="Torrevjeha" />
+      <Name language="Lithuanian" value="Torevjecha" />
+      <Name language="Spanish" value="Torrevieja" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>tortoli</Id>
@@ -713361,10 +713237,15 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>totness</Id>
+    <Id>totness_suriname</Id>
+    <WikidataId>Q1357920</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">5118</GameId> <!-- Totness -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Totonesu" />
+      <Name language="Lithuanian" value="Totnesas" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>toul</Id>
@@ -713442,22 +713323,16 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>trencin</Id>
-    <GameIds>
-      <GameId game="IR_ABW">4138</GameId> <!-- Trencin -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>treviso</Id>
-    <GameIds>
-      <GameId game="IR_ABW">3737</GameId> <!-- Treviso -->
-    </GameIds>
-  </LocationEntity>
-  <LocationEntity>
     <Id>tricase</Id>
+    <WikidataId>Q52214</WikidataId>
     <GameIds>
       <GameId game="IR_ABW">2046</GameId> <!-- Tricase -->
     </GameIds>
+    <Names>
+      <Name language="Greek" value="Thricás" />
+      <Name language="Italian" value="Tricase" />
+      <Name language="Sicilian" value="Thricase" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>trichinopoly</Id>
@@ -713988,6 +713863,12 @@
     <Id>ustka</Id>
     <GameIds>
       <GameId game="IR_ABW">3908</GameId> <!-- Ustka -->
+    </GameIds>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>suihua</Id>
+    <WikidataId>Q349985</WikidataId>
+    <GameIds>
       <GameId game="CK3">b_Amur_Suihua</GameId> <!-- Suihua -->
       <GameId game="CK3">c_SW_suihua</GameId> <!-- Suihua -->
       <GameId game="CK3CE">b_Amur_Suihua</GameId> <!-- Suihua -->
@@ -713999,8 +713880,13 @@
       <GameId game="CK3MBP">b_Amur_Suihua</GameId> <!-- Suihua -->
       <GameId game="CK3MBP">c_SW_suihua</GameId> <!-- Suihua -->
       <GameId game="HOI4MDM" type="City" parent="555">7526</GameId> <!-- Suihua -->
+      <GameId game="IR_ABW">1162</GameId> <!-- Suihua -->
       <GameId game="Vic3" type="Hub">STATE_NORTHERN_MANCHURIA_wood</GameId> <!-- Suihua -->
     </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Suīhuà" />
+      <Name language="Manchu" value="Suiha" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>talbai</Id>
@@ -723073,39 +722959,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>zhangjiajie</Id>
-    <WikidataId>Q197379</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">1051</GameId> <!-- Zhangjiajie -->
-      <GameId game="Vic3" type="Hub">STATE_HUNAN_mine</GameId> <!-- Zhangjiajie -->
-    </GameIds>
-    <Names>
-      <Name language="Chinese_Mandarin" value="Zhāngjiājiè" />
-      <Name language="Hungarian" value="Csangcsiacsie" />
-      <Name language="Latvian" value="Džangdziadzie" />
-      <Name language="Lithuanian" value="Džangdziadzie" />
-      <Name language="Tujia" value="Zanxjiaxgaif" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>zhanjiang</Id>
-    <WikidataId>Q59144</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">55</GameId> <!-- Zhanjiang -->
-    </GameIds>
-    <Names>
-      <Name language="Chinese_Cantonese" value="Jaamgōng" />
-      <Name language="Chinese_Hakka" value="Chhám-kông" />
-      <Name language="Chinese_Hokkien" value="Tām-kang" />
-      <Name language="Chinese_Leizhou" value="Tchiàm-kōng" />
-      <Name language="Chinese_Mandarin" value="Zhànjiāng" />
-      <Name language="Chinese_Wu" value="Zae Kaon" />
-      <Name language="Esperanto" value="Ĝanczjan" />
-      <Name language="Latvian" value="Žandzianga" />
-      <Name language="Lithuanian" value="Žandziangas" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>zhaotong</Id>
     <GameIds>
       <GameId game="IR_ABW">300</GameId> <!-- Zhaotong -->
@@ -723128,22 +722981,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>zhoukou</Id>
-    <WikidataId>Q198061</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">392</GameId> <!-- Zhoukou -->
-      <GameId game="Vic3" type="Hub">STATE_NORTHERN_ANHUI_city</GameId> <!-- Zhoukou -->
-    </GameIds>
-    <Names>
-      <Name language="Esperanto" value="Ĝoukou" />
-      <Name language="Hungarian" value="Csoukou" />
-      <Name language="Latvian" value="Žoukou" />
-      <Name language="Lithuanian" value="Džoukou" />
-      <Name language="Slovene" value="Žoukou" />
-      <Name language="Vietnamese" value="Chu Khẩu" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>zhovti_vody</Id>
     <WikidataId>Q639054</WikidataId>
     <GameIds>
@@ -723162,50 +722999,6 @@
       <Name language="Sorbian_Upper" value="Žowti Wody" />
       <Name language="Tatar_Crimean" value="Jovti Vodı" />
       <Name language="Ukrainian" value="Žóvti Vódy" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>zhugang</Id>
-    <WikidataId>Q15928908</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">5172</GameId> <!-- Zhugang -->
-    </GameIds>
-    <Names>
-      <Name language="Chinese" value="Zhūgǎng" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>zhuhai</Id>
-    <WikidataId>Q59095</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">5311</GameId> <!-- Zhuhai -->
-    </GameIds>
-    <Names>
-      <Name language="Chinese_Cantonese" value="Jyū-hói" />
-      <Name language="Chinese_Hakka" value="Zu-hoi" />
-      <Name language="Chinese_Mandarin" value="Zhūhǎi" />
-      <Name language="Esperanto" value="Ĝuhaj" />
-      <Name language="Hungarian" value="Csuhaj" />
-      <Name language="Latvian" value="Žučai" />
-      <Name language="Lithuanian" value="Džuchai" />
-      <Name language="Slovene" value="Žuhaj" />
-      <Name language="Vietnamese" value="Châu Hải" />
-      <Name language="Zhuang" value="Cuhhaij" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>zhumadian</Id>
-    <WikidataId>Q198240</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">228</GameId> <!-- Zhumadian -->
-      <GameId game="Vic3" type="Hub">STATE_HENAN_wood</GameId> <!-- Zhumadian -->
-    </GameIds>
-    <Names>
-      <Name language="Esperanto" value="Ĝumadian" />
-      <Name language="Hungarian" value="Csumatien" />
-      <Name language="Latvian" value="Žumadiana" />
-      <Name language="Lithuanian" value="Džumadianas" />
-      <Name language="Vietnamese" value="Trú Mã Điếm" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -723278,23 +723071,6 @@
       <Name language="Lithuanian" value="Zonguldakas" />
       <Name language="Portuguese" value="Zonguldaque" />
       <Name language="Turkish" value="Zonguldak" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>zrenjanin</Id>
-    <WikidataId>Q201125</WikidataId>
-    <GameIds>
-      <GameId game="IR_ABW">3045</GameId> <!-- Zrenjanin -->
-      <GameId game="Vic3" type="Hub">STATE_DELVIDEK_farm</GameId> <!-- Veliki Bečkerek -->
-    </GameIds>
-    <Names>
-      <Name language="German" value="Großbetschkerek" />
-      <Name language="Hungarian" value="Nagybecskerek" />
-      <Name language="Romanian" value="Becicherecu Mare" />
-      <Name language="SerboCroatian_Before1935" value="Veliki Bečkerek" />
-      <Name language="SerboCroatian_Before1946" value="Petrovgrad" />
-      <Name language="SerboCroatian" value="Zrenjanin" />
-      <Name language="Slovak" value="Zreňanin" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -723480,7 +723256,6 @@
       <GameId game="CK3IBL">b_hanbalik</GameId> <!-- Hanbalik -->
       <GameId game="CK3MBP">b_hanbalik</GameId> <!-- Hanbalik -->
       <GameId game="CK3SoW">b_hanbalik</GameId> <!-- Hanbalik -->
-      <GameId game="CK3TFE">b_hanbalik</GameId> <!-- Hanbalik -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -727873,6 +727648,7 @@
   </LocationEntity>
   <LocationEntity>
     <Id>plymouth_massachusetts</Id>
+    <WikidataId>Q326295</WikidataId>
     <GameIds>
       <GameId game="Vic3" type="Hub">STATE_MASSACHUSETTS_port</GameId> <!-- Plymouth -->
     </GameIds>
@@ -727880,8 +727656,13 @@
       <LocationId>plymouth_cornwall</LocationId>
     </FallbackLocations>
     <Names>
+      <Name language="Azeri" value="Plimut" />
       <Name language="English_Old" value="Plymūþ" />
       <Name language="English" value="Plymouth" />
+      <Name language="Kazakh" value="Plïmaws" />
+      <Name language="Latvian" value="Plimuta" />
+      <Name language="Lithuanian" value="Plimutas" />
+      <Name language="Talysh" value="Plimut" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -728025,6 +727806,20 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>tulsa_oklahoma</Id>
+    <WikidataId>Q44989</WikidataId>
+    <GameIds>
+      <GameId game="Vic3" type="Hub">STATE_OKLAHOMA_city</GameId> <!-- Tulsa -->
+    </GameIds>
+      <Name language="Azeri" value="Talsa" />
+      <Name language="Creek" value="Tvlse" />
+      <Name language="English_Old" value="Tulse" />
+      <Name language="English" value="Tulsa" />
+      <Name language="Latvian" value="Talsa" />
+      <Name language="Lithuanian" value="Talsa" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>novorossiysk_krasnodar</Id>
     <GameIds>
       <GameId game="Vic3" type="Hub">STATE_KUBAN_port</GameId> <!-- Novorossiysk -->
@@ -728061,5 +727856,28 @@
       <Name language="Latin" value="Ercavica" comment="Or Arcavica" />
       <Name language="Spanish" value="Cañaveruelas" />
     </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>dionysopolis</Id>
+    <GameIds>
+      <GameId game="IR_INV">4249</GameId> <!-- Dionysopolis -->
+    </GameIds>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>entella</Id>
+    <WikidataId>Q2262528</WikidataId>
+    <GameIds>
+      <GameId game="IR_INV">7843</GameId> <!-- Entella -->
+    </GameIds>
+    <Names>
+      <Name language="Catalan" value="Entel·la" />
+      <Name language="Japanese" value="Entera" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>arpi</Id>
+    <GameIds>
+      <GameId game="IR_INV">38</GameId> <!-- Arpi -->
+    </GameIds>
   </LocationEntity>
 </ArrayOfLocationEntity>
