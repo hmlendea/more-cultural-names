@@ -284,7 +284,10 @@ function validate_links() {
     local LOCALISATIONS_DIR=$(get_variable "${GAME_ID}_LOCALISATIONS_DIR")
 
     if [[ ${GAME_ID} == Civ5* ]]; then
-        validate_civ5_links "${GAME_ID}"
+        #list_missing_civ5_cities "${GAME_ID}"
+        list_surplus_civ5_cities "${GAME_ID}"
+        list_missing_civ5_civilizations "${GAME_ID}"
+        list_surplus_civ5_civilizations "${GAME_ID}"
     elif [[ ${GAME_ID} == EU5* ]]; then
         #list_missing_eu5_locations "${GAME_ID}"
         #list_missing_eu5_provinces "${GAME_ID}"

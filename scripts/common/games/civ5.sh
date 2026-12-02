@@ -5,6 +5,7 @@ source "${SCRIPTS_COMMON_DIR}/name_normalisation.sh"
 declare -A CIV5_CITY_NAMES=()
 declare -A CIV5_CIVILIZATIONS=()
 declare -A CIV5_LINKED_CITY_KEYS=()
+declare -A CIV5_LINKED_CIVILIZATIONS=()
 declare -A CIV5_LOCATION_IDS=()
 declare -A CIV5_UNUSED_LOCATION_IDS=()
 declare -A CIV5_LOCATION_GAMEID_COMMENTS=()
@@ -14,6 +15,8 @@ declare -A CIV5_UNUSED_LOCATION_NAME_VALUES=()
 CIV5_CITY_NAMES_LOADED=''
 CIV5_CIVILIZATIONS_LOADED=''
 CIV5_LOCATION_SETS_LOADED=''
+CIV5_LINKED_CITY_KEYS_LOADED=''
+CIV5_LINKED_CIVILIZATIONS_LOADED=''
 
 function addLinesToCiv5Set() {
     local -n TARGET_SET="${1}"
@@ -66,12 +69,28 @@ function loadCiv5LocationSets() {
 }
 
 function loadCiv5LinkedCityKeys() {
+    [ -n "${CIV5_LINKED_CITY_KEYS_LOADED}" ] && return
+    CIV5_LINKED_CITY_KEYS_LOADED=true
+
     local GAME_ID="${1}"
     local CITY_KEY=''
 
     while IFS= read -r CITY_KEY; do
         [ -n "${CITY_KEY}" ] && CIV5_LINKED_CITY_KEYS["${CITY_KEY}"]=1
     done < <(grep "GameId game=\"${GAME_ID}\"" "${LOCATIONS_FILE}" | \
+                sed 's/.*>\([^<]*\)<\/GameId>.*/\1/')
+}
+
+function loadCiv5LinkedCivilizations() {
+    [ -n "${CIV5_LINKED_CIVILIZATIONS_LOADED}" ] && return
+    CIV5_LINKED_CIVILIZATIONS_LOADED=true
+
+    local GAME_ID="${1}"
+    local CIVILIZATION_ID=''
+
+    while IFS= read -r CIVILIZATION_ID; do
+        [ -n "${CIVILIZATION_ID}" ] && CIV5_LINKED_CIVILIZATIONS["${CIVILIZATION_ID}"]=1
+    done < <(grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" | \
                 sed 's/.*>\([^<]*\)<\/GameId>.*/\1/')
 }
 
@@ -96,6 +115,7 @@ function list_missing_civ5_cities() {
 
     loadCiv5CityNames
     loadCiv5LocationSets
+    loadCiv5LinkedCityKeys "${GAME_ID}"
 
     for CITY_KEY in "${!CIV5_CITY_NAMES[@]}"; do
         [ -n "${CIV5_LINKED_CITY_KEYS[${CITY_KEY}]+x}" ] && continue
@@ -126,6 +146,7 @@ function list_surplus_civ5_cities() {
     local CITY_KEY=''
 
     loadCiv5CityNames
+    loadCiv5LinkedCityKeys "${GAME_ID}"
 
     for CITY_KEY in "${!CIV5_LINKED_CITY_KEYS[@]}"; do
         [ -n "${CIV5_CITY_NAMES[${CITY_KEY}]+x}" ] || \
@@ -138,23 +159,56 @@ function list_surplus_civ5_civilizations() {
     local CIVILIZATION_ID=''
 
     loadCiv5Civilizations
+    loadCiv5LinkedCivilizations "${GAME_ID}"
 
-    while IFS= read -r CIVILIZATION_ID; do
-        [ -n "${CIVILIZATION_ID}" ] || continue
+    for CIVILIZATION_ID in "${!CIV5_LINKED_CIVILIZATIONS[@]}"; do
         [ -n "${CIV5_CIVILIZATIONS[${CIVILIZATION_ID}]+x}" ] || \
             echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is defined but it does not exist"
-    done < <(grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" | \
-                sed 's/.*>\([^<]*\)<\/GameId>.*/\1/' | sort -u)
+    done
 }
 
-function validate_civ5_links() {
+function log_missing_civ5_civilization() {
     local GAME_ID="${1}"
-    [ -f "${CIV5_VANILLA_CITY_NAMES_FILE}" ] || return
+    local CIVILIZATION_ID="${2}"
+    local REASON="${3}"
 
-    loadCiv5CityNames
-    loadCiv5LinkedCityKeys "${GAME_ID}"
+    if [ -n "${REASON}" ]; then
+        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing but it could potentially be linked to ${REASON}"
+    else
+        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing"
+    fi
 
-    list_missing_civ5_cities "${GAME_ID}"
-    list_surplus_civ5_cities "${GAME_ID}"
-    list_surplus_civ5_civilizations "${GAME_ID}"
+    echo "      <GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>"
+}
+
+function list_missing_civ5_civilizations() {
+    local GAME_ID="${1}"
+    local CIVILIZATION_ID=''
+    local CIVILIZATION_NAME=''
+    local LANGUAGE_ID_WORDS=''
+    local UNUSED_LANGUAGE_ID_WORDS=''
+
+    loadCiv5Civilizations
+    loadCiv5LinkedCivilizations "${GAME_ID}"
+
+    LANGUAGE_ID_WORDS=$(grep "<Id>" "${LANGUAGES_FILE}" | \
+                            sed 's/^\s*<Id>\(.*\)<\/Id>.*/\1/' | \
+                            grep -oE '[A-Za-z0-9_]+' | tr '[:upper:]' '[:lower:]' | sort -u)
+    UNUSED_LANGUAGE_ID_WORDS=$(grep "<Id>" "${UNUSED_LANGUAGES_FILE}" | \
+                            sed 's/^\s*<Id>\(.*\)<\/Id>.*/\1/' | \
+                            grep -oE '[A-Za-z0-9_]+' | tr '[:upper:]' '[:lower:]' | sort -u)
+
+    for CIVILIZATION_ID in "${!CIV5_CIVILIZATIONS[@]}"; do
+        [ -n "${CIV5_LINKED_CIVILIZATIONS[${CIVILIZATION_ID}]+x}" ] && continue
+
+        CIVILIZATION_NAME=$(echo "${CIVILIZATION_ID#CIVILIZATION_}" | tr '[:upper:]' '[:lower:]')
+
+        if grep -qx "${CIVILIZATION_NAME}" <<< "${LANGUAGE_ID_WORDS}"; then
+            log_missing_civ5_civilization "${GAME_ID}" "${CIVILIZATION_ID}" "an existing language with the same name (${CIVILIZATION_NAME})"
+        elif grep -qx "${CIVILIZATION_NAME}" <<< "${UNUSED_LANGUAGE_ID_WORDS}"; then
+            log_missing_civ5_civilization "${GAME_ID}" "${CIVILIZATION_ID}" "an existing unused language with the same name (${CIVILIZATION_NAME})"
+        else
+            log_missing_civ5_civilization "${GAME_ID}" "${CIVILIZATION_ID}" ''
+        fi
+    done
 }
