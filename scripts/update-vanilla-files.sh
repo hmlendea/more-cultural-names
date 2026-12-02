@@ -3,22 +3,50 @@ source "scripts/common/paths.sh"
 source "${SCRIPTS_COMMON_DIR}/utils.sh"
 source "${SCRIPTS_COMMON_GAMES_DIR}/hoi4.sh"
 
+function get_civ5_assets_dir() {
+    # The Windows and Proton builds ship the assets under Assets, while the
+    # native Aspyr Linux build ships them under steamassets/assets.
+    local CANDIDATE_DIR=''
+
+    for CANDIDATE_DIR in "${CIV5_DIR}/Assets" "${CIV5_DIR}/steamassets/assets"; do
+        if [[ -d "${CANDIDATE_DIR}" ]]; then
+            echo "${CANDIDATE_DIR}"
+            return
+        fi
+    done
+}
+
 function update_civ5_city_names_file() {
     local TARGET_FILE="${1}"
-    local ASSETS_DIR="${CIV5_DIR}/Assets"
+    local ASSETS_DIR
+    ASSETS_DIR=$(get_civ5_assets_dir)
 
-    [ ! -d "${ASSETS_DIR}" ] && return
+    [[ -z "${ASSETS_DIR}" ]] && return
+
+    # Only the English localisations are read, so the names are never taken
+    # from another language that happens to be read first.
+    local CITY_TEXT_FILES=()
+    local CITY_TEXT_FILE
+    while IFS= read -r CITY_TEXT_FILE; do
+        CITY_TEXT_FILES+=("${CITY_TEXT_FILE}")
+    done < <(find "${ASSETS_DIR}" -ipath '*/en_us/*' -iname '*gametext*cit*.xml' | sort)
+
+    [[ ${#CITY_TEXT_FILES[@]} -eq 0 ]] && return
 
     # City names are keyed by four families only; the city-states and the
     # Iroquois, Siamese and Songhai civilisations deviate from the default one.
+    # The _ADJ keys hold city adjectives rather than names, so they are dropped.
     grep -h -oP '<Row Tag="\K(TXT_KEY_(CITY_NAME_|IROQ_CITY_NAME_|SIAM_CITY_NAME_|SONG_CITY_NAME_|CITYSTATE_)[^"]*)' \
-        $(find "${ASSETS_DIR}" -name '*GameText*Cit*.xml' | sort) | \
+        "${CITY_TEXT_FILES[@]}" | \
+        grep -v '_ADJ$' | \
         sort -u > "${TARGET_FILE}.keys"
 
+    local CITY_KEY=''
+    local CITY_NAME=''
     while IFS= read -r CITY_KEY; do
-        local CITY_NAME
-        CITY_NAME=$(grep -h -A1 "Tag=\"${CITY_KEY}\"" $(find "${ASSETS_DIR}" -name '*GameText*Cit*.xml' | sort) | \
+        CITY_NAME=$(grep -h -A1 "Tag=\"${CITY_KEY}\"" "${CITY_TEXT_FILES[@]}" | \
                         sed -n 's/.*<Text>\([^<]*\)<\/Text>.*/\1/p' | head -n 1)
+        CITY_NAME="${CITY_NAME%"${CITY_NAME##*[![:space:]]}"}"
         echo "${CITY_KEY}=${CITY_NAME}"
     done < "${TARGET_FILE}.keys" > "${TARGET_FILE}"
 
@@ -31,12 +59,20 @@ function update_civ5_city_names_file() {
 
 function update_civ5_civilizations_file() {
     local TARGET_FILE="${1}"
-    local ASSETS_DIR="${CIV5_DIR}/Assets"
+    local ASSETS_DIR
+    ASSETS_DIR=$(get_civ5_assets_dir)
 
-    [ ! -d "${ASSETS_DIR}" ] && return
+    [[ -z "${ASSETS_DIR}" ]] && return
 
-    grep -h -oP '<Type>\KCIVILIZATION_[A-Z_0-9]+' \
-        $(find "${ASSETS_DIR}" -name 'CIV5Civilization*.xml' | sort) | \
+    local CIVILIZATION_FILES=()
+    local CIVILIZATION_FILE
+    while IFS= read -r CIVILIZATION_FILE; do
+        CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
+    done < <(find "${ASSETS_DIR}" -iname 'civ5civilization*.xml' | sort)
+
+    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
+
+    grep -h -oP '<Type>\KCIVILIZATION_[A-Z_0-9]+' "${CIVILIZATION_FILES[@]}" | \
         grep -vE '^CIVILIZATION_(BARBARIAN|MINOR)$' | \
         sort -u > "${TARGET_FILE}"
 
