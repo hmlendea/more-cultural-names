@@ -21,6 +21,8 @@ if [ -d "${HOME}/.games/Steam/common" ]; then
     STEAM_APPS_DIR="${HOME}/.games/Steam"
 elif [ -d "${HOME}/.local/share/Steam/steamapps/common" ]; then
     STEAM_APPS_DIR="${HOME}/.local/share/Steam/steamapps"
+elif [ -d "${HOME}/.steam/steam/steamapps/common" ]; then
+    STEAM_APPS_DIR="${HOME}/.steam/steam/steamapps"
 fi
 
 STEAM_GAMES_DIR="${STEAM_APPS_DIR}/common"
@@ -31,6 +33,10 @@ STEAM_WORKSHOP_HOI4_DIR="${STEAM_WORKSHOP_DIR}/content/394360"
 STEAM_WORKSHOP_IR_DIR="${STEAM_WORKSHOP_DIR}/content/859580"
 STEAM_WORKSHOP_Vic3_DIR="${STEAM_WORKSHOP_DIR}/content/529340"
 CK2_LOCAL_MODS_DIR="${HOME}/.paradoxinteractive/Crusader Kings II/mod"
+
+CIV5_DIR="${STEAM_GAMES_DIR}/Sid Meier's Civilization V"
+CIV5_VANILLA_CITY_NAMES_FILE="${VANILLA_FILES_DIR}/Civ5_city_names.txt"
+CIV5_VANILLA_CIVILIZATIONS_FILE="${VANILLA_FILES_DIR}/Civ5_civilizations.txt"
 
 AOD_DIR="${STEAM_GAMES_DIR}/Arsenal of Democracy"
 AOD_LOCALISATIONS_DIR="${AOD_DIR}/config"
@@ -222,7 +228,40 @@ HOI4TGW_STATES_DIR="${HOI4TGW_DIR}/history/states"
 HOI4TGW_LOCALISATIONS_DIR="${HOI4TGW_DIR}/localisation/english"
 HOI4TGW_VANILLA_PARENTAGE_FILE="${VANILLA_FILES_DIR}/hoi4tgw_parentage.txt"
 
-IR_DIR="${STEAM_GAMES_DIR}/ImperatorRome"
+IR_DIR=""
+for IR_INSTALL_DIR in \
+    "${HOME}/.local/share/Steam/steamapps/common/ImperatorRome" \
+    "${HOME}/.steam/steam/steamapps/common/ImperatorRome" \
+    "${HOME}/.games/Steam/common/ImperatorRome"; do
+    if [[ -x "${IR_INSTALL_DIR}/binaries/imperator" ]]; then
+        IR_DIR="${IR_INSTALL_DIR}"
+        break
+    fi
+done
+
+if [[ -z "${IR_DIR}" ]]; then
+    for IR_INSTALL_DIR in \
+        "${HOME}/.local/share/Steam/steamapps/common/ImperatorRome" \
+        "${HOME}/.steam/steam/steamapps/common/ImperatorRome" \
+        "${HOME}/.games/Steam/common/ImperatorRome"; do
+        if [[ -f "${IR_INSTALL_DIR}/binaries/imperator.exe" ]]; then
+            IR_DIR="${IR_INSTALL_DIR}"
+            break
+        fi
+    done
+fi
+
+IR_LOCAL_MODS_DIR=""
+for IR_MODS_DIR in \
+    "${HOME}/.local/share/Paradox Interactive/Imperator/mod" \
+    "${HOME}/.paradoxinteractive/Imperator/mod" \
+    "${STEAM_APPS_DIR}/compatdata/859580/pfx/drive_c/users/steamuser/Documents/Paradox Interactive/Imperator/mod"; do
+    if [[ -d "${IR_MODS_DIR}" ]]; then
+        IR_LOCAL_MODS_DIR="${IR_MODS_DIR}"
+        break
+    fi
+done
+
 IR_CULTURES_DIR="${IR_DIR}/game/common/cultures"
 IR_LOCALISATIONS_DIR="${IR_DIR}/game/localization/english"
 IR_VANILLA_FILE="${VANILLA_FILES_DIR}/ir_province_names.yml"
