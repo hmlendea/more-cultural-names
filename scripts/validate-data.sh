@@ -111,7 +111,7 @@ function checkForSurplusCk3LanguageLinks() {
     done
 }
 
-function checkForMismatchingLanguageLinks() {
+function checkForMismatchingCkLanguageLinks() {
     local GAME="${1}" && shift
     local NO_DIRECTORY_EXISTS=true
 
@@ -226,29 +226,27 @@ function checkForSurplusCkLocationLinks() {
 
 function checkForMissingVic3LanguageLinks() {
     local GAME_ID="${1}"
-    local VANILLA_COUNTRIES_FILE="${VANILLA_FILES_DIR}/${GAME_ID}_countries.txt"
+    local VIC3_CULTURES_DIR="${Vic3_CULTURES_DIR}"
 
-    for COUNTRY_ID in $(diff \
+    [ ! -d "${VIC3_CULTURES_DIR}" ] && return
+
+    for CULTURE_ID in $(diff \
                         <( \
                             grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" |
                             sed 's/.*>\([^<]*\)<\/GameId.*/\1/g' |
-                            sort | uniq \
+                            sort -u \
                         ) <( \
-                            cat "${VANILLA_COUNTRIES_FILE}" | \
-                            awk -F"=" '{print $1}' | \
-                            sort | uniq \
+                            grep -h -oP '^[a-z_]+\s*=\s*\{\s*$' "${VIC3_CULTURES_DIR}"/*.txt | \
+                            sed 's/\s*=\s*{//' | \
+                            sort -u \
                         ) | \
                         grep "^>" | sed 's/^> //g'); do
-        LOCATION_DEFAULT_NAME=$(grep "^${COUNTRY_ID}=" "${VANILLA_COUNTRIES_FILE}" | awk -F"=" '{print $2}')
-        LOCATION_ID=$(nameToLocationId "${LOCATION_DEFAULT_NAME}")
-        LOCATION_ID_FOR_SEARCH=$(locationIdToSearcheableId "${LOCATION_ID}")
-
-        if grep -q "<!-- ${LOCATION_DEFAULT_NAME} -->" "${LANGUAGES_FILE}"; then
-            echo "    > ${GAME_ID}: Language ${COUNTRY_ID} (${LOCATION_DEFAULT_NAME}) is missing (but another GameId \"${LOCATION_DEFAULT_NAME}\" exists)"
-            echo "      <GameId game=\"Vic3\">${COUNTRY_ID}</GameId> <!-- ${LOCATION_DEFAULT_NAME} -->"
+        if grep -q "<!-- ${CULTURE_ID} -->" "${LANGUAGES_FILE}"; then
+            echo "    > ${GAME_ID}: Language ${CULTURE_ID} is missing (but another GameId \"${CULTURE_ID}\" exists)"
+            echo "      <GameId game=\"${GAME_ID}\">${CULTURE_ID}</GameId>"
         else
-            echo "    > ${GAME_ID}: Language ${COUNTRY_ID} (${LOCATION_DEFAULT_NAME}) is missing"
-            echo "      <GameId game=\"Vic3\">${COUNTRY_ID}</GameId> <!-- ${LOCATION_DEFAULT_NAME} -->"
+            echo "    > ${GAME_ID}: Language ${CULTURE_ID} is missing"
+            echo "      <GameId game=\"${GAME_ID}\">${CULTURE_ID}</GameId>"
         fi
     done
 }
@@ -256,11 +254,12 @@ function checkForMissingVic3LanguageLinks() {
 function checkForMismatchingLanguageLinks() {
     local GAME_ID="${1}" && shift
 
-    if [[ ${GAME_ID} == Vic3* ]]; then
+    if [[ ${GAME_ID} == CK3* ]]; then
+        checkForMismatchingCkLanguageLinks "${GAME_ID}" "${@}"
+    elif [[ ${GAME_ID} == Vic3* ]]; then
         checkForMissingVic3LanguageLinks "${GAME_ID}"
     fi
 }
-
 function checkForMismatchingLocationLinks() {
     local GAME_ID="${1}" && shift
     local VANILLA_FILE="${1}" && shift
@@ -306,10 +305,11 @@ function validate_links() {
         list_surplus_ir_provinces "${GAME_ID}"
         list_mismatching_ir_localisations "${GAME_ID}"
     elif [[ ${GAME_ID} == Vic3* ]]; then
-        list_surplus_vic3_hubs "${GAME_ID}"
-        list_surplus_vic3_states "${GAME_ID}"
         #list_missing_vic3_hubs "${GAME_ID}"
         #list_missing_vic3_states "${GAME_ID}"
+        list_surplus_vic3_hubs "${GAME_ID}"
+        list_surplus_vic3_states "${GAME_ID}"
+        checkForMismatchingLanguageLinks "${GAME_ID}"
         checkDefaultVic3Localisations "${GAME_ID}" "${LOCALISATIONS_DIR}"
     fi
 }
