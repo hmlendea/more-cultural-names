@@ -237,8 +237,8 @@ function update-vic3-files() {
     local COUNTRIES_DIR="${3}"
     local STATES_DIR="${4}"
 
-    #update-vic3-countries "${GAME_ID}" "${LOCALISATIONS_DIR}" "${COUNTRIES_DIR}"
-    #update-vic3-states "${GAME_ID}" "${LOCALISATIONS_DIR}" "${STATES_DIR}"
+    update-vic3-countries "${GAME_ID}" "${LOCALISATIONS_DIR}" "${COUNTRIES_DIR}"
+    update-vic3-states "${GAME_ID}" "${LOCALISATIONS_DIR}" "${STATES_DIR}"
     update-vic3-hubs "${GAME_ID}" "${LOCALISATIONS_DIR}"
 }
 
