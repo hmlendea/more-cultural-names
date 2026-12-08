@@ -119,7 +119,7 @@ function list_mismatching_vic3_cultures() {
         LANGUAGE_ID=$(getMatchingVic3LanguageId "${CULTURE_ID}")
         [[ -z "${LANGUAGE_ID}" ]] && continue
         echo "    > ${GAME_ID}: Culture ${CULTURE_ID} is missing a language link. Find it with: <Id>${LANGUAGE_ID}</Id>"
-        echo "      <GameId game=\"${GAME_ID}\">${CULTURE_ID}</GameId> (Language: ${LANGUAGE_ID})"
+        echo "      <GameId game=\"${GAME_ID}\">${CULTURE_ID}</GameId>"
     done < <(
         comm -23 \
             <(sort -u "${VANILLA_CULTURES_FILE}") \
