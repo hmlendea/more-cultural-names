@@ -28875,7 +28875,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>at-taif</Id>
+    <Id>at-taif_hejaz</Id>
     <GeoNamesId>107968</GeoNamesId>
     <WikidataId>Q182640</WikidataId>
     <GameIds>
@@ -28898,6 +28898,7 @@
       <GameId game="CK3SoW">c_taif</GameId> <!-- Ta'if -->
       <GameId game="CK3TFE">b_at-taif</GameId> <!-- At-Ta'if -->
       <GameId game="CK3TFE">c_taif</GameId> <!-- Ta'if -->
+      <GameId game="EU5" type="Province">taif_province</GameId> <!-- Aṭ-Ṭā'if -->
       <GameId game="HOI4MDM" type="City" parent="177">3354</GameId> <!-- At-Tā'if -->
       <GameId game="IR_AoE">7576</GameId> <!-- Ta'if -->
       <GameId game="IR_INV">7576</GameId> <!-- Ta'if -->
@@ -51661,6 +51662,36 @@
     </GameIds>
     <Names>
       <Name language="Swedish" value="Björkvík" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>schwarzwald_germany</Id>
+    <WikidataId>Q4204</WikidataId>
+    <GameIds>
+      <GameId game="EU5" type="Province">schwarzwald_province</GameId> <!-- Black Forest -->
+    </GameIds>
+    <FallbackLocations>
+      <LocationId>black_forest_colorado</LocationId>
+    </FallbackLocations>
+    <Names>
+      <Name language="Afrikaans" value="Swartwoud" />
+      <Name language="Basque" value="Oihan Beltza" />
+      <Name language="English" value="Black Forest" />
+      <Name language="French" value="Forêt-Noire" />
+      <Name language="Frisian_West" value="Swarte Wâld" />
+      <Name language="German" value="Schwarzwald" />
+      <Name language="Spanish" value="Selva Negra" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>black_forest_colorado</Id>
+    <WikidataId>Q880249</WikidataId>
+    <FallbackLocations>
+      <LocationId>black_forest</LocationId>
+    </FallbackLocations>
+    <Names>
+      <Name language="English" value="Black Forest" />
+      <Name language="Navajo" value="Ńdíshchííʼ Łání" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -104114,6 +104145,7 @@
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_RAPANUI</GameId> <!-- Rapa Nui -->
       <GameId game="EU4" type="Province">1713</GameId> <!-- Easter Island -->
+      <GameId game="EU5" type="Province">rapa_nui_province</GameId> <!-- Rapa Nui -->
       <GameId game="HOI4" type="State">948</GameId> <!-- Easter Island -->
       <GameId game="HOI4MDM" type="State">942</GameId> <!-- Isla de Pascua -->
     </GameIds>
@@ -151046,7 +151078,21 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>ismail</Id>
+    <Id>isleta_pueblo</Id>
+    <GameIds>
+      <GameId game="EU5" type="Province">shiewhibak_province</GameId> <!-- Shiewhibak -->
+    </GameIds>
+    <WikidataId>Q1493034</WikidataId>
+    <Names>
+      <Name language="English" value="Pueblo of Isleta" />
+      <Name language="Keres_West" value="Dîiw'a'ane" />
+      <Name language="Navajo" value="Naatoohó" />
+      <Name language="Spanish" value="Pueblo de Isleta" />
+      <Name language="Tiwa_South" value="Shiewhibak" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>ismail_romania</Id>
     <WikidataId>Q147739</WikidataId>
     <GameIds>
       <GameId game="HOI4MDM" type="City" parent="333">3704</GameId> <!-- Izmayil -->
@@ -152667,6 +152713,7 @@
       <GameId game="CK3TBA">d_smyrne</GameId> <!-- Smyrne -->
       <GameId game="CK3TFE">b_smyrna</GameId> <!-- Smyrna -->
       <GameId game="CK3TFE">k_saruhan</GameId> <!-- Saruhan -->
+      <GameId game="EU5" type="Province">saruhan_province</GameId> <!-- Saruhan -->
       <GameId game="EU5" type="Province">smyrna_province</GameId> <!-- Smyrna -->
       <GameId game="HOI4" type="City" parent="339">4112</GameId> <!-- Izmir -->
       <GameId game="HOI4" type="State">339</GameId> <!-- Izmir -->
@@ -154314,6 +154361,21 @@
       <Name language="Finnish" value="Japanin Imperiumi" />
       <Name language="Japanese" value="Dai Nippon Teikoku" comment="Or Dai Nihon Teikoku" />
       <Name language="Manx" value="Impiraght ny Shapaan" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>japan_sea</Id>
+    <WikidataId>Q27092</WikidataId>
+    <GameIds>
+      <GameId game="EU5" type="Province">sea_of_japan</GameId> <!-- Sea of Japan -->
+    </GameIds>
+    <Names>
+      <Name language="English" value="Sea of Japan" />
+      <Name language="Korean_North" value="Chosŏn Tonghae" />
+      <Name language="Korean_South" value="Tonghae" />
+      <Name language="Manchu" value="Dergi Mederi" />
+      <Name language="Russian" value="Yaponskoye More" />
+      <Name language="Spanish" value="Mar del Japón" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -236905,6 +236967,7 @@
     <Id>nyala_sudan</Id>
     <WikidataId>Q851576</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">south_darfur_province</GameId> <!-- Nyala -->
       <GameId game="HOI4" type="City" parent="887">1960</GameId> <!-- Nyala -->
       <GameId game="HOI4MDM" type="City" parent="224">1960</GameId> <!-- Nyala -->
       <GameId game="HOI4TGW" type="City" parent="549">1960</GameId> <!-- Nyala -->
@@ -239176,6 +239239,36 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>okhotsk_sea</Id>
+    <WikidataId>Q41602</WikidataId>
+    <GameIds>
+      <GameId game="EU5" type="Province">sea_okhotsk_province</GameId> <!-- Sea of Okhotsk -->
+    </GameIds>
+    <Names>
+      <Name language="Afrikaans" value="See van Ochotsk" />
+      <Name language="Asturian" value="Mar d'Ojotsk" />
+      <Name language="Belarussian" value="Axóckaje Móra" />
+      <Name language="Chechen" value="Oxotan Hord" />
+      <Name language="Chuvash" value="Oh̬ot Tinĕs̬ĕ" />
+      <Name language="English" value="Sea of Okhotsk" />
+      <Name language="French" value="Mer d'Okhotsk" />
+      <Name language="Frisian_North" value="Ochotskisk Sia" />
+      <Name language="Frisian_West" value="See fan Ochotsk" />
+      <Name language="Icelandic" value="Okotskhaf" />
+      <Name language="Italian" value="Mare di Ochotsk" />
+      <Name language="Japanese" value="Ohōtsuku-kai" />
+      <Name language="Komi_Permyak" value="Okata Saridź" />
+      <Name language="Mari_Meadow" value="Ohotsk Teŋyz" />
+      <Name language="Mingrelian" value="Oxoṭiš Zuɣa" />
+      <Name language="Ossetic" value="Oxotæjy Denǵyz" />
+      <Name language="Russian" value="Oxótskoje Móre" />
+      <Name language="Spanish" value="Mar de Ojotsk" />
+      <Name language="Tatar" value="Oxot Diñgeze" />
+      <Name language="Ukrainian" value="Oxótsʹke Móre" />
+      <Name language="Yakut" value="Laamı Bayğal" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>okic</Id>
     <WikidataId>Q921026</WikidataId>
     <GameIds>
@@ -239832,7 +239925,7 @@
       <GameId game="CK3TFE">b_olesnica_MPL</GameId> <!-- Oleśnica -->
     </GameIds>
     <FallbackLocations>
-      <LocationId>olesnica_lowersilesia</LocationId>
+      <LocationId>olesnica_silesia</LocationId>
     </FallbackLocations>
     <Names>
       <Name language="Polish" value="Oleśnica" />
@@ -243677,7 +243770,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>ostroh</Id>
+    <Id>ostroh_volhynia</Id>
     <WikidataId>Q140671</WikidataId>
     <GameIds>
       <GameId game="CK2">b_ostroh</GameId> <!-- Ostroh -->
@@ -243691,6 +243784,7 @@
       <GameId game="CK3MBP">b_ostroh</GameId> <!-- Ostroh -->
       <GameId game="CK3SoW">b_ostroh</GameId> <!-- Ostroh -->
       <GameId game="CK3TFE">b_ostroh</GameId> <!-- Ostroh -->
+      <GameId game="EU5" type="Province">rivne_province</GameId> <!-- Ostroh -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="ʾAūstrūh" />
@@ -265322,6 +265416,7 @@
       <GameId game="CK3SoW">c_radomska</GameId> <!-- Radom -->
       <GameId game="CK3TFE">b_radom</GameId> <!-- Radom -->
       <GameId game="CK3TFE">c_radomska</GameId> <!-- Radom -->
+      <GameId game="EU5" type="Province">radom_province</GameId> <!-- Radom -->
       <GameId game="HOI4" type="City" parent="90">3458</GameId> <!-- Radom -->
       <GameId game="HOI4MDM" type="City" parent="114">3458</GameId> <!-- Radom -->
       <GameId game="HOI4TGW" type="City" parent="90">3458</GameId> <!-- Radom -->
@@ -266996,6 +267091,7 @@
       <GameId game="CK3SoW">c_raqqa</GameId> <!-- Raqqa -->
       <GameId game="CK3TFE">b_raqqa</GameId> <!-- Callinicum -->
       <GameId game="CK3TFE">c_raqqa</GameId> <!-- Callinicum -->
+      <GameId game="EU5" type="Province">raqqa_province</GameId> <!-- Ar-Raqqah -->
       <GameId game="HOI4MDM" type="City" parent="191">1606</GameId> <!-- Raqqa -->
       <GameId game="IR">804</GameId> <!-- Soura -->
       <GameId game="IR_AoE">804</GameId> <!-- Soura -->
@@ -267176,7 +267272,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>raseiniai</Id>
+    <Id>raseiniai_samogitia</Id>
     <WikidataId>Q658562</WikidataId>
     <GameIds>
       <GameId game="CK2">b_raseiniai</GameId> <!-- Raseiniai -->
@@ -267198,6 +267294,7 @@
       <GameId game="CK3SoW">c_raseiniai</GameId> <!-- Raseiniai -->
       <GameId game="CK3TFE">b_raseiniai</GameId> <!-- Raseiniai -->
       <GameId game="CK3TFE">c_raseiniai</GameId> <!-- Raseiniai -->
+      <GameId game="EU5" type="Province">raseiniai_province</GameId> <!-- Raseiniai -->
     </GameIds>
     <Names>
       <Name language="Bavarian" value="Rushigen" adjective="Rushigenisch" />
@@ -267222,7 +267319,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>raska</Id>
+    <Id>rashka_serbia</Id>
     <WikidataId>Q856332</WikidataId>
     <GameIds>
       <GameId game="CK2">c_rashka</GameId> <!-- Rashka -->
@@ -267246,6 +267343,7 @@
       <GameId game="CK3MBP">d_rashka</GameId> <!-- Raška -->
       <GameId game="CK3SoW">c_rashka</GameId> <!-- Raška -->
       <GameId game="CK3SoW">d_rashka</GameId> <!-- Raška -->
+      <GameId game="EU5" type="Province">raska_province</GameId> <!-- Raška -->
     </GameIds>
     <Names>
       <Name language="Albanian" value="Rashkës" />
@@ -268156,6 +268254,7 @@
     <WikidataId>Q23406</WikidataId>
     <GameIds>
       <GameId game="EU4" type="Province">1329</GameId> <!-- Red Sea -->
+      <GameId game="EU5" type="Province">red_sea_province</GameId> <!-- Red Sea -->
       <GameId game="IR">1473</GameId> <!-- Sinus Arabicus -->
       <GameId game="IR">1474</GameId> <!-- Sinus Arabicus -->
       <GameId game="IR">1475</GameId> <!-- Sinus Arabicus -->
@@ -269679,6 +269778,18 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>rewa_kantha</Id>
+    <WikidataId>Q11945473</WikidataId>
+    <GameIds>
+      <GameId game="EU5" type="Province">rewa_kantha</GameId> <!-- Rewa kantha -->
+    </GameIds>
+    <Names>
+      <Name language="Catalan" value="Rewa Kantha" />
+      <Name language="Gujarati" value="Rēvā Kāṇṭhā" />
+      <Name language="Tamil" value="Rēvā Kantā" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>reydarfjall</Id>
     <WikidataId>Q27001356</WikidataId>
     <GameIds>
@@ -270360,7 +270471,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>rhodopes</Id>
+    <Id>rhodopes_greece</Id>
     <WikidataId>Q208604</WikidataId> <!-- Or Q2528747 for the Roman province -->
     <GameIds>
       <GameId game="CK3">c_rhodopes</GameId> <!-- Rhodopes -->
@@ -270371,6 +270482,7 @@
       <GameId game="CK3IBL">c_rhodopes</GameId> <!-- Rhodopes -->
       <GameId game="CK3MBP">c_rhodopes</GameId> <!-- Rhodopes -->
       <GameId game="CK3SoW">c_rhodopes</GameId> <!-- Rhodopes -->
+      <GameId game="EU5" type="Province">rhodopes_province</GameId> <!-- Rhodopes -->
       <GameId game="IR_INV">492</GameId> <!-- Rhodope -->
       <GameId game="IR_TI">492</GameId> <!-- Rhodope -->
     </GameIds>
@@ -270454,6 +270566,7 @@
       <GameId game="CK3TFE">b_rhodos</GameId> <!-- Rhodus -->
       <GameId game="CK3TFE">c_rhodos</GameId> <!-- Rhodus -->
       <GameId game="EU5" type="Location">rodos</GameId> <!-- Ródos -->
+      <GameId game="EU5" type="Province">rodos_province</GameId> <!-- Rhodes -->
       <GameId game="HOI4" type="City" parent="164">10007</GameId> <!-- Rhodes -->
       <GameId game="HOI4MDM" type="City" parent="143">10007</GameId> <!-- Ródos -->
       <GameId game="HOI4TGW" type="City" parent="164">10007</GameId> <!-- Rhodes -->
@@ -270701,11 +270814,12 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>ribatejo</Id>
+    <Id>ribatejo_portugal</Id>
     <WikidataId>Q841323</WikidataId>
     <GameIds>
       <GameId game="CK2HIP">d_ribatejo</GameId> <!-- Ribatejo -->
       <GameId game="CK3MBP">d_ribatejo</GameId> <!-- Ribatejo -->
+      <GameId game="EU5" type="Province">ribatejo_province</GameId> <!-- Ribatejo -->
     </GameIds>
     <Names>
       <Name language="Chinese" value="Lǐbātèrú" />
@@ -271140,6 +271254,7 @@
       <GameId game="CK3IBL">d_bonde_la_ufa</GameId> <!-- Bonde la Ufa -->
       <GameId game="CK3MBP">d_bonde_la_ufa</GameId> <!-- Bonde la Ufa -->
       <GameId game="CK3TFE">d_bonde_la_ufa</GameId> <!-- Bonde la Ufa -->
+      <GameId game="EU5" type="Province">rift_valley_province</GameId> <!-- Rift Valley -->
       <GameId game="HOI4MDM" type="State">244</GameId> <!-- Rift Valley -->
       <GameId game="Vic3" type="State">STATE_RIFT_VALLEY</GameId> <!-- Rift Valley -->
     </GameIds>
@@ -272609,6 +272724,7 @@
       <GameId game="CK3MBP">c_rogalandi</GameId> <!-- Rogaland -->
       <GameId game="CK3SoW">c_rogalandi</GameId> <!-- Rogaland -->
       <GameId game="CK3TFE">c_rogalandi</GameId> <!-- Rogaland -->
+      <GameId game="EU5" type="Province">rogaland_province</GameId> <!-- Rogaland -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Rūġālānd" />
@@ -272778,7 +272894,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>romagna</Id>
+    <Id>romagna_italy</Id>
     <WikidataId>Q244482</WikidataId>
     <GameIds>
       <GameId game="CK2">d_romagna</GameId> <!-- Romagna -->
@@ -272800,6 +272916,7 @@
       <GameId game="CK3MBP">k_romagna</GameId> <!-- Romagna -->
       <GameId game="CK3SoW">d_romagna</GameId> <!-- Romagna -->
       <GameId game="CK3SoW">k_romagna</GameId> <!-- Romagna -->
+      <GameId game="EU5" type="Province">romagna_province</GameId> <!-- Romagna -->
       <GameId game="Vic3" type="State">STATE_ROMAGNA</GameId> <!-- Romagna -->
     </GameIds>
     <Names>
@@ -274127,6 +274244,7 @@
       <GameId game="CK2HIP">b_roscommon</GameId> <!-- Roscommon -->
       <GameId game="CK2RoI">b_roscommon</GameId> <!-- Roscommon -->
       <GameId game="EU5" type="Location">roscommon</GameId> <!-- Roscommon -->
+      <GameId game="EU5" type="Province">roscommon_province</GameId> <!-- Roscommon -->
     </GameIds>
     <Names>
       <Name language="Bulgarian" value="Roskoman" />
@@ -274210,7 +274328,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>rosello</Id>
+    <Id>rosello_catalonia</Id>
     <WikidataId>Q51279</WikidataId>
     <GameIds>
       <GameId game="CK2">c_rosello</GameId> <!-- Rosello -->
@@ -274225,6 +274343,7 @@
       <GameId game="CK3MBP">c_rosello</GameId> <!-- Rosello -->
       <GameId game="CK3MBP">d_rosello</GameId> <!-- Rosello -->
       <GameId game="CK3TFE">c_rossello</GameId> <!-- Ruscino -->
+      <GameId game="EU5" type="Province">rosello_province</GameId> <!-- Roselló -->
       <GameId game="IR_AoE">2257</GameId> <!-- Ruscino -->
       <GameId game="IR_INV">2257</GameId> <!-- Ruscino -->
       <GameId game="IR_TI">2257</GameId> <!-- Ruscino -->
@@ -274234,7 +274353,7 @@
       <Name language="Arabic" value="Rūzīlū" comment="Or Rusl'un" />
       <Name language="Aragonese" value="Rosellón" />
       <Name language="Basque" value="Rozeion" />
-      <Name language="Catalan_Old" value="Roselló" />
+      <Name language="Catalan" value="Roselló" />
       <Name language="Chinese" value="Luósāiluò" />
       <Name language="English" value="Rosello" />
       <Name language="French_Old" value="Roussillon" />
@@ -274489,6 +274608,7 @@
       <GameId game="CK3TFE">b_roslavl</GameId> <!-- Roslavl -->
       <GameId game="CK3TFE">c_roslavl</GameId> <!-- Roslavl -->
       <GameId game="EU5" type="Location">roslavl</GameId> <!-- Roslavl -->
+      <GameId game="EU5" type="Province">roslavl_province</GameId> <!-- Roslavl -->
       <GameId game="HOI4" type="City" parent="243">11336</GameId> <!-- Roslavl -->
       <GameId game="HOI4" type="State">243</GameId> <!-- Roslavl -->
       <GameId game="HOI4MDM" type="City" parent="654">236</GameId> <!-- Roslavl -->
@@ -274629,7 +274749,27 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>rostov</Id>
+    <Id>rostov_on_don</Id>
+    <WikidataId>Q908</WikidataId>
+    <GameIds>
+      <GameId game="CK2">b_rostovnadonu</GameId> <!-- Rostov-na-Donu -->
+      <GameId game="CK2RoI">b_rostovnadonu</GameId> <!-- Rostov-na-Donu -->
+      <GameId game="HOI4MDM" type="City" parent="667">9417</GameId> <!-- Rostov-na-Donu -->
+      <GameId game="Vic3" type="Hub">STATE_ROSTOV_city</GameId> <!-- Rostov-on-Don -->
+    </GameIds>
+    <Names>
+      <Name language="Dutch" value="Rostov aan de Don" />
+      <Name language="English" value="Rostov-on-Don" />
+      <Name language="Ladin" value="Rostov sul Don" />
+      <Name language="Polish" value="Rostów nad Donem" />
+      <Name language="Romanian" value="Rostov pe Don" />
+      <Name language="Russian" value="Rostov-na-Donu" />
+      <Name language="Slovak" value="Rostov nad Donom" />
+      <Name language="Spanish" value="Rostov del Don" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>rostov_vladimir</Id>
     <WikidataId>Q193342</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_ROSTOV</GameId> <!-- Rostov -->
@@ -274652,6 +274792,7 @@
       <GameId game="CK3MBP">d_rostov</GameId> <!-- Rostov -->
       <GameId game="CK3SoW">b_rostov</GameId> <!-- Rostov -->
       <GameId game="EU5" type="Location">rostov</GameId> <!-- Rostov -->
+      <GameId game="EU5" type="Province">rostov_province</GameId> <!-- Rostov -->
       <GameId game="HOI4" type="City" parent="218">9417</GameId> <!-- Rostov -->
       <GameId game="HOI4" type="State">218</GameId> <!-- Rostov -->
       <GameId game="HOI4MDM" type="State">667</GameId> <!-- Rostov -->
@@ -274676,26 +274817,6 @@
       <Name language="Polish" value="Rostów" />
       <Name language="Severian" value="Rostovŭ" />
       <Name language="Volhynian" value="Rostovŭ" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>rostov_on_don</Id>
-    <WikidataId>Q908</WikidataId>
-    <GameIds>
-      <GameId game="CK2">b_rostovnadonu</GameId> <!-- Rostov-na-Donu -->
-      <GameId game="CK2RoI">b_rostovnadonu</GameId> <!-- Rostov-na-Donu -->
-      <GameId game="HOI4MDM" type="City" parent="667">9417</GameId> <!-- Rostov-na-Donu -->
-      <GameId game="Vic3" type="Hub">STATE_ROSTOV_city</GameId> <!-- Rostov-on-Don -->
-    </GameIds>
-    <Names>
-      <Name language="Dutch" value="Rostov aan de Don" />
-      <Name language="English" value="Rostov-on-Don" />
-      <Name language="Ladin" value="Rostov sul Don" />
-      <Name language="Polish" value="Rostów nad Donem" />
-      <Name language="Romanian" value="Rostov pe Don" />
-      <Name language="Russian" value="Rostov-na-Donu" />
-      <Name language="Slovak" value="Rostov nad Donom" />
-      <Name language="Spanish" value="Rostov del Don" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -275099,7 +275220,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>rouergue</Id>
+    <Id>rouergue_guyenne</Id>
     <WikidataId>Q590016</WikidataId>
     <GameIds>
       <GameId game="CK2">c_rouergue</GameId> <!-- Rouergue -->
@@ -275115,6 +275236,7 @@
       <GameId game="CK3MBP">d_rouergue</GameId> <!-- Rouergue -->
       <GameId game="CK3SoW">c_rouergue</GameId> <!-- Rouergue -->
       <GameId game="CK3TFE">c_rouergue</GameId> <!-- Rutenorum -->
+      <GameId game="EU5" type="Province">rouergue_province</GameId> <!-- Rouergue -->
     </GameIds>
     <Names>
       <Name language="Breton" value="Roergue" />
@@ -276557,6 +276679,7 @@
       <GameId game="CK3MBP">b_pereyaslavl_ryazanski</GameId> <!-- Pereyaslavl Ryazanski -->
       <GameId game="CK3SoW">b_pereyaslavl_ryazanski</GameId> <!-- Pereyaslavl Ryazanski -->
       <GameId game="EU5" type="Location">ryazan</GameId> <!-- Ryazan -->
+      <GameId game="EU5" type="Province">ryazan_province</GameId> <!-- Ryazan -->
       <GameId game="HOI4" type="City" parent="254">11248</GameId> <!-- Ryazan -->
       <GameId game="HOI4" type="State">254</GameId> <!-- Ryazan -->
       <GameId game="HOI4MDM" type="City" parent="655">11379</GameId> <!-- Ryazan -->
@@ -276908,6 +277031,7 @@
       <GameId game="CK3SoW">b_rylsk</GameId> <!-- Rylsk -->
       <GameId game="CK3TFE">b_rylsk</GameId> <!-- Rylsk -->
       <GameId game="EU5" type="Location">rylsk</GameId> <!-- Rylsk -->
+      <GameId game="EU5" type="Province">rylsk_province</GameId> <!-- Rylsk -->
       <GameId game="IR_ABW">3397</GameId> <!-- Rylsk -->
     </GameIds>
     <Names>
@@ -277045,12 +277169,13 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>rzhev</Id>
+    <Id>rzhev_tver</Id>
     <WikidataId>Q191465</WikidataId>
     <GameIds>
       <GameId game="CK2HIP">b_rzhev</GameId> <!-- Rzeva -->
       <GameId game="CK3MBP">c_vyazma</GameId> <!-- Rzhev -->
       <GameId game="EU5" type="Location">rzhev</GameId> <!-- Rzhev -->
+      <GameId game="EU5" type="Province">rzhev_province</GameId> <!-- Rzhev -->
       <GameId game="HOI4" type="City" parent="246">11349</GameId> <!-- Rzhev -->
       <GameId game="HOI4" type="State">246</GameId> <!-- Rzhev -->
       <GameId game="HOI4MDM" type="City" parent="649">11349</GameId> <!-- Rzhev -->
@@ -277567,6 +277692,7 @@
       <GameId game="CK3SoW">c_sabzevar</GameId> <!-- Sabzevar -->
       <GameId game="CK3TFE">c_sabzevar</GameId> <!-- Sabzevar -->
       <GameId game="EU5" type="Location">sabzevar</GameId> <!-- Sabzevār -->
+      <GameId game="EU5" type="Province">sabzevar_province</GameId> <!-- Sabzevār -->
       <GameId game="HOI4MDM" type="City" parent="402">14678</GameId> <!-- Sabzevar -->
       <GameId game="Vic3" type="Hub">STATE_KHORASAN_farm</GameId> <!-- Sabzevar -->
     </GameIds>
@@ -277670,6 +277796,7 @@
     <WikidataId>Q18013</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_SACRAMENTO</GameId> <!-- Sacramento -->
+      <GameId game="EU5" type="Province">sacramento_province</GameId> <!-- Sacramento -->
       <GameId game="HOI4" type="City" parent="378">9713</GameId> <!-- Sacramento -->
       <GameId game="HOI4MDM" type="City" parent="811">9713</GameId> <!-- Sacramento -->
       <GameId game="HOI4TGW" type="City" parent="378">9713</GameId> <!-- Sacramento -->
@@ -277859,6 +277986,7 @@
     <GameIds>
       <GameId game="CK2">b_safranbolu</GameId> <!-- Safranbolu -->
       <GameId game="CK2RoI">b_safranbolu</GameId> <!-- Safranbolu -->
+      <GameId game="EU5" type="Province">safranbolu_province</GameId> <!-- Safranbolu -->
     </GameIds>
     <Names>
       <Name language="Greek" value="Saframpolis" />
@@ -277898,6 +278026,7 @@
     <Id>saguenay</Id>
     <WikidataId>Q1796233</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">saguenay_province</GameId> <!-- Saguenay -->
       <GameId game="HOI4" type="City" parent="863">12223</GameId> <!-- Saguenay -->
       <GameId game="HOI4MDM" type="City" parent="762">12223</GameId> <!-- Saguenay -->
       <GameId game="HOI4TGW" type="City" parent="466">12223</GameId> <!-- Saguenay -->
@@ -280965,7 +281094,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>saintonge</Id>
+    <Id>saintonge_poitou_city</Id>
     <WikidataId>Q1509703</WikidataId>
     <GameIds>
       <GameId game="CK3">b_saintonge</GameId> <!-- Saintonge -->
@@ -280976,6 +281105,7 @@
       <GameId game="CK3MBP">b_saintonge</GameId> <!-- Saintonge -->
       <GameId game="CK3SoW">b_saintonge</GameId> <!-- Saintonge -->
       <GameId game="CK3TFE">b_saintonge</GameId> <!-- Mediolanum Santonum -->
+      <GameId game="EU5" type="Province">saintonge_province</GameId> <!-- Saintonge -->
     </GameIds>
     <Names>
       <Name language="Basque" value="Zandoina" />
@@ -281000,7 +281130,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>saintonge_region</Id>
+    <Id>saintonge_poitou_region</Id>
     <WikidataId>Q110094988</WikidataId>
     <GameIds>
       <GameId game="CK2">c_saintonge</GameId> <!-- Saintonge -->
@@ -281018,7 +281148,7 @@
       <GameId game="CK3TFE">c_saintonge</GameId> <!-- Santonorum -->
     </GameIds>
     <FallbackLocations>
-      <LocationId>saintonge</LocationId>
+      <LocationId>saintonge_poitou_city</LocationId>
     </FallbackLocations>
     <Names>
       <Name language="Latin" value="Santonia" adjective="Santonianus" />
@@ -282374,6 +282504,7 @@
       <GameId game="CK3SoW">b_saluzzo</GameId> <!-- Saluzzo -->
       <GameId game="CK3TFE">b_saluzzo</GameId> <!-- Saluzzo -->
       <GameId game="EU5" type="Location">saluzzo</GameId> <!-- Saluzzo -->
+      <GameId game="EU5" type="Province">saluzzo_province</GameId> <!-- Saluzzo -->
     </GameIds>
     <Names>
       <Name language="Armenian" value="Salowc’o" />
@@ -282824,6 +282955,7 @@
       <GameId game="CK3TFE">c_samarkand</GameId> <!-- Samarkand -->
       <GameId game="EU4" type="Province">454</GameId> <!-- Samarkand -->
       <GameId game="EU5" type="Location">samarkand</GameId> <!-- Samarkand -->
+      <GameId game="EU5" type="Province">samarkand_province</GameId> <!-- Samarkand -->
       <GameId game="HOI4" type="City" parent="830">10671</GameId> <!-- Samarkand -->
       <GameId game="HOI4MDM" type="City" parent="726">10671</GameId> <!-- Samarkand -->
       <GameId game="HOI4TGW" type="City" parent="405">10671</GameId> <!-- Samarkand -->
@@ -283080,6 +283212,7 @@
     <GameIds>
       <GameId game="CK2HIP">d_mingrelia</GameId> <!-- Samegrelo -->
       <GameId game="CK3MBP">d_mingrelia</GameId> <!-- Samegrelo -->
+      <GameId game="EU5" type="Province">samegrelo_province</GameId> <!-- Samegrelo -->
     </GameIds>
     <Names>
       <Name language="Armenian" value="Megrelia" />
@@ -284573,7 +284706,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sandomierz</Id>
+    <Id>sandomierz_poland</Id>
     <GeoNamesId>759603</GeoNamesId>
     <WikidataId>Q193177</WikidataId>
     <GameIds>
@@ -284612,6 +284745,7 @@
       <GameId game="CK3TFE">b_sandomierz</GameId> <!-- Sandomierz -->
       <GameId game="CK3TFE">c_sandomierska</GameId> <!-- Sandomierz -->
       <GameId game="CK3TFE">d_sandomiersk</GameId> <!-- Sandomiersk -->
+      <GameId game="EU5" type="Province">sandomierz_province</GameId> <!-- Sandomierz -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Sadmārah" />
@@ -284856,6 +284990,7 @@
     <WikidataId>Q2708780</WikidataId>
     <GameIds>
       <GameId game="EU5" type="Location">sangmelima</GameId> <!-- Sangmelima -->
+      <GameId game="EU5" type="Province">sangmelima_province</GameId> <!-- Sangmelima -->
       <GameId game="HOI4MDM" type="City" parent="321">11327</GameId> <!-- Sangmélima -->
     </GameIds>
     <Names>
@@ -287088,6 +287223,7 @@
       <GameId game="CK3IBL">c_saratov</GameId> <!-- Sar Atau -->
       <GameId game="CK3MBP">c_saratov</GameId> <!-- Sar Atau -->
       <GameId game="CK3SoW">c_saratov</GameId> <!-- Sar Atau -->
+      <GameId game="EU5" type="Province">saratov_province</GameId> <!-- Saratov -->
       <GameId game="HOI4" type="City" parent="239">3578</GameId> <!-- Saratov -->
       <GameId game="HOI4" type="State">239</GameId> <!-- Saratov -->
       <GameId game="HOI4MDM" type="City" parent="1130">3578</GameId> <!-- Saratov -->
@@ -287517,6 +287653,7 @@
     <WikidataId>Q193522</WikidataId>
     <GameIds>
       <GameId game="CK2HIP">b_sarov</GameId> <!-- Sarov -->
+      <GameId game="EU5" type="Province">sarov_province</GameId> <!-- Sarov -->
       <GameId game="HOI4MDM" type="City" parent="660">9407</GameId> <!-- Sarov -->
     </GameIds>
     <Names>
@@ -287803,6 +287940,7 @@
       <GameId game="HOI4" type="State">469</GameId> <!-- Saskatchewan -->
       <GameId game="HOI4MDM" type="State">756</GameId> <!-- Saskatchewan -->
       <GameId game="HOI4TGW" type="State">469</GameId> <!-- Saskatchewan -->
+      <GameId game="EU5" type="Province">saskatchewan_province</GameId> <!-- Saskatchewan -->
       <GameId game="Vic3" type="State">STATE_SASKATCHEWAN</GameId> <!-- Saskatchewan -->
     </GameIds>
     <Names>
@@ -288046,6 +288184,7 @@
       <GameId game="CK3MBP">c_satakunta</GameId> <!-- Satakunta -->
       <GameId game="CK3MBP">d_satakunta</GameId> <!-- Satakuntas -->
       <GameId game="CK3SoW">c_satakunta</GameId> <!-- Satakunta -->
+      <GameId game="EU5" type="Province">satakunta_province</GameId> <!-- Satakunta -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Stākūntā" />
@@ -288139,6 +288278,7 @@
       <GameId game="CK3AEP">c_satsuma</GameId> <!-- Satsuma -->
       <GameId game="CK3MBP">b_satsuma</GameId> <!-- Satsuma -->
       <GameId game="CK3MBP">c_satsuma</GameId> <!-- Satsuma -->
+      <GameId game="EU5" type="Province">satsuma_province</GameId> <!-- Satsuma -->
     </GameIds>
     <Names>
       <Name language="Abkhaz" value="Sacuma" />
@@ -288171,7 +288311,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>satu_mare</Id>
+    <Id>satu_mare_romania</Id>
     <WikidataId>Q185332</WikidataId>
     <GameIds>
       <GameId game="CK2HIP" defaultLanguage="Romanian_Before1925">b_szatmar</GameId> <!-- Szatmár -->
@@ -288191,6 +288331,7 @@
       <GameId game="CK3SoW" defaultLanguage="Romanian_Before1925">c_szatmar</GameId> <!-- Szatmár -->
       <GameId game="CK3TFE" defaultLanguage="Romanian_Before1925">b_szatmar</GameId> <!-- Szatmár -->
       <GameId game="CK3TFE" defaultLanguage="Romanian_Before1925">c_szatmar</GameId> <!-- Szatmár -->
+      <GameId game="EU5" type="Province">szatmar_province</GameId> <!-- Szatmár -->
       <GameId game="HOI4MDM" type="City" parent="909" defaultLanguage="Romanian">746</GameId> <!-- Satu Mare -->
       <GameId game="IR_ABW" defaultLanguage="Romanian_Before1925">2043</GameId> <!-- Satu Mare -->
       <GameId game="Vic3" type="Hub" defaultLanguage="Romanian_Before1925">STATE_BEKES_wood</GameId> <!-- Szatmárnémeti -->
@@ -288413,6 +288554,7 @@
     <WikidataId>Q750443</WikidataId>
     <GameIds>
       <GameId game="HOI4MDM" type="City" parent="517">4539</GameId> <!-- Savannakhet -->
+      <GameId game="EU5" type="Province">savannakhet_province</GameId> <!-- Savannakhet -->
       <GameId game="Vic3" type="Hub">STATE_LAOS_wood</GameId> <!-- Savannakhet -->
     </GameIds>
     <Names>
@@ -288548,6 +288690,7 @@
       <GameId game="CK3SoW">d_savoie</GameId> <!-- Savoy -->
       <GameId game="CK3TFE">c_savoie</GameId> <!-- Savoie -->
       <GameId game="CK3TFE">d_savoie</GameId> <!-- Savoy -->
+      <GameId game="EU5" type="Province">savoy_province</GameId> <!-- Savoy -->
       <GameId game="HOI4" type="State">735</GameId> <!-- Savoy -->
       <GameId game="HOI4MDM" type="State">857</GameId> <!-- Savoy -->
       <GameId game="HOI4TGW" type="State">735</GameId> <!-- Savoy -->
@@ -289707,6 +289850,7 @@
       <GameId game="CK3SoW">d_slesvig</GameId> <!-- Slesvig -->
       <GameId game="CK3TFE">c_slesvig</GameId> <!-- Slesvig -->
       <GameId game="CK3TFE">d_slesvig</GameId> <!-- Slesvig -->
+      <GameId game="EU5" type="Province">slesvig_province</GameId> <!-- Slesvig -->
       <GameId game="HOI4" type="State">909</GameId> <!-- Schleswig -->
       <GameId game="IR_ABW">1809</GameId> <!-- Schleswig -->
       <GameId game="Vic3" type="Country">SCH</GameId> <!-- Schleswig -->
@@ -291637,6 +291781,7 @@
       <GameId game="CK2RoI">c_selija</GameId> <!-- Selija -->
       <GameId game="CK3MBP">d_selonians</GameId> <!-- Selonians -->
       <GameId game="CK3TFE">c_selpils</GameId> <!-- Sēlija -->
+      <GameId game="EU5" type="Province">selonia_province</GameId> <!-- Selonia -->
     </GameIds>
     <Names>
       <Name language="Belarussian" value="Sielija" />
@@ -292005,6 +292150,7 @@
     <GameIds>
       <GameId game="CK2">b_semikarakorsk</GameId> <!-- Semikarakorsk -->
       <GameId game="CK2RoI">b_semikarakorsk</GameId> <!-- Semikarakorsk -->
+      <GameId game="EU5" type="Province">semikarakorsk_province</GameId> <!-- Semikarakorsk -->
       <GameId game="IR_ABW">3230</GameId> <!-- Semikarakorsk -->
     </GameIds>
     <Names>
@@ -294411,6 +294557,7 @@
       <GameId game="CK3SoW">c_shahrazur</GameId> <!-- Shahrazur -->
       <GameId game="CK3TFE">b_shahrazur</GameId> <!-- Šahrazūr -->
       <GameId game="CK3TFE">c_shahrazur</GameId> <!-- Šahrazūr -->
+      <GameId game="EU5" type="Province">sahrazur_province</GameId> <!-- Şehrezûr -->
     </GameIds>
     <Names>
       <Name language="Catalan" value="Xahrizur" />
@@ -294554,6 +294701,7 @@
       <GameId game="CK3MBP">c_shaki</GameId> <!-- Shaki -->
       <GameId game="CK3SoW">c_shaki</GameId> <!-- Shaki -->
       <GameId game="CK3TFE">c_shaki</GameId> <!-- Shaki -->
+      <GameId game="EU5" type="Province">shaki_province</GameId> <!-- Shaki -->
       <GameId game="IR">1645</GameId> <!-- Shaki -->
       <GameId game="IR_AoE">1645</GameId> <!-- Shaki -->
       <GameId game="IR_INV">1645</GameId> <!-- Shaki -->
@@ -294891,16 +295039,18 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shaozhou</Id>
+    <Id>shaozhou_china</Id>
     <WikidataId>Q11643048</WikidataId>
     <GameIds>
+      <GameId game="CK3AEP">b_Shaozhou_Qujiang</GameId> <!-- Shaozhou -->
+      <GameId game="CK3AEP">b_Shaozhou_Shaoyang</GameId> <!-- Shaozhou -->
+      <GameId game="CK3AEP">c_shaozhou_hunan</GameId> <!-- Shaozhou -->
+      <GameId game="CK3MBP">b_shaozhou_qujiang_china</GameId> <!-- Shaozhou -->
+      <GameId game="CK3MBP">b_shaozhou_shaoyang_china</GameId> <!-- Shaozhou -->
+      <GameId game="CK3MBP">c_shaozhou_hunan_china</GameId> <!-- Shaozhou -->
+      <GameId game="EU5" type="Province">shaozhou_province</GameId> <!-- Shàozhōu -->
       <GameId game="Vic3" type="State">STATE_SHAOZHOU</GameId> <!-- Shaozhou -->
     </GameIds>
-    <FallbackLocations>
-      <LocationId>shaozhou_hunan</LocationId>
-      <LocationId>shaozhou_qujiang</LocationId>
-      <LocationId>shaozhou_shaoyang</LocationId>
-    </FallbackLocations>
     <Names>
       <Name language="Chinese" value="Shàozhou" />
     </Names>
@@ -295301,6 +295451,7 @@
       <GameId game="CK3MBP">c_shenkursk</GameId> <!-- Shenkursk -->
       <GameId game="CK3SoW">b_shenkursk</GameId> <!-- Shenkursk -->
       <GameId game="CK3SoW">c_shenkursk</GameId> <!-- Shenkursk -->
+      <GameId game="EU5" type="Province">shenkursk_province</GameId> <!-- Shenkursk -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Šenkūrsk" />
@@ -295632,7 +295783,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shewa</Id>
+    <Id>shewa_ethiopia</Id>
     <WikidataId>Q971375</WikidataId>
     <GameIds>
       <GameId game="CK2">b_shewa</GameId> <!-- Shewa -->
@@ -295643,6 +295794,7 @@
       <GameId game="CK2RoI">b_shewa</GameId> <!-- Shewa -->
       <GameId game="CK2RoI">d_shewa</GameId> <!-- Shewa -->
       <GameId game="CK3MBP">k_shewa</GameId> <!-- Shāwā -->
+      <GameId game="EU5" type="Province">shewa_province</GameId> <!-- Shewa -->
       <GameId game="HOI4" type="State">271</GameId> <!-- Shewa -->
       <GameId game="Vic3" type="Country">SHW</GameId> <!-- Shewa -->
     </GameIds>
@@ -296032,6 +296184,7 @@
       <GameId game="CK3TFE">b_shirvan</GameId> <!-- Maskut -->
       <GameId game="CK3TFE">c_shirvan</GameId> <!-- Shirvan -->
       <GameId game="CK3TFE">d_shirvan</GameId> <!-- Shirvan -->
+      <GameId game="EU5" type="Province">shirvan_province</GameId> <!-- Shirvan -->
       <GameId game="HOI4MDM" type="City" parent="713">1536</GameId> <!-- Shirvan -->
       <GameId game="HOI4MDM" type="State">1038</GameId> <!-- Shirvan -->
     </GameIds>
@@ -296390,6 +296543,7 @@
       <GameId game="CK3MBP">c_shropshire</GameId> <!-- Shropshire -->
       <GameId game="CK3SoW">c_shropshire</GameId> <!-- Shropshire -->
       <GameId game="CK3TFE">c_shropshire</GameId> <!-- Shropshire -->
+      <GameId game="EU5" type="Province">shropshire_province</GameId> <!-- Shropshire -->
     </GameIds>
     <FallbackLocations>
       <LocationId>shrewsbury</LocationId>
@@ -296927,7 +297081,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>siauliai</Id>
+    <Id>siauliai_samogitia</Id>
     <GeoNamesId>594739</GeoNamesId>
     <WikidataId>Q134712</WikidataId>
     <GameIds>
@@ -296951,6 +297105,7 @@
       <GameId game="CK3SoW">c_siauliai</GameId> <!-- Siauliai -->
       <GameId game="CK3TFE">b_siauliai</GameId> <!-- Siauliai -->
       <GameId game="CK3TFE">c_siauliai</GameId> <!-- Šiauliai -->
+      <GameId game="EU5" type="Province">siauliai_province</GameId> <!-- Šiauliai -->
       <GameId game="HOI4" type="City" parent="189">9483</GameId> <!-- Šiauliai -->
       <GameId game="HOI4MDM" type="City" parent="109">9483</GameId> <!-- Šiauliai -->
       <GameId game="HOI4TGW" type="City" parent="189">9483</GameId> <!-- Šiauliai -->
@@ -297206,10 +297361,11 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sichuan</Id>
+    <Id>sichuan_china</Id>
     <WikidataId>Q19770</WikidataId>
     <GameIds>
       <GameId game="CK3MBP" defaultLanguage="Chinese">k_sichuan</GameId> <!-- Sìchuān -->
+      <GameId game="EU5" type="Province">sichuan_province</GameId> <!-- Sìchuān -->
       <GameId game="HOI4" type="State" defaultLanguage="Chinese">605</GameId> <!-- Sichuan -->
       <GameId game="HOI4MDM" type="State" defaultLanguage="Chinese">586</GameId> <!-- Sichuan -->
       <GameId game="HOI4TGW" type="State" defaultLanguage="Chinese">605</GameId> <!-- Sichuan -->
@@ -297776,7 +297932,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>siena</Id>
+    <Id>siena_tuscany</Id>
     <WikidataId>Q2751</WikidataId>
     <GameIds>
       <GameId game="CK2">b_siena</GameId> <!-- Siena -->
@@ -297805,6 +297961,7 @@
       <GameId game="CK3SoW">c_siena</GameId> <!-- Siena -->
       <GameId game="CK3TFE">b_siena</GameId> <!-- Saena Iulia -->
       <GameId game="CK3TFE">c_siena</GameId> <!-- Saena Iulia -->
+      <GameId game="EU5" type="Province">siena_province</GameId> <!-- Siena -->
       <GameId game="IR">130</GameId> <!-- Sena Iulia -->
       <GameId game="IR_AoE">130</GameId> <!-- Sena Iulia -->
       <GameId game="IR_INV">130</GameId> <!-- Sena Iulia -->
@@ -297844,7 +298001,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sieradz</Id>
+    <Id>sieradz_poland</Id>
     <WikidataId>Q745074</WikidataId>
     <GameIds>
       <GameId game="CK2">b_sieradz</GameId> <!-- Sieradz -->
@@ -297869,6 +298026,7 @@
       <GameId game="CK3SoW">c_sieradzka</GameId> <!-- Sieradz -->
       <GameId game="CK3TFE">b_sieradz</GameId> <!-- Sieradz -->
       <GameId game="CK3TFE">c_sieradzka</GameId> <!-- Sieradz -->
+      <GameId game="EU5" type="Province">sieradz_province</GameId> <!-- Sieradz -->
       <GameId game="IR_ABW">2939</GameId> <!-- Sieradz -->
     </GameIds>
     <Names>
@@ -298047,6 +298205,7 @@
       <GameId game="CK3SoW">c_sighnaq</GameId> <!-- Sighnaq -->
       <GameId game="CK3TFE">b_sighnaq</GameId> <!-- Sighnaq -->
       <GameId game="CK3TFE">c_sighnaq</GameId> <!-- Sighnaq -->
+      <GameId game="EU5" type="Province">sighnaq_province</GameId> <!-- Sighnaq -->
     </GameIds>
     <Names>
       <Name language="Azeri" value="Sığnaq" />
@@ -298322,6 +298481,7 @@
     <GameIds>
       <GameId game="CK2">c_sikkim</GameId> <!-- Sikkim -->
       <GameId game="CK2RoI">c_sikkim</GameId> <!-- Sikkim -->
+      <GameId game="EU5" type="Province">sikkim_province</GameId> <!-- Sikkim -->
       <GameId game="HOI4" type="State">985</GameId> <!-- Sikkim -->
       <GameId game="HOI4MDM" type="State">982</GameId> <!-- Sikkim -->
       <GameId game="Vic3" type="Country">SIK</GameId> <!-- Sikkim -->
@@ -299293,9 +299453,10 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sinaloa</Id>
+    <Id>sinaloa_mexico</Id>
     <WikidataId>Q80252</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">sinaloa_province</GameId> <!-- Sinaloa -->
       <GameId game="Vic3" type="State">STATE_SINALOA</GameId> <!-- Sinaloa -->
     </GameIds>
     <Names>
@@ -301665,7 +301826,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sliven</Id>
+    <Id>sliven_bulgaria</Id>
     <WikidataId>Q178385</WikidataId>
     <GameIds>
       <GameId game="CK2HIP">b_silven</GameId> <!-- Silven -->
@@ -301677,6 +301838,7 @@
       <GameId game="CK3MBP">b_sliven</GameId> <!-- Sliven -->
       <GameId game="CK3SoW">b_sliven</GameId> <!-- Sliven -->
       <GameId game="CK3TFE">b_sliven</GameId> <!-- Selymnus -->
+      <GameId game="EU5" type="Province">sliven_province</GameId> <!-- Sliven -->
       <GameId game="HOI4" type="City" parent="211">6967</GameId> <!-- Sliven -->
       <GameId game="HOI4TGW" type="City" parent="211">6967</GameId> <!-- Sliven -->
       <GameId game="IR_ABW">2979</GameId> <!-- Sliven -->
@@ -302348,6 +302510,7 @@
       <GameId game="CK3SoW">c_slutsk</GameId> <!-- Slutsk -->
       <GameId game="CK3TFE">b_slutsk</GameId> <!-- Slutsk -->
       <GameId game="CK3TFE">c_slutsk</GameId> <!-- Slutsk -->
+      <GameId game="EU5" type="Province">slutsk_province</GameId> <!-- Slutsk -->
       <GameId game="HOI4MDM" type="City" parent="703">360</GameId> <!-- Slutsk -->
       <GameId game="IR_INV">8531</GameId> <!-- Slutsk -->
     </GameIds>
@@ -302506,6 +302669,7 @@
       <GameId game="CK3SoW">c_smolensk</GameId> <!-- Smolensk -->
       <GameId game="CK3TFE">b_smolensk</GameId> <!-- Smolensk -->
       <GameId game="CK3TFE">c_smolensk</GameId> <!-- Smolensk -->
+      <GameId game="EU5" type="Province">smolensk_province</GameId> <!-- Smolensk -->
       <GameId game="HOI4" type="City" parent="242">306</GameId> <!-- Smolensk -->
       <GameId game="HOI4MDM" type="City" parent="654">306</GameId> <!-- Smolensk -->
       <GameId game="HOI4MDM" type="State">654</GameId> <!-- Smolensk -->
@@ -303023,7 +303187,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sofia</Id>
+    <Id>sofia_bulgaria_city</Id>
     <WikidataId>Q472</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_SARDICA</GameId> <!-- Sardica -->
@@ -303040,6 +303204,7 @@
       <GameId game="CK3IBL">b_sredets</GameId> <!-- Sredets -->
       <GameId game="CK3MBP">b_sredets</GameId> <!-- Sredets -->
       <GameId game="CK3SoW">b_sredets</GameId> <!-- Sredets -->
+      <GameId game="EU5" type="Province">sredets_province</GameId> <!-- Sredets -->
       <GameId game="HOI4" type="City" parent="48">949</GameId> <!-- Sofia -->
       <GameId game="HOI4MDM" type="City" parent="153">949</GameId> <!-- Sofia -->
       <GameId game="HOI4TGW" type="City" parent="48">949</GameId> <!-- Sofia -->
@@ -303152,7 +303317,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sofia_region</Id>
+    <Id>sofia_bulgaria_region</Id>
     <GameIds>
       <GameId game="CK2">c_serdica</GameId> <!-- Sredets -->
       <GameId game="CK2HIP">c_serdica</GameId> <!-- Sredets -->
@@ -303169,7 +303334,7 @@
       <GameId game="HOI4TGW" type="State">48</GameId> <!-- Sofia -->
     </GameIds>
     <FallbackLocations>
-      <LocationId>sofia</LocationId>
+      <LocationId>sofia_bulgaria_city</LocationId>
     </FallbackLocations>
     <Names>
       <Name language="Bulgarian_Before809" value="Sardaki" />
@@ -304920,6 +305085,7 @@
       <GameId game="CK3SoW">d_sous</GameId> <!-- Sous -->
       <GameId game="CK3TFE">c_sous</GameId> <!-- Sous -->
       <GameId game="CK3TFE">d_sous</GameId> <!-- Sous -->
+      <GameId game="EU5" type="Province">sus_province</GameId> <!-- Sūs -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Sūs" />
@@ -305859,7 +306025,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>spis</Id>
+    <Id>spis_slovakia</Id>
     <WikidataId>Q205530</WikidataId>
     <GameIds>
       <GameId game="CK2">b_saris</GameId> <!-- Spis -->
@@ -305882,6 +306048,7 @@
       <GameId game="CK3SoW">c_spis</GameId> <!-- Spiš -->
       <GameId game="CK3TFE">b_spis</GameId> <!-- Spiš -->
       <GameId game="CK3TFE">c_spis</GameId> <!-- Spiš -->
+      <GameId game="EU5" type="Province">szepes_province</GameId> <!-- Szepes -->
     </GameIds>
     <Names>
       <Name language="Bulgarian" value="Spish" />
@@ -309595,6 +309762,7 @@
       <GameId game="EU4" type="Capital">601</GameId> <!-- Sukhothai -->
       <GameId game="EU4" type="Country">SUK</GameId> <!-- Sukhothai -->
       <GameId game="EU4" type="Province">601</GameId> <!-- Sukhothai -->
+      <GameId game="EU5" type="Province">sukhothai_province</GameId> <!-- Sukhothai -->
       <GameId game="HOI3">7687</GameId> <!-- Sukhothai -->
       <GameId game="Vic2" type="Province">1349</GameId> <!-- Sukhothai -->
     </GameIds>
@@ -309950,7 +310118,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sumadija</Id>
+    <Id>sumadija_serbia</Id>
     <WikidataId>Q261430</WikidataId>
     <GameIds>
       <GameId game="CK3">c_sumadija</GameId> <!-- Šumadija -->
@@ -309960,6 +310128,7 @@
       <GameId game="CK3IBL">c_sumadija</GameId> <!-- Šumadija -->
       <GameId game="CK3MBP">c_sumadija</GameId> <!-- Šumadija -->
       <GameId game="CK3SoW">c_sumadija</GameId> <!-- Šumadija -->
+      <GameId game="EU5" type="Province">sumadija_province</GameId> <!-- Šumadija -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Šūmādīā" />
@@ -310078,11 +310247,12 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>sumbawa</Id>
+    <Id>sumbawa_sunda</Id>
     <WikidataId>Q186367</WikidataId>
     <GameIds>
       <GameId game="CK3AEP">c_sumbawa</GameId> <!-- Sumbawa -->
       <GameId game="CK3AEP">d_sumbawa</GameId> <!-- Sumbawa -->
+      <GameId game="EU5" type="Province">sumbawa_province</GameId> <!-- Sumbawa -->
     </GameIds>
     <Names>
       <Name language="Afrikaans" value="Soembawa" />
@@ -310240,6 +310410,7 @@
       <GameId game="CK3MBP">b_sumy</GameId> <!-- Sumy -->
       <GameId game="CK3SoW">b_sumy</GameId> <!-- Sumy -->
       <GameId game="CK3TFE">b_sumy</GameId> <!-- Sumy -->
+      <GameId game="EU5" type="Province">sumy_province</GameId> <!-- Sumy -->
       <GameId game="HOI4" type="State">225</GameId> <!-- Sumy -->
       <GameId game="HOI4MDM" type="City" parent="1088">3520</GameId> <!-- Sumy -->
       <GameId game="HOI4MDM" type="State">1088</GameId> <!-- Sumy -->
@@ -310623,10 +310794,11 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>surabaya</Id>
+    <Id>surabaya_java</Id>
     <WikidataId>Q11462</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_SURABAYA</GameId> <!-- Surabaya -->
+      <GameId game="EU5" type="Province">surabaya_province</GameId> <!-- Surabaya -->
       <GameId game="HOI4" type="City" parent="1051">13403</GameId> <!-- Surabaya -->
       <GameId game="HOI4MDM" type="City" parent="634">4608</GameId> <!-- Surabaya -->
       <GameId game="HOI4TGW" type="City" parent="335">4608</GameId> <!-- Soerabaja -->
@@ -310746,6 +310918,7 @@
     <WikidataId>Q1805075</WikidataId> <!-- Or Q2368545, Q56489560 -->
     <GameIds>
       <GameId game="CK3TFE">c_jharkand</GameId> <!-- Surguja -->
+      <GameId game="EU5" type="Province">surguja</GameId> <!-- Surguja -->
     </GameIds>
     <Names>
       <Name language="Arabic_Egyptian" value="Sūraǧūǧā" />
@@ -310922,6 +311095,7 @@
       <GameId game="CK3MBP">c_surrey</GameId> <!-- Surrey -->
       <GameId game="CK3SoW">c_surrey</GameId> <!-- Surrey -->
       <GameId game="CK3TFE">c_surrey</GameId> <!-- Surrey -->
+      <GameId game="EU5" type="Province">surrey_province</GameId> <!-- Surrey -->
       <GameId game="IR_ABW">305</GameId> <!-- Surrey -->
       <GameId game="IR_AoE">2018</GameId> <!-- Suþrige -->
     </GameIds>
@@ -311100,6 +311274,7 @@
       <GameId game="CK3MBP">c_sussex</GameId> <!-- Sussex -->
       <GameId game="CK3SoW">c_sussex</GameId> <!-- Sussex -->
       <GameId game="CK3TFE">c_sussex</GameId> <!-- Sussex -->
+      <GameId game="EU5" type="Province">sussex_province</GameId> <!-- Sussex -->
       <GameId game="HOI4" type="State">127</GameId> <!-- Sussex -->
       <GameId game="HOI4TGW" type="State">127</GameId> <!-- Sussex -->
     </GameIds>
@@ -311191,6 +311366,7 @@
       <GameId game="CK3TFE">b_suvalkai</GameId> <!-- Suvalkai -->
       <GameId game="CK3TFE">c_angerburg</GameId> <!-- Sūduva -->
       <GameId game="CK3TFE">d_sudovia</GameId> <!-- Sudovia -->
+      <GameId game="EU5" type="Province">suwalki_province</GameId> <!-- Suwałki -->
       <GameId game="HOI4" type="City" parent="97">3254</GameId> <!-- Suwałki -->
       <GameId game="HOI4" type="State">814</GameId> <!-- Sūduva -->
       <GameId game="HOI4MDM" type="State">1044</GameId> <!-- Sudovia -->
@@ -311254,6 +311430,7 @@
       <GameId game="CK3MBP">d_opolye</GameId> <!-- Suzdal -->
       <GameId game="CK3SoW">b_suzdal</GameId> <!-- Suzdal -->
       <GameId game="CK3SoW">c_suzdal</GameId> <!-- Suzdal -->
+      <GameId game="EU5" type="Province">suzdal_province</GameId> <!-- Suzdal -->
     </GameIds>
     <Names>
       <Name language="Afrikaans" value="Soezdal" />
@@ -312246,10 +312423,11 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>swidnica</Id>
+    <Id>swidnica_silesia</Id>
     <WikidataId>Q387396</WikidataId>
     <GameIds>
       <GameId game="CK2HIP">b_swidnica</GameId> <!-- Swidnica -->
+      <GameId game="EU5" type="Province">swidnica_province</GameId> <!-- Świdnica -->
       <GameId game="IR_ABW">2565</GameId> <!-- Swidnica -->
     </GameIds>
     <Names>
@@ -313449,9 +313627,10 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>syunik</Id>
+    <Id>syunik+ar,emoa</Id>
     <WikidataId>Q2074319</WikidataId> <!-- Or Q2523428 for the province -->
     <GameIds>
+      <GameId game="EU5" type="Province">syunik_province</GameId> <!-- Syunik -->
       <GameId game="HOI4MDM" type="State">1035</GameId> <!-- Syunik -->
     </GameIds>
     <Names>
@@ -313567,7 +313746,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>szabolcs</Id>
+    <Id>szabolcs_hungary</Id>
     <GeoNamesId>715599</GeoNamesId>
     <WikidataId>Q897177</WikidataId>
     <GameIds>
@@ -313587,6 +313766,7 @@
       <GameId game="CK3SoW">c_szabolcs</GameId> <!-- Szabolcs -->
       <GameId game="CK3TFE">b_szabolcs</GameId> <!-- Szabolcs -->
       <GameId game="CK3TFE">c_szabolcs</GameId> <!-- Szabolcs -->
+      <GameId game="EU5" type="Province">szabolcs_province</GameId> <!-- Szabolcs -->
     </GameIds>
     <Names>
       <Name language="Chinese" value="Shàobóěrjī" />
@@ -313755,13 +313935,14 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>szczyrzyc</Id>
+    <Id>szczyrzyc_poland</Id>
     <GeoNamesId>757367</GeoNamesId>
     <WikidataId>Q372357</WikidataId> <!-- Or Q7664455 for the medieval county -->
     <GameIds>
       <GameId game="CK2">b_szczyrzycz</GameId> <!-- Szczyrzyc -->
       <GameId game="CK2HIP">b_szczyrzycz</GameId> <!-- Szczyrzycz -->
       <GameId game="CK2RoI">b_szczyrzycz</GameId> <!-- Szczyrzyc -->
+      <GameId game="EU5" type="Province">szczyrzyc_province</GameId> <!-- Szczyrzyc -->
     </GameIds>
     <Names>
       <Name language="Polish_Old" value="Szczyrzyce" />
@@ -314204,7 +314385,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>szolnok</Id>
+    <Id>szolnok_hungary</Id>
     <WikidataId>Q181276</WikidataId>
     <GameIds>
       <GameId game="CK3">b_szolnok</GameId> <!-- Szolnok -->
@@ -314215,6 +314396,7 @@
       <GameId game="CK3MBP">b_szolnok</GameId> <!-- Szolnok -->
       <GameId game="CK3SoW">b_szolnok</GameId> <!-- Szolnok -->
       <GameId game="CK3TFE">b_szolnok</GameId> <!-- Szolnok -->
+      <GameId game="EU5" type="Province">szolnok_province</GameId> <!-- Szolnok -->
       <GameId game="IR_ABW">721</GameId> <!-- Szolnok -->
       <GameId game="Vic3" type="Hub">STATE_CENTRAL_HUNGARY_farm</GameId> <!-- Szolnok -->
     </GameIds>
@@ -314589,7 +314771,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>tabriz</Id>
+    <Id>tabriz_azerbaijan</Id>
     <WikidataId>Q80053</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_TABRIZ</GameId> <!-- Tabriz -->
@@ -314617,6 +314799,7 @@
       <GameId game="CK3SoW">c_tabriz</GameId> <!-- Tabriz -->
       <GameId game="CK3TFE">b_tabriz</GameId> <!-- Tabriz -->
       <GameId game="CK3TFE">c_tabriz</GameId> <!-- Tawrēš -->
+      <GameId game="EU5" type="Province">tabriz_province</GameId> <!-- Tabrīz -->
       <GameId game="HOI4" type="City" parent="1000">1896</GameId> <!-- Tabriz -->
       <GameId game="HOI4MDM" type="City" parent="407">1896</GameId> <!-- Tabriz -->
       <GameId game="HOI4TGW" type="City" parent="419">1896</GameId> <!-- Tabriz -->
@@ -314652,7 +314835,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>tabuk</Id>
+    <Id>tabuk_hejaz</Id>
     <WikidataId>Q1315953</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_TABUK</GameId> <!-- Tabuk -->
@@ -314678,6 +314861,7 @@
       <GameId game="CK3SoW">c_tabuk</GameId> <!-- Tabuk -->
       <GameId game="CK3TFE">b_tabuk</GameId> <!-- Tabuk -->
       <GameId game="CK3TFE">c_tabuk</GameId> <!-- Tabuk -->
+      <GameId game="EU5" type="Province">tabuk_province</GameId> <!-- Tabūk -->
       <GameId game="HOI4MDM" type="City" parent="932">2027</GameId> <!-- Tabūk -->
       <GameId game="IR_ABW">2415</GameId> <!-- Tabuk -->
       <GameId game="Vic3" type="Hub">STATE_HEDJAZ_farm</GameId> <!-- Tabük -->
@@ -314821,6 +315005,7 @@
       <GameId game="CK3TBA">b_4008</GameId> <!-- Tadmor -->
       <GameId game="CK3TBA">d_tadmor_oasis</GameId> <!-- Tadmor -->
       <GameId game="CK3TBA">k_tadmor</GameId> <!-- Tadmor -->
+      <GameId game="EU5" type="Province">tadmur_province</GameId> <!-- Tadmur -->
       <GameId game="IR_TBA">4008</GameId> <!-- Tadmor -->
     </GameIds>
     <FallbackLocations>
@@ -314867,6 +315052,7 @@
       <GameId game="CK3SoW">d_tafilalt</GameId> <!-- Tafilalt -->
       <GameId game="CK3TFE">b_tafilalt</GameId> <!-- Tafilalt -->
       <GameId game="CK3TFE">d_tafilalt</GameId> <!-- Tafilalt -->
+      <GameId game="EU5" type="Province">tafilalt_province</GameId> <!-- Tafilalt -->
     </GameIds>
     <Names>
       <Name language="French" value="Tafilalet" />
@@ -314931,7 +315117,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>tagant</Id>
+    <Id>tagant_ghana</Id>
     <WikidataId>Q843903</WikidataId>
     <GameIds>
       <GameId game="CK2">b_tagant</GameId> <!-- Tagant -->
@@ -314966,6 +315152,7 @@
       <GameId game="CK3TFE">b_tagant</GameId> <!-- Tagant -->
       <GameId game="CK3TFE">c_tagant</GameId> <!-- Tagant -->
       <GameId game="CK3TFE">d_tagant</GameId> <!-- Tagant -->
+      <GameId game="EU5" type="Province">tagant_province</GameId> <!-- Tagant -->
     </GameIds>
     <Names>
       <Name language="Bulgarian" value="Takant" />
@@ -314998,7 +315185,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>taghaza</Id>
+    <Id>taghaza_timbuktu</Id>
     <WikidataId>Q966431</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_SONG_CITY_NAME_TAGHAZA</GameId> <!-- Taghaza -->
@@ -315033,6 +315220,7 @@
       <GameId game="CK3TFE">b_taghaza</GameId> <!-- Taghaza -->
       <GameId game="CK3TFE">c_taghaza</GameId> <!-- Taghaza -->
       <GameId game="CK3TFE">d_taghaza</GameId> <!-- Taghaza -->
+      <GameId game="EU5" type="Province">taghaza_province</GameId> <!-- Taghaza -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Tāġazah" comment="Or Taġāzi, Taghāzā" />
@@ -315474,7 +315662,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>taiyuan</Id>
+    <Id>taiyuan_china</Id>
     <GeoNamesId>1793511</GeoNamesId>
     <WikidataId>Q72778</WikidataId>
     <GameIds>
@@ -315483,6 +315671,7 @@
       <GameId game="CK3AEP">c_taiyuan</GameId> <!-- Taiyuan -->
       <GameId game="CK3MBP">b_taiyuan_china</GameId> <!-- Taiyuan -->
       <GameId game="CK3MBP">c_taiyuan_china</GameId> <!-- Tàiyuán -->
+      <GameId game="EU5" type="Province">taiyuan_province</GameId> <!-- Tàiyuán -->
       <GameId game="HOI4" type="City" parent="615">4174</GameId> <!-- Taiyuan -->
       <GameId game="HOI4MDM" type="City" parent="558">12344</GameId> <!-- Taiyuan -->
       <GameId game="HOI4TGW" type="City" parent="615">1519</GameId> <!-- Taiyuan -->
@@ -318493,6 +318682,7 @@
       <GameId game="CK3MBP">b_tashkurgan</GameId> <!-- Tashkurgan -->
       <GameId game="CK3SoW">b_tashkurgan</GameId> <!-- Tashkurgan -->
       <GameId game="CK3TFE">b_tashkurgan</GameId> <!-- Tashkurgan -->
+      <GameId game="EU5" type="Province">sarikol_province</GameId> <!-- Sarikol -->
     </GameIds>
     <Names>
       <Name language="Azeri_Old" value="Sarikol" />
@@ -325772,7 +325962,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>tinutul_secuiesc</Id>
+    <Id>tinutul_secuiesc_romania</Id>
     <WikidataId>Q849295</WikidataId>
     <GameIds>
       <GameId game="CK2">c_szekelyfold</GameId> <!-- Szekelyföld -->
@@ -325785,6 +325975,7 @@
       <GameId game="CK3MBP">c_szekelyfold</GameId> <!-- Székelyföld -->
       <GameId game="CK3SoW">c_szekelyfold</GameId> <!-- Székelyföld -->
       <GameId game="CK3TFE">c_szekelyfold</GameId> <!-- Székelyföld -->
+      <GameId game="EU5" type="Province">szekelyfold_province</GameId> <!-- Székelyföld -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Sīkīlī Lānd" />
@@ -337766,6 +337957,7 @@
       <GameId game="CK3IBL">b_simbirsk</GameId> <!-- Simbirsk -->
       <GameId game="CK3MBP">b_simbirsk</GameId> <!-- Simbirsk -->
       <GameId game="CK3SoW">b_simbirsk</GameId> <!-- Simbirsk -->
+      <GameId game="EU5" type="Province">simbirsk_province</GameId> <!-- Simbirsk -->
       <GameId game="HOI4" type="City" parent="250">392</GameId> <!-- Ulyanovsk -->
       <GameId game="HOI4" type="State">250</GameId> <!-- Ulyanovsky -->
       <GameId game="HOI4MDM" type="City" parent="1131">9338</GameId> <!-- Ulyanovsk -->
@@ -366152,6 +366344,7 @@
       <GameId game="CK3MBP">d_zemigalians</GameId> <!-- Zemigalians -->
       <GameId game="CK3SoW">c_zemigalians</GameId> <!-- Semigallia -->
       <GameId game="CK3TFE">c_zemigalians</GameId> <!-- Zemgale -->
+      <GameId game="EU5" type="Province">semigalia_province</GameId> <!-- Semigalia -->
       <GameId game="HOI4" type="State">809</GameId> <!-- Zemgale -->
     </GameIds>
     <Names>
@@ -371340,10 +371533,11 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>schaunberg</Id>
+    <Id>schaunberg_austria</Id>
     <GameIds>
       <GameId game="CK2HIP">b_schaunberg</GameId> <!-- Schaunberg -->
       <GameId game="CK2HIP">c_schaunberg</GameId> <!-- Schaunberg -->
+      <GameId game="EU5" type="Province">schaunberg_province</GameId> <!-- Schaunberg -->
     </GameIds>
     <Names>
       <Name language="Bulgarian" value="Šaunberk" />
@@ -377566,6 +377760,7 @@
       <GameId game="CK3SoW">c_starodub</GameId> <!-- Starodub -->
       <GameId game="CK3TFE">b_starodub</GameId> <!-- Starodub -->
       <GameId game="CK3TFE">c_starodub</GameId> <!-- Starodub -->
+      <GameId game="EU5" type="Province">starodub_province</GameId> <!-- Starodub -->
     </GameIds>
     <FallbackLocations>
       <LocationId>starodub</LocationId>
@@ -377972,7 +378167,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>rawa</Id>
+    <Id>rawa_mazovia</Id>
     <GameIds>
       <GameId game="CK2">b_rawa</GameId> <!-- Rawa -->
       <GameId game="CK2HIP">b_rawa</GameId> <!-- Rawa -->
@@ -377986,6 +378181,7 @@
       <GameId game="CK3MBP">b_rawa</GameId> <!-- Rawa -->
       <GameId game="CK3SoW">b_rawa</GameId> <!-- Rawa -->
       <GameId game="CK3TFE">b_rawa</GameId> <!-- Rawa -->
+      <GameId game="EU5" type="Province">rawa_province</GameId> <!-- Rawa -->
     </GameIds>
     <Names>
       <Name language="Bulgarian" value="Rava" />
@@ -378890,6 +379086,7 @@
       <GameId game="CK3MBP">b_sanok</GameId> <!-- Sanok -->
       <GameId game="CK3SoW">b_sanok</GameId> <!-- Sanok -->
       <GameId game="CK3TFE">b_sanok</GameId> <!-- Sanok -->
+      <GameId game="EU5" type="Province">sanok_province</GameId> <!-- Sanok -->
     </GameIds>
     <Names>
       <Name language="Bulgarian" value="Sjanik" />
@@ -390370,6 +390567,8 @@
       <GameId game="CK3TFE">b_samarra</GameId> <!-- Samarra -->
       <GameId game="CK3TFE">c_samarra</GameId> <!-- Šumārā -->
       <GameId game="CK3TFE">d_samarra</GameId> <!-- Samarra -->
+      <GameId game="EU5" type="Province">samara_province</GameId> <!-- Samara -->
+      <GameId game="EU5" type="Province">samarra_province</GameId> <!-- Samarra -->
       <GameId game="HOI4MDM" type="City" parent="663">11225</GameId> <!-- Samara -->
       <GameId game="HOI4MDM" type="State">663</GameId> <!-- Samara -->
       <GameId game="IR_AoE">893</GameId> <!-- Samarra -->
@@ -400315,6 +400514,7 @@
       <GameId game="CK3SoW">c_sutherland</GameId> <!-- Sutherland -->
       <GameId game="CK3TFE">c_sutherland</GameId> <!-- Sutherland -->
       <GameId game="EU4" type="Province">4110</GameId> <!-- Sutherland -->
+      <GameId game="EU5" type="Province">sutherland_province</GameId> <!-- Sutherland -->
     </GameIds>
     <Names>
       <Name language="Breton_Middle" value="Cataibh" />
@@ -405031,7 +405231,11 @@
     <Id>tabarestan</Id>
     <GameIds>
       <GameId game="CK2HIP">d_tabarestan</GameId> <!-- Tabarestán -->
+      <GameId game="EU5" type="Province">tabaristan_province</GameId> <!-- Ṭabarestān -->
     </GameIds>
+    <Names>
+      <Name language="Persian" value="Ṭabarestān" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>shiz</Id>
@@ -407536,6 +407740,7 @@
     <Id>slupsk-slavno</Id>
     <GameIds>
       <GameId game="CK2HIP">c_slupsk</GameId> <!-- Stolp -->
+      <GameId game="EU5" type="Province">stolp_province</GameId> <!-- Stolp -->
     </GameIds>
     <Names>
       <Name language="Bulgarian_Old" value="Slupsk-Slawno" />
@@ -410082,6 +410287,7 @@
       <GameId game="CK3TFE">b_samar</GameId> <!-- Samar -->
       <GameId game="CK3TFE">c_samar</GameId> <!-- Samar -->
       <GameId game="EU5" type="Location">samar</GameId> <!-- Samar -->
+      <GameId game="EU5" type="Province">samar_province</GameId> <!-- Samar -->
       <GameId game="HOI4TGW" type="State">625</GameId> <!-- Samar -->
     </GameIds>
   </LocationEntity>
@@ -410411,6 +410617,7 @@
     <GameIds>
       <GameId game="CK2HIP">c_chuvash</GameId> <!-- Sura -->
       <GameId game="CK2HIP">d_sura</GameId> <!-- Sura -->
+      <GameId game="EU5" type="Province">sura_province</GameId> <!-- Sura -->
       <GameId game="IR_AoE">6850</GameId> <!-- Sura -->
       <GameId game="IR_INV">6850</GameId> <!-- Sura -->
       <GameId game="IR_TI">6850</GameId> <!-- Sura -->
@@ -410633,6 +410840,7 @@
       <GameId game="CK2">c_savolaks</GameId> <!-- Savolax -->
       <GameId game="CK2HIP">c_savolaks</GameId> <!-- Savolax -->
       <GameId game="CK2RoI">c_savolaks</GameId> <!-- Savolax -->
+      <GameId game="EU5" type="Province">savolax_province</GameId> <!-- Savolax -->
     </GameIds>
     <Names>
       <Name language="Abkhaz" value="Savo" />
@@ -411200,10 +411408,11 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>samtskhe</Id>
+    <Id>samtskhe_georgia</Id>
     <GameIds>
       <GameId game="CK2HIP">c_samtskhe</GameId> <!-- Samtskhe -->
       <GameId game="CK3MBP">c_samtskhe</GameId> <!-- Samtskhe -->
+      <GameId game="EU5" type="Province">samtskhe_province</GameId> <!-- Samtskhe -->
     </GameIds>
     <Names>
       <Name language="Azeri" value="Samtsxe" />
@@ -415942,6 +416151,7 @@
       <GameId game="CK3IBL">b_shuya</GameId> <!-- Shuya -->
       <GameId game="CK3MBP">b_shuya</GameId> <!-- Shuya -->
       <GameId game="CK3SoW">b_shuya</GameId> <!-- Shuya -->
+      <GameId game="EU5" type="Province">shuya_province</GameId> <!-- Shuya -->
     </GameIds>
     <Names>
       <Name language="Ilmenian" value="Shuja" />
@@ -417552,10 +417762,11 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>ranyah</Id>
+    <Id>ranyah_yemen</Id>
     <GameIds>
       <GameId game="CK2HIP">b_ranyah</GameId> <!-- Ranyá -->
       <GameId game="CK2HIP">c_halaban</GameId> <!-- Ranyah -->
+      <GameId game="EU5" type="Province">ranyah_province</GameId> <!-- Ranyah -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -419101,8 +419312,14 @@
     <Id>trans-portage</Id>
     <GameIds>
       <GameId game="CK2">c_trans-portage</GameId> <!-- Onega -->
-      <GameId game="CK2HIP">c_trans-portage</GameId> <!-- Pomorye -->
       <GameId game="CK2RoI">c_trans-portage</GameId> <!-- Onega -->
+    </GameIds>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>pomorye</Id>
+    <GameIds>
+      <GameId game="CK2HIP">c_trans-portage</GameId> <!-- Pomorye -->
+      <GameId game="EU5" type="Province">pomorye_province</GameId> <!-- Pomorye -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -432477,6 +432694,7 @@
       <GameId game="CK2">b_rampur</GameId> <!-- Rampur -->
       <GameId game="CK2HIP">b_rampur</GameId> <!-- Rampur -->
       <GameId game="CK2RoI">b_rampur</GameId> <!-- Rampur -->
+      <GameId game="EU5" type="Province">rampur_rokhilkhand_province</GameId> <!-- Rampur -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -433516,6 +433734,7 @@
       <GameId game="CK3SoW">c_say</GameId> <!-- Say -->
       <GameId game="CK3TFE">b_say</GameId> <!-- Say -->
       <GameId game="CK3TFE">c_say</GameId> <!-- Say -->
+      <GameId game="EU5" type="Province">say_province</GameId> <!-- Say -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -433627,6 +433846,7 @@
       <GameId game="CK3SoW">c_semien</GameId> <!-- Semien -->
       <GameId game="CK3TFE">b_semien</GameId> <!-- Semien -->
       <GameId game="CK3TFE">c_semien</GameId> <!-- Semien -->
+      <GameId game="EU5" type="Province">semien_province</GameId> <!-- Semien -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -433995,6 +434215,7 @@
       <GameId game="CK3SoW">c_sibi</GameId> <!-- Sibi -->
       <GameId game="CK3TFE">b_sibi</GameId> <!-- Sivi -->
       <GameId game="CK3TFE">c_sibi</GameId> <!-- Sivi -->
+      <GameId game="EU5" type="Province">sibi_province</GameId> <!-- Sibi -->
       <GameId game="HOI4MDM" type="City" parent="417">7847</GameId> <!-- Sibi -->
       <GameId game="IR_AoE">4385</GameId> <!-- Sivi -->
       <GameId game="Vic3" type="Hub">STATE_BALUCHISTAN_wood</GameId> <!-- Sibi -->
@@ -434196,7 +434417,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>siraf</Id>
+    <Id>siraf_fars</Id>
     <GameIds>
       <GameId game="CK2HIP">b_siraf</GameId> <!-- Síráf -->
       <GameId game="CK2HIP">d_siraf</GameId> <!-- Siráf -->
@@ -434208,6 +434429,7 @@
       <GameId game="CK3MBP">b_siraf</GameId> <!-- Siraf -->
       <GameId game="CK3SoW">b_siraf</GameId> <!-- Siraf -->
       <GameId game="CK3TFE">b_siraf</GameId> <!-- Sērāf -->
+      <GameId game="EU5" type="Province">siraf_province</GameId> <!-- Sīraf -->
     </GameIds>
     <Names>
       <Name language="Persian" value="Sērāf" />
@@ -436889,7 +437111,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>shiraz</Id>
+    <Id>shiraz_fars</Id>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_SHIRAZ</GameId> <!-- Shiraz -->
       <GameId game="CK2">b_shiraz</GameId> <!-- Shiraz -->
@@ -436908,6 +437130,7 @@
       <GameId game="CK3MBP">c_shiraz</GameId> <!-- Shiraz -->
       <GameId game="CK3SoW">c_shiraz</GameId> <!-- Shiraz -->
       <GameId game="CK3TFE">c_shiraz</GameId> <!-- Shiraz -->
+      <GameId game="EU5" type="Province">shiraz_province</GameId> <!-- Širâz -->
       <GameId game="HOI4" type="City" parent="412">8117</GameId> <!-- Shiraz -->
       <GameId game="HOI4MDM" type="City" parent="400">14682</GameId> <!-- Shīrāz -->
       <GameId game="HOI4TGW" type="City" parent="412">8117</GameId> <!-- Shiraz -->
@@ -436958,9 +437181,10 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>simsir</Id>
+    <Id>simsir_caucasus</Id>
     <GameIds>
       <GameId game="CK2HIP">c_simsir</GameId> <!-- Simsir -->
+      <GameId game="EU5" type="Province">simsir_province</GameId> <!-- Simsir -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -436988,6 +437212,7 @@
       <GameId game="CK3SoW">c_sirjan</GameId> <!-- Sirjan -->
       <GameId game="CK3TFE">b_sirjan</GameId> <!-- Širāgān -->
       <GameId game="CK3TFE">c_sirjan</GameId> <!-- Širāgān -->
+      <GameId game="EU5" type="Province">sirjan_province</GameId> <!-- Sīrjān -->
       <GameId game="HOI4MDM" type="City" parent="977">10913</GameId> <!-- Sīrjān -->
     </GameIds>
     <Names>
@@ -443447,6 +443672,7 @@
       <GameId game="CK3SoW">c_tadla</GameId> <!-- Tadla -->
       <GameId game="CK3TFE">b_tadla</GameId> <!-- Tadla -->
       <GameId game="CK3TFE">c_tadla</GameId> <!-- Tadla -->
+      <GameId game="EU5" type="Province">tadla_province</GameId> <!-- Tadla -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -473163,6 +473389,7 @@
       <GameId game="CK3SoW">c_mahur</GameId> <!-- Sirpur -->
       <GameId game="CK3TFE">b_mancherial</GameId> <!-- Sirpur -->
       <GameId game="CK3TFE">c_mahur</GameId> <!-- Sirpur -->
+      <GameId game="EU5" type="Province">sirpur_province</GameId> <!-- Sirpur -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -481634,6 +481861,7 @@
       <GameId game="CK3CMH">b_rostislavl</GameId> <!-- Rostislavl -->
       <GameId game="CK3IBL">b_rostislavl</GameId> <!-- Rostislavl -->
       <GameId game="CK3SoW">b_rostislavl</GameId> <!-- Rostislavl -->
+      <GameId game="EU5" type="Province">rostislavl_province</GameId> <!-- Rostislavl -->
     </GameIds>
     <Names>
       <Name language="Ilmenian" value="Rostislavľĭ" />
@@ -481935,6 +482163,7 @@
       <GameId game="CK3MBP">b_ryn</GameId> <!-- Ryn -->
       <GameId game="CK3SoW">b_ryn</GameId> <!-- Ryn -->
       <GameId game="CK3TFE">b_ryn</GameId> <!-- Ryn -->
+      <GameId game="EU5" type="Province">ryn_province</GameId> <!-- Ryn -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -482123,6 +482352,7 @@
       <GameId game="CK3SoW">b_sagaing</GameId> <!-- Sagaing -->
       <GameId game="CK3SoW">c_sagaing</GameId> <!-- Sagaing -->
       <GameId game="EU5" type="Location">sagaing</GameId> <!-- Sagaing -->
+      <GameId game="EU5" type="Province">sagaing_province</GameId> <!-- Sagaing -->
       <GameId game="HOI4" type="State">998</GameId> <!-- Sagaing -->
       <GameId game="Vic3" type="Hub">STATE_KACHIN_city</GameId> <!-- Sagaing -->
     </GameIds>
@@ -482794,6 +483024,7 @@
       <GameId game="CK3SoW">c_saoura</GameId> <!-- Saoura -->
       <GameId game="CK3TFE">b_saoura</GameId> <!-- Saoura -->
       <GameId game="CK3TFE">c_saoura</GameId> <!-- Saoura -->
+      <GameId game="EU5" type="Province">saoura_province</GameId> <!-- Saoura -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -483659,6 +483890,7 @@
       <GameId game="CK3SoW">c_selenga</GameId> <!-- Selenga -->
       <GameId game="CK3TFE">b_selenga</GameId> <!-- Selenga -->
       <GameId game="CK3TFE">c_selenga</GameId> <!-- Selenga -->
+      <GameId game="EU5" type="Province">selenga_province</GameId> <!-- Selenga -->
     </GameIds>
     <Names>
       <Name language="Buryat" value="Selenge" />
@@ -483824,6 +484056,7 @@
       <GameId game="CK3MBP">b_senufo</GameId> <!-- Senufo -->
       <GameId game="CK3SoW">b_senufo</GameId> <!-- Senufo -->
       <GameId game="CK3TFE">b_senufo</GameId> <!-- Senufo -->
+      <GameId game="EU5" type="Province">senufo_province</GameId> <!-- Senufo -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -484311,22 +484544,24 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>shanzhou</Id>
+    <Id>shanzhou_china</Id>
     <GameIds>
       <GameId game="CK3AEP">b_shanzhou</GameId> <!-- Shanzhou -->
       <GameId game="CK3MBP">b_shanzhou</GameId> <!-- Shanzhou -->
       <GameId game="CK3MBP">c_shanzhou</GameId> <!-- Shanzhou -->
       <GameId game="CK3MBP">d_shanzhou</GameId> <!-- Shanzhōu -->
       <GameId game="CK3SoW">b_shanzhou</GameId> <!-- Shanzhou -->
+      <GameId game="EU5" type="Province">shanzhou_province</GameId> <!-- Shǎnzhōu -->
+      <GameId game="EU5" type="Province">shanzhou_shandong_province</GameId> <!-- Shànzhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese_Mandarin" value="Shanzhōu" />
+      <Name language="Chinese_Mandarin" value="Shǎnzhōu" comment="Or Shanzhōu" />
       <Name language="Tibetan_Old" value="Zongge" />
       <Name language="Zhang-Zhung" value="Zongge" />
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shanzhou_region</Id>
+    <Id>shanzhou_china_region</Id>
     <GameIds>
       <GameId game="CK3AEP">c_shanzhou</GameId> <!-- Shanzhou -->
       <GameId game="CK3AEP">d_shanzhou</GameId> <!-- Shanzhou -->
@@ -484335,7 +484570,7 @@
       <GameId game="CK3SoW">d_shanzhou</GameId> <!-- Shanzhou -->
     </GameIds>
     <FallbackLocations>
-      <LocationId>shanzhou</LocationId>
+      <LocationId>shanzhou_china</LocationId>
     </FallbackLocations>
     <Names>
       <Name language="Tibetan_Old" value="Tsongkha" />
@@ -484544,6 +484779,7 @@
       <GameId game="CK3MBP">k_guishi</GameId> <!-- Shāzhōu -->
       <GameId game="CK3SoW">b_shazhou</GameId> <!-- Shazhou -->
       <GameId game="CK3SoW">c_shazhou</GameId> <!-- Shazhou -->
+      <GameId game="EU5" type="Province">shazhou_province</GameId> <!-- Shāzhōu -->
     </GameIds>
     <Names>
       <Name language="Chinese_Mandarin" value="Shāzhōu" />
@@ -499988,7 +500224,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>serae</Id>
+    <Id>serae_ethiopia</Id>
     <GameIds>
       <GameId game="CK3">c_serae</GameId> <!-- Sera'e -->
       <GameId game="CK3AEP">c_serae</GameId> <!-- Sera'e -->
@@ -499998,6 +500234,7 @@
       <GameId game="CK3MBP">c_serae</GameId> <!-- Ṣera -->
       <GameId game="CK3SoW">c_serae</GameId> <!-- Sera'e -->
       <GameId game="CK3TFE">c_serae</GameId> <!-- Sera'e -->
+      <GameId game="EU5" type="Province">serae_province</GameId> <!-- Serae -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -500203,7 +500440,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sidamo</Id>
+    <Id>sidamo_ethiopia</Id>
     <GameIds>
       <GameId game="CK3">c_sidamo</GameId> <!-- Sidamo -->
       <GameId game="CK3AEP">c_sidamo</GameId> <!-- Sidamo -->
@@ -500213,6 +500450,7 @@
       <GameId game="CK3MBP">c_sidamo</GameId> <!-- Sidamo -->
       <GameId game="CK3SoW">c_sidamo</GameId> <!-- Sidamo -->
       <GameId game="CK3TFE">c_sidamo</GameId> <!-- Sidamo -->
+      <GameId game="EU5" type="Province">sidamo_province</GameId> <!-- Sidamo -->
       <GameId game="HOI4" type="State">837</GameId> <!-- Sidamo -->
       <GameId game="Vic3" type="Country">SDM</GameId> <!-- Sidamo -->
     </GameIds>
@@ -502871,6 +503109,7 @@
       <GameId game="CK3MBP">d_ruhunu</GameId> <!-- Ruhunu -->
       <GameId game="CK3SoW">d_ruhunu</GameId> <!-- Ruhunu -->
       <GameId game="CK3TFE">d_ruhunu</GameId> <!-- Rohana -->
+      <GameId game="EU5" type="Province">ruhunu</GameId> <!-- Ruhunu -->
     </GameIds>
     <Names>
       <Name language="Latin" value="Rohana" />
@@ -503079,7 +503318,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>taizz</Id>
+    <Id>taizz_yemen</Id>
     <GameIds>
       <GameId game="CK2">b_taizz</GameId> <!-- Taizz -->
       <GameId game="CK2">c_taizz</GameId> <!-- Taizz -->
@@ -503113,11 +503352,15 @@
       <GameId game="CK3TFE">b_taizz</GameId> <!-- Ta'izz -->
       <GameId game="CK3TFE">c_taizz</GameId> <!-- Ta'izz -->
       <GameId game="CK3TFE">d_taizz</GameId> <!-- Ta'izz -->
+      <GameId game="EU5" type="Province">taizz_province</GameId> <!-- Ta'izz -->
       <GameId game="HOI4" type="City" parent="293">10752</GameId> <!-- Taizz -->
       <GameId game="HOI4MDM" type="City" parent="197">10752</GameId> <!-- Ta'izz -->
       <GameId game="HOI4TGW" type="City" parent="293">10752</GameId> <!-- Taizz -->
       <GameId game="Vic3" type="Hub">STATE_YEMEN_wood</GameId> <!-- Taizz -->
     </GameIds>
+    <Names>
+      <Name language="Arabic" value="Ta'izz" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>tarbagatai</Id>
@@ -507528,13 +507771,17 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sanuki</Id>
+    <Id>sanuki_nankaido</Id>
     <GameIds>
       <GameId game="CK3AEP">b_aya</GameId> <!-- Sanuki -->
       <GameId game="CK3AEP">c_sanuki</GameId> <!-- Sanuki -->
       <GameId game="CK3MBP">b_aya</GameId> <!-- Sanuki -->
       <GameId game="CK3MBP">c_sanuki</GameId> <!-- Sanuki -->
+      <GameId game="EU5" type="Province">sanuki_province</GameId> <!-- Sanuki -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Sanuki" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>aydoun</Id>
@@ -539235,6 +539482,7 @@
     <GameIds>
       <GameId game="CK2">b_sadiya</GameId> <!-- Sadiya -->
       <GameId game="CK2RoI">b_sadiya</GameId> <!-- Sadiya -->
+      <GameId game="EU5" type="Province">sadiya_province</GameId> <!-- Sadiya -->
       <GameId game="IR">7354</GameId> <!-- Sadiya -->
       <GameId game="IR_AoE">7354</GameId> <!-- Sadiya -->
       <GameId game="IR_INV">7354</GameId> <!-- Sadiya -->
@@ -551685,12 +551933,13 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sarysu</Id>
+    <Id>sarysu_kipchak</Id>
     <GameIds>
       <GameId game="CK2">b_sarysu</GameId> <!-- Sary Su -->
       <GameId game="CK2">c_sarysu</GameId> <!-- Sary Su -->
       <GameId game="CK2RoI">b_sarysu</GameId> <!-- Sary Su -->
       <GameId game="CK2RoI">c_sarysu</GameId> <!-- Sary Su -->
+      <GameId game="EU5" type="Province">sarysu_province</GameId> <!-- Sarysu -->
       <GameId game="IR_INV">8962</GameId> <!-- Sary Su -->
     </GameIds>
   </LocationEntity>
@@ -555174,6 +555423,7 @@
       <GameId game="CK3MBP">c_salin</GameId> <!-- Salin -->
       <GameId game="CK3SoW">b_salin</GameId> <!-- Salin -->
       <GameId game="EU5" type="Location">salin</GameId> <!-- Salin -->
+      <GameId game="EU5" type="Province">salin_province</GameId> <!-- Salin -->
       <GameId game="IR_INV">8788</GameId> <!-- Salin -->
     </GameIds>
   </LocationEntity>
@@ -585037,7 +585287,11 @@
       <GameId game="CK3AEP">c_tajima</GameId> <!-- Tajima -->
       <GameId game="CK3MBP">b_izushi</GameId> <!-- Tajima -->
       <GameId game="CK3MBP">c_tajima</GameId> <!-- Tajima -->
+      <GameId game="EU5" type="Province">tajima_province</GameId> <!-- Tajima -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Tajima" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>jambu_ayer</Id>
@@ -591337,6 +591591,7 @@
     <GameIds>
       <GameId game="CK3AEP">b_rayong</GameId> <!-- Rayong -->
       <GameId game="CK3MBP">b_rayong</GameId> <!-- Rayong -->
+      <GameId game="EU5" type="Province">rayong_province</GameId> <!-- Rayong -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -591363,6 +591618,7 @@
       <GameId game="CK3MBP">b_roi_et</GameId> <!-- Roi Et -->
       <GameId game="CK3MBP">c_roi_et</GameId> <!-- Roi Et -->
       <GameId game="EU5" type="Location">roi_et</GameId> <!-- Roi Et -->
+      <GameId game="EU5" type="Province">roi_et_province</GameId> <!-- Roi Et -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -591444,23 +591700,31 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>ruzhou</Id>
+    <Id>ruzhou_china</Id>
     <GameIds>
       <GameId game="CK3AEP">b_Ruzhou</GameId> <!-- Ruzhou -->
       <GameId game="CK3AEP">c_ruzhou</GameId> <!-- Ruzhou -->
       <GameId game="CK3MBP">b_ruzhou_china</GameId> <!-- Ruzhou -->
       <GameId game="CK3MBP">c_ruzhou_china</GameId> <!-- Ruzhou -->
+      <GameId game="EU5" type="Province">ruzhou_province</GameId> <!-- Rǔzhōu -->
     </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Rǔzhōu" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>suo</Id>
+    <Id>suo_sanyodo</Id>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_SUO</GameId> <!-- Suo -->
       <GameId game="CK3AEP">b_saba</GameId> <!-- Suō -->
       <GameId game="CK3AEP">c_suo</GameId> <!-- Suō -->
       <GameId game="CK3MBP">b_saba</GameId> <!-- Suō -->
       <GameId game="CK3MBP">c_suo</GameId> <!-- Suō -->
+      <GameId game="EU5" type="Province">suou_province</GameId> <!-- Suō -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Suō" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sadek</Id>
@@ -591471,13 +591735,14 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sado</Id>
+    <Id>sado_hokurikudo</Id>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_SADO</GameId> <!-- Sado -->
       <GameId game="CK3AEP">b_sado</GameId> <!-- Sado -->
       <GameId game="CK3AEP">c_sado</GameId> <!-- Sado -->
       <GameId game="CK3MBP">b_sado</GameId> <!-- Sado -->
       <GameId game="CK3MBP">c_sado</GameId> <!-- Sado -->
+      <GameId game="EU5" type="Province">sado_province</GameId> <!-- Sado -->
       <GameId game="HOI4" type="City" parent="534">9952</GameId> <!-- Sado -->
       <GameId game="HOI4MDM" type="City" parent="613">9952</GameId> <!-- Sado -->
       <GameId game="HOI4TGW" type="City" parent="534">9952</GameId> <!-- Sado -->
@@ -591743,9 +592008,8 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>santubong</Id>
+    <Id>santubong_borneo</Id>
     <GameIds>
-      <GameId game="EU5" type="Location">santubong</GameId> <!-- Santubong -->
       <GameId game="CK3AEP">b_santubong</GameId> <!-- Santubong -->
       <GameId game="CK3AEP">c_santubong</GameId> <!-- Santubong -->
       <GameId game="CK3AEP">d_santubong</GameId> <!-- Santubong -->
@@ -591753,6 +592017,8 @@
       <GameId game="CK3CE">b_BOR_Santubong</GameId> <!-- Santubong -->
       <GameId game="CK3MBP">b_santubong</GameId> <!-- Santubong -->
       <GameId game="CK3MBP">d_BOR_santubong</GameId> <!-- Santubong -->
+      <GameId game="EU5" type="Location">santubong</GameId> <!-- Santubong -->
+      <GameId game="EU5" type="Province">santubong_province</GameId> <!-- Santubong -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -592096,43 +592362,11 @@
       <GameId game="CK3CE">b_shaowu</GameId> <!-- Shaowu -->
       <GameId game="CK3MBP">b_shaowu_jiangle_china</GameId> <!-- Shaowu -->
       <GameId game="HOI4MDM" type="City" parent="537">4113</GameId> <!-- Shaowu -->
+      <GameId game="EU5" type="Province">shaowu_province</GameId> <!-- Shàowǔ -->
     </GameIds>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>shaozhou_hunan</Id>
-    <GameIds>
-      <GameId game="CK3AEP">c_shaozhou_hunan</GameId> <!-- Shaozhou -->
-      <GameId game="CK3MBP">c_shaozhou_hunan_china</GameId> <!-- Shaozhou -->
-    </GameIds>
-    <FallbackLocations>
-      <LocationId>shaozhou</LocationId>
-      <LocationId>shaozhou_qujiang</LocationId>
-      <LocationId>shaozhou_shaoyang</LocationId>
-    </FallbackLocations>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>shaozhou_qujiang</Id>
-    <GameIds>
-      <GameId game="CK3AEP">b_Shaozhou_Qujiang</GameId> <!-- Shaozhou -->
-      <GameId game="CK3MBP">b_shaozhou_qujiang_china</GameId> <!-- Shaozhou -->
-    </GameIds>
-    <FallbackLocations>
-      <LocationId>shaozhou</LocationId>
-      <LocationId>shaozhou_hunan</LocationId>
-      <LocationId>shaozhou_shaoyang</LocationId>
-    </FallbackLocations>
-  </LocationEntity>
-  <LocationEntity>
-    <Id>shaozhou_shaoyang</Id>
-    <GameIds>
-      <GameId game="CK3AEP">b_Shaozhou_Shaoyang</GameId> <!-- Shaozhou -->
-      <GameId game="CK3MBP">b_shaozhou_shaoyang_china</GameId> <!-- Shaozhou -->
-    </GameIds>
-    <FallbackLocations>
-      <LocationId>shaozhou</LocationId>
-      <LocationId>shaozhou_hunan</LocationId>
-      <LocationId>shaozhou_qujiang</LocationId>
-    </FallbackLocations>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Shàowǔ" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>shaxian_sanming</Id>
@@ -600497,7 +600731,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>raozhou</Id>
+    <Id>raozhou_china</Id>
     <GameIds>
       <GameId game="CK3">b_Liao_Raozhou</GameId> <!-- Raozhou -->
       <GameId game="CK3">c_LIAO_raozhou</GameId> <!-- Raozhou -->
@@ -600512,7 +600746,11 @@
       <GameId game="CK3MBP">b_raozhou_poyang_china</GameId> <!-- Raozhou -->
       <GameId game="CK3MBP">c_LIAO_raozhou</GameId> <!-- Raozhou -->
       <GameId game="CK3MBP">c_raozhou_china</GameId> <!-- Raozhou -->
+      <GameId game="EU5" type="Province">raozhou_province</GameId> <!-- Ráozhōu -->
     </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Ráozhōu" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>rokan_sumatra</Id>
@@ -600542,7 +600780,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>rongzhou</Id>
+    <Id>rongzhou_china</Id>
     <GameIds>
       <GameId game="CK3AEP">b_Rongzhou_Beiliu</GameId> <!-- Rongzhou -->
       <GameId game="CK3AEP">b_Rongzhou_Rongshui</GameId> <!-- Rongzhou -->
@@ -600557,9 +600795,11 @@
       <GameId game="CK3MBP">c_rongzhou_gui_china</GameId> <!-- Rongzhou -->
       <GameId game="CK3MBP">c_rongzhou_xichuan_china</GameId> <!-- Rongzhou -->
       <GameId game="CK3MBP">k_rongzhou</GameId> <!-- Rongzhōu -->
+      <GameId game="EU5" type="Province">rongzhou_province</GameId> <!-- Róngzhōu -->
+      <GameId game="EU5" type="Province">rongzhou_wuzhou_province</GameId> <!-- Róngzhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Rongzhōu" />
+      <Name language="Chinese" value="Rongzhōu" comment="Or Róngzhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -600576,11 +600816,15 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sagami</Id>
+    <Id>sagami_tokaido</Id>
     <GameIds>
       <GameId game="CK3AEP">c_sagami</GameId> <!-- Sagami -->
       <GameId game="CK3MBP">c_sagami</GameId> <!-- Sagami -->
+      <GameId game="EU5" type="Province">sagami_province</GameId> <!-- Sagami -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Sagami" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>salakanagara</Id>
@@ -600732,6 +600976,7 @@
     <GameIds>
       <GameId game="CK3AEP">c_settsu</GameId> <!-- Settsu -->
       <GameId game="CK3MBP">c_settsu</GameId> <!-- Settsu -->
+      <GameId game="EU5" type="Province">settsu_province</GameId> <!-- Settsu -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -600769,44 +601014,61 @@
       <GameId game="CK3MBP">c_shenzhou_china</GameId> <!-- Shenzhou -->
       <GameId game="CK3MBP">c_shenzhou_hebei_china</GameId> <!-- Shenzhou -->
       <GameId game="CK3MBP">c_shenzhou_liao_china</GameId> <!-- Shěnzhōu -->
+      <GameId game="EU5" type="Province">shenzhou_province</GameId> <!-- Shēnzhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese_Mandarin" value="Shěnzhōu" />
+      <Name language="Chinese_Mandarin" value="Shěnzhōu" comment="Or Shēnzhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shima</Id>
+    <Id>shima_tokaido</Id>
     <GameIds>
       <GameId game="CK3AEP">b_shima</GameId> <!-- Shima -->
       <GameId game="CK3AEP">c_shima</GameId> <!-- Shima -->
       <GameId game="CK3MBP">b_shima</GameId> <!-- Shima -->
       <GameId game="CK3MBP">c_shima</GameId> <!-- Shima -->
+      <GameId game="EU5" type="Province">shima_province</GameId> <!-- Shima -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Shima" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shimosa</Id>
+    <Id>shimosa_tokaido</Id>
     <GameIds>
       <GameId game="CK3AEP">c_shimosa</GameId> <!-- Shimōsa -->
       <GameId game="CK3MBP">c_shimosa</GameId> <!-- Shimōsa -->
+      <GameId game="EU5" type="Province">shimousa_province</GameId> <!-- Shimōsa -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Shimōsa" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shimotsuke</Id>
+    <Id>shimotsuke_tosando</Id>
     <GameIds>
       <GameId game="CK3AEP">b_tsuga</GameId> <!-- Shimotsuke -->
       <GameId game="CK3AEP">c_shimotsuke</GameId> <!-- Shimotsuke -->
       <GameId game="CK3MBP">b_tsuga</GameId> <!-- Shimotsuke -->
       <GameId game="CK3MBP">c_shimotsuke</GameId> <!-- Shimotsuke -->
+      <GameId game="EU5" type="Province">shimotsuke_province</GameId> <!-- Shimotsuke -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Shimotsuke" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shinano</Id>
+    <Id>shinano_tosando</Id>
     <GameIds>
       <GameId game="CK3AEP">b_shinano</GameId> <!-- Shinano -->
       <GameId game="CK3AEP">c_shinano</GameId> <!-- Shinano -->
       <GameId game="CK3MBP">b_shinano</GameId> <!-- Shinano -->
       <GameId game="CK3MBP">c_shinano</GameId> <!-- Shinano -->
+      <GameId game="EU5" type="Province">shinano_province</GameId> <!-- Shinano -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Shinano" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>kushani</Id>
@@ -600833,11 +601095,16 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>shizhou</Id>
+    <Id>shizhou_china</Id>
     <GameIds>
       <GameId game="CK3AEP">c_shizhou</GameId> <!-- Shizhou -->
       <GameId game="CK3MBP">c_shizhou_china</GameId> <!-- Shizhou -->
+      <GameId game="EU5" type="Province">shizhou_province</GameId> <!-- Shīzhōu -->
+      <GameId game="EU5" type="Province">shizhou_shanxi_province</GameId> <!-- Shízhōu -->
     </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Shīzhōu" comment="Or Shízhōu" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>shouchun</Id>
@@ -601067,6 +601334,7 @@
       <GameId game="CK3AEP">c_suruga</GameId> <!-- Suruga -->
       <GameId game="CK3MBP">b_ihara</GameId> <!-- Suruga -->
       <GameId game="CK3MBP">c_suruga</GameId> <!-- Suruga -->
+      <GameId game="EU5" type="Province">suruga_province</GameId> <!-- Suruga -->
       <GameId game="Sen">c_suruga</GameId> <!-- Suruga -->
     </GameIds>
   </LocationEntity>
@@ -601109,7 +601377,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>taizhou</Id>
+    <Id>taizhou_china</Id>
     <GameIds>
       <GameId game="CK3">b_Amur_Taizhou</GameId> <!-- Taizhou -->
       <GameId game="CK3">c_LIAO_taizhou</GameId> <!-- Taizhou -->
@@ -601128,6 +601396,8 @@
       <GameId game="CK3MBP">c_LIAO_taizhou</GameId> <!-- Taizhou -->
       <GameId game="CK3MBP">c_taizhou_china</GameId> <!-- Táizhōu -->
       <GameId game="CK3MBP">d_changchun_china</GameId> <!-- Tàizhōu -->
+      <GameId game="EU5" type="Province">taizhou_nanzhili_province</GameId> <!-- Tàizhōu -->
+      <GameId game="EU5" type="Province">taizhou_province</GameId> <!-- Tāizhōu -->
       <GameId game="HOI4" type="City" parent="596">1168</GameId> <!-- Taizhou -->
       <GameId game="HOI4MDM" type="City" parent="538">1168</GameId> <!-- Taizhou -->
       <GameId game="HOI4MDM" type="City" parent="541">1089</GameId> <!-- Taizhou -->
@@ -601136,7 +601406,7 @@
       <GameId game="Vic3" type="Hub">STATE_JIANGSU_wood</GameId> <!-- Taizhou -->
     </GameIds>
     <Names>
-      <Name language="Chinese_Mandarin" value="Tàizhōu" comment="Or Táizhōu" />
+      <Name language="Chinese_Mandarin" value="Tàizhōu" comment="Or Táizhōu, Tāizhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -603079,6 +603349,8 @@
     <Id>sizhou</Id>
     <GameIds>
       <GameId game="CK3MBP">d_sizhou</GameId> <!-- Sizhōu -->
+      <GameId game="EU5" type="Province">sizhou_guizhou_province</GameId> <!-- Sīzhōu -->
+      <GameId game="EU5" type="Province">sizhou_province</GameId> <!-- Sìzhōu -->
     </GameIds>
     <FallbackLocations>
       <LocationId>sizhou_linhuai</LocationId>
@@ -603087,7 +603359,7 @@
       <LocationId>sizhou_xu</LocationId>
     </FallbackLocations>
     <Names>
-      <Name language="Chinese_Mandarin" value="Sizhōu" />
+      <Name language="Chinese_Mandarin" value="Sizhōu" comment="Or Sīzhōu, Sìzhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -604007,12 +604279,14 @@
       <GameId game="EU2" type="Province">1144</GameId> <!-- Coast of Sumatra -->
       <GameId game="EU3" type="Province">1351</GameId> <!-- Coast of Sumatra -->
       <GameId game="EU4" type="Province">1351</GameId> <!-- Coast of Sumatra -->
+      <GameId game="EU5" type="Province">sumatra_coast_province</GameId> <!-- Sumatra Coast -->
       <GameId game="FTG" type="Province">1144</GameId> <!-- Coast of Sumatra -->
       <GameId game="FTGA" type="Province">1144</GameId> <!-- Coast of Sumatra -->
       <GameId game="Vic2" type="Province">2804</GameId> <!-- Coast of Sumatra -->
     </GameIds>
     <Names>
-      <Name language="English" value="Coast of Sumatra" />
+      <Name language="English" value="Coast of Sumatra" comment="Or Sumatra Coast" />
+      <Name language="Romanian" value="Coasta Sumatrei" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -606122,6 +606396,7 @@
     <Id>sena</Id>
     <GameIds>
       <GameId game="CK3MBP">k_sena</GameId> <!-- Sena -->
+      <GameId game="EU5" type="Province">sena_province</GameId> <!-- Sena -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -609494,6 +609769,7 @@
     <Id>seram</Id>
     <GameIds>
       <GameId game="CK3MBP">d_seram</GameId> <!-- Seram -->
+      <GameId game="EU5" type="Province">seram_province</GameId> <!-- Seram -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -609561,11 +609837,12 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sulu</Id>
+    <Id>sulu_mindanao</Id>
     <GameIds>
       <GameId game="CK3AEP">d_sulu</GameId> <!-- Sulu -->
       <GameId game="CK3AEP">k_sulu</GameId> <!-- Sulu -->
       <GameId game="CK3MBP">k_sulu</GameId> <!-- Sulu -->
+      <GameId game="EU5" type="Province">sulu_province</GameId> <!-- Sulu -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -610517,6 +610794,7 @@
     <Id>swat</Id>
     <GameIds>
       <GameId game="CK3TFE">b_oddiyana</GameId> <!-- Swat -->
+      <GameId game="EU5" type="Province">swat</GameId> <!-- Swat -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -643985,11 +644263,15 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>sinan</Id>
+    <Id>sinan_china</Id>
     <GameIds>
       <GameId game="CK3TBA">b_3822</GameId> <!-- Sinan -->
       <GameId game="IR_TBA">3822</GameId> <!-- Sinan -->
+      <GameId game="EU5" type="Province">sinan_province</GameId> <!-- Sīnán -->
     </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Sīnán" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sinda</Id>
@@ -667489,9 +667771,10 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>riau_islands</Id>
+    <Id>riau_islands_sumatra</Id>
     <GameIds>
       <GameId game="CK3AEP">d_riau_islands</GameId> <!-- Riau Islands -->
+      <GameId game="EU5" type="Province">riau_islands_province</GameId> <!-- Riau Islands -->
       <GameId game="HOI4MDM" type="State">627</GameId> <!-- Riau Islands -->
     </GameIds>
   </LocationEntity>
@@ -668085,10 +668368,11 @@
   <LocationEntity>
     <Id>sampit_borneo</Id>
     <GameIds>
-      <GameId game="EU5" type="Location">sampit</GameId> <!-- Sampit -->
       <GameId game="CK3AEP">c_sampit</GameId> <!-- Sampit -->
       <GameId game="CK3AEP">d_sampit</GameId> <!-- Sampit -->
       <GameId game="CK3CE">b_BOR_Sampit</GameId> <!-- Sampit -->
+      <GameId game="EU5" type="Location">sampit</GameId> <!-- Sampit -->
+      <GameId game="EU5" type="Province">sampit_province</GameId> <!-- Sampit -->
       <GameId game="HOI4MDM" type="City" parent="640">12280</GameId> <!-- Sampit -->
     </GameIds>
   </LocationEntity>
@@ -668102,6 +668386,7 @@
     <Id>samtoy</Id>
     <GameIds>
       <GameId game="CK3AEP">c_samtoy</GameId> <!-- Samtoy -->
+      <GameId game="EU5" type="Province">samtoy_province</GameId> <!-- Samtoy -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -673510,15 +673795,6 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>shouzhou_china</Id>
-    <GameIds>
-      <GameId game="CK3MBP">c_shouzhou_song_china</GameId> <!-- Shòuzhōu -->
-    </GameIds>
-    <Names>
-      <Name language="Chinese" value="Shòuzhōu" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>tengzhou_china</Id>
     <GameIds>
       <GameId game="CK3AEP">b_Tengzhou_Tanjin</GameId> <!-- Tengzhou -->
@@ -673948,7 +674224,7 @@
       <GameId game="CK3MBP">b_suning_china</GameId> <!-- Sùníng -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Sùníng" />
+      <Name language="Chinese_Mandarin" value="Sùníng" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -673957,7 +674233,7 @@
       <GameId game="CK3MBP">b_shunseng_china</GameId> <!-- Shùnshèng -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Shùnshèng" />
+      <Name language="Chinese_Mandarin" value="Shùnshèng" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -673967,7 +674243,7 @@
       <GameId game="CK3MBP">b_seonju_china</GameId> <!-- Seonju -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Seonju" />
+      <Name language="Chinese_Mandarin" value="Seonju" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -673976,7 +674252,7 @@
       <GameId game="CK3MBP">b_Mianzhou_Hanchuan</GameId> <!-- Hànchuānxiàn -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Hànchuān" />
+      <Name language="Chinese_Mandarin" value="Hànchuān" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -673985,7 +674261,7 @@
       <GameId game="CK3MBP">b_laian_qingliu_china</GameId> <!-- Láianxiàn -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Láian" />
+      <Name language="Chinese_Mandarin" value="Láian" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -673994,7 +674270,7 @@
       <GameId game="CK3MBP">b_yangchun_yangjiang_china</GameId> <!-- Yángchūn -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Yángchūn" />
+      <Name language="Chinese_Mandarin" value="Yángchūn" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674003,7 +674279,7 @@
       <GameId game="CK3MBP">b_yanzhou_zoucheng_china</GameId> <!-- Níngyáng -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Níngyáng" />
+      <Name language="Chinese_Mandarin" value="Níngyáng" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674012,7 +674288,7 @@
       <GameId game="CK3MBP">b_zhengyang</GameId> <!-- Zhèngyáng -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Zhèngyáng" />
+      <Name language="Chinese_Mandarin" value="Zhèngyáng" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674021,7 +674297,7 @@
       <GameId game="CK3MBP">c_baozhou_china</GameId> <!-- Bǎozhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Bǎozhōu" />
+      <Name language="Chinese_Mandarin" value="Bǎozhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674030,7 +674306,7 @@
       <GameId game="CK3MBP">c_chengzhou_china</GameId> <!-- Chéngzhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Chéngzhōu" />
+      <Name language="Chinese_Mandarin" value="Chéngzhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674039,7 +674315,7 @@
       <GameId game="CK3MBP">c_deshun_china</GameId> <!-- Déshùnzhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Déshùnzhōu" />
+      <Name language="Chinese_Mandarin" value="Déshùnzhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674048,7 +674324,7 @@
       <GameId game="CK3MBP">c_guidezhou_china</GameId> <!-- Guìdézhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Guìdézhōu" />
+      <Name language="Chinese_Mandarin" value="Guìdézhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674057,7 +674333,7 @@
       <GameId game="CK3MBP">d_hezhong1_china</GameId> <!-- Hézhōng-Xiè -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Hézhōng-Xiè" />
+      <Name language="Chinese_Mandarin" value="Hézhōng-Xiè" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674067,25 +674343,28 @@
       <GameId game="CK3MBP">d_hepu_china</GameId> <!-- Hepu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Hépǔ" />
+      <Name language="Chinese_Mandarin" value="Hépǔ" />
     </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>taiping_china</Id>
     <GameIds>
       <GameId game="CK3MBP">c_taiping</GameId> <!-- Tàipíngzhōu -->
+      <GameId game="EU5" type="Province">taiping_guangxi_province</GameId> <!-- Tàipíng -->
+      <GameId game="EU5" type="Province">taiping_province</GameId> <!-- Tàipíng -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Tàipíng" />
+      <Name language="Chinese_Mandarin" value="Tàipíng" />
     </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>ruizhou_china</Id>
     <GameIds>
       <GameId game="CK3MBP">c_ruizhou_liaoxi_china</GameId> <!-- Ruìzhōu -->
+      <GameId game="EU5" type="Province">ruizhou_province</GameId> <!-- Ruìzhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Ruìzhōu" />
+      <Name language="Chinese_Mandarin" value="Ruìzhōu" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -674094,7 +674373,7 @@
       <GameId game="CK3MBP">c_ninghai_china</GameId> <!-- Nínghǎizhōu -->
     </GameIds>
     <Names>
-      <Name language="Chinese" value="Nínghǎi" />
+      <Name language="Chinese_Mandarin" value="Nínghǎi" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -679733,6 +680012,7 @@
       <GameId game="CK3CMH">c_EM_shilka</GameId> <!-- Shilka -->
       <GameId game="CK3IBL">c_EM_shilka</GameId> <!-- Shilka -->
       <GameId game="CK3MBP">c_EM_shilka</GameId> <!-- Shilka -->
+      <GameId game="EU5" type="Province">shilka_province</GameId> <!-- Shilka -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -680818,6 +681098,7 @@
       <GameId game="CK3MBP">k_ruucuu</GameId> <!-- Rūchū -->
       <GameId game="CK3MBP">e_ruucuu</GameId> <!-- Ruucuu -->
       <GameId game="CK3TFE">e_ruucuu</GameId> <!-- Ruucuu -->
+      <GameId game="EU5" type="Province">ryuukyuu_province</GameId> <!-- Ryūkyū -->
     </GameIds>
     <FallbackLocations>
       <LocationId>ryukyu_islands</LocationId>
@@ -682312,12 +682593,13 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>seogyeong</Id>
+    <Id>seogyeong_korea</Id>
     <GameIds>
       <GameId game="CK3CE">b_Goryeo_Bukgye_Seogyeong</GameId> <!-- Seogyeong -->
       <GameId game="CK3CE">c_seogyeong</GameId> <!-- Seogyeong -->
       <GameId game="CK3MBP">b_Goryeo_Bukgye_Seogyeong</GameId> <!-- Seogyeong -->
       <GameId game="CK3MBP">c_seogyeong</GameId> <!-- Seogyeong -->
+      <GameId game="EU5" type="Province">seogyeong_province</GameId> <!-- Seogyeong -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -682327,6 +682609,7 @@
       <GameId game="CK3CE">c_seongju</GameId> <!-- Seongju -->
       <GameId game="CK3MBP">b_Goryeo_Bukgye_Seongju</GameId> <!-- Seongju -->
       <GameId game="CK3MBP">c_seongju</GameId> <!-- Seongju -->
+      <GameId game="EU5" type="Province">seongju_province</GameId> <!-- Seongju -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -688065,10 +688348,15 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>shouzhou</Id>
+    <Id>shouzhou_china</Id>
     <GameIds>
       <GameId game="CK3CE">c_shouzhou</GameId> <!-- Shouzhou -->
+      <GameId game="CK3MBP">c_shouzhou_song_china</GameId> <!-- Shòuzhōu -->
+      <GameId game="EU5" type="Province">shouzhou_province</GameId> <!-- Shòuzhōu -->
     </GameIds>
+    <Names>
+      <Name language="Chinese_Mandarin" value="Shòuzhōu" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sie</Id>
