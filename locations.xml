@@ -24446,6 +24446,7 @@
       <GameId game="CK3CMH">b_ariano</GameId> <!-- Ariano -->
       <GameId game="CK3IBL">b_ariano</GameId> <!-- Ariano -->
       <GameId game="CK3SoW">b_ariano</GameId> <!-- Ariano -->
+      <GameId game="EU5" type="Location">ariano</GameId> <!-- Ariano -->
       <GameId game="Vic3" type="Hub">STATE_APULIA_mine</GameId> <!-- Ariano Irpino -->
     </GameIds>
     <Names>
@@ -24687,13 +24688,14 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>arkhyz</Id>
+    <Id>arkhyz_caucasus</Id>
     <GeoNamesId>580939</GeoNamesId>
     <WikidataId>Q2626562</WikidataId>
     <GameIds>
       <GameId game="CK2">b_arkhyz</GameId> <!-- Arkhyz -->
       <GameId game="CK2HIP">b_arkhyz</GameId> <!-- Arkhyz -->
       <GameId game="CK2RoI">b_arkhyz</GameId> <!-- Arkhyz -->
+      <GameId game="EU5" type="Location">arkhyz</GameId> <!-- Arkhyz -->
     </GameIds>
     <Names>
       <Name language="Albanian" value="Arhyz" />
@@ -24858,7 +24860,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>armagh</Id>
+    <Id>armagh_ireland</Id>
     <WikidataId>Q193452</WikidataId>
     <GameIds>
       <GameId game="CK2">b_armagh</GameId> <!-- Armagh -->
@@ -24875,6 +24877,7 @@
       <GameId game="CK3MBP">c_armagh</GameId> <!-- Armagh -->
       <GameId game="CK3SoW">b_armagh</GameId> <!-- Armagh -->
       <GameId game="CK3TFE">b_armagh</GameId> <!-- Armagh -->
+      <GameId game="EU5" type="Location">armagh</GameId> <!-- Armagh -->
       <GameId game="IR_ABW">3663</GameId> <!-- Armagh -->
     </GameIds>
     <Names>
@@ -25638,6 +25641,7 @@
       <GameId game="CK3MBP">b_arslanbob</GameId> <!-- Arslanbob -->
       <GameId game="CK3SoW">b_arslanbob</GameId> <!-- Arslanbob -->
       <GameId game="CK3TFE">b_arslanbob</GameId> <!-- Arslanbob -->
+      <GameId game="EU5" type="Location">arslanbob</GameId> <!-- Arslanbob -->
     </GameIds>
     <Names>
       <Name language="English" value="Arslanbob" />
@@ -35556,6 +35560,7 @@
       <GameId game="CK3MBP">b_laposbanya</GameId> <!-- Láposbánya -->
       <GameId game="CK3SoW">b_laposbanya</GameId> <!-- Láposbánya -->
       <GameId game="CK3TFE">b_laposbanya</GameId> <!-- Láposbánya -->
+      <GameId game="EU5" type="Location">baita</GameId> <!-- Băița -->
     </GameIds>
     <Names>
       <Name language="Belarussian" value="Biejca" />
@@ -37198,9 +37203,10 @@
     <WikidataId>Q56303377</WikidataId>
     <GameIds>
       <GameId game="EU4" type="Province">1926</GameId> <!-- Northern Baltic Sea -->
+      <GameId game="EU5" type="Province">north_baltic_sea</GameId> <!-- North Baltic Sea -->
     </GameIds>
     <Names>
-      <Name language="English" value="Northern Baltic Sea" adjective="Northern Baltic" />
+      <Name language="English" value="Northern Baltic Sea" adjective="Northern Baltic" comment="Or North Baltic Sea" />
       <Name language="Italian" value="Mar Baltico Settentrionale" />
       <Name language="Romanian" value="Marea Baltică de Nord" adjective="Baltic de Nord" />
       <Name language="Swedish" value="Norra Östersjön" />
@@ -39222,7 +39228,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>bardejov</Id>
+    <Id>bardejov_slovakia</Id>
     <WikidataId>Q27007</WikidataId>
     <GameIds>
       <GameId game="CK2">b_bartfa</GameId> <!-- Bártfa -->
@@ -39235,6 +39241,7 @@
       <GameId game="CK3MBP">b_barfta</GameId> <!-- Barfta -->
       <GameId game="CK3SoW">b_barfta</GameId> <!-- Barfta -->
       <GameId game="CK3TFE">b_barfta</GameId> <!-- Barfta -->
+      <GameId game="EU5" type="Location">bardejov</GameId> <!-- Bardejov -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Brdīūf" />
@@ -39340,6 +39347,7 @@
       <GameId game="CK2">b_bardsir</GameId> <!-- Bardsir -->
       <GameId game="CK2RoI">b_bardsir</GameId> <!-- Bardsir -->
       <GameId game="CK3MBP">d_kirman</GameId> <!-- Bardsir -->
+      <GameId game="EU5" type="Location">bardsir</GameId> <!-- Bardsīr -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Bardsīr" />
@@ -108473,9 +108481,20 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>dalmatia_north</Id>
+    <GameIds>
+      <GameId game="EU5" type="Province">north_dalmatia_province</GameId> <!-- Northern Dalmatia -->
+    </GameIds>
+    <Names>
+      <Name language="English" value="Northern Dalmatia" adjective="Northern Dalmatian" comment="Or North Dalmatia" />
+      <Name language="Romanian" value="Dalmația de Nord" adjective="Nord-Dalmațian" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>epirus_north</Id>
     <WikidataId>Q550369</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">north_epirus_province</GameId> <!-- Northern Epirus -->
       <GameId game="HOI4" type="State">805</GameId> <!-- Northern Epirus -->
       <GameId game="HOI4TGW" type="State">803</GameId> <!-- Northern Epirus -->
     </GameIds>
@@ -158261,6 +158280,9 @@
   <LocationEntity>
     <Id>jutland_north</Id>
     <WikidataId>Q1475142</WikidataId>
+    <GameIds>
+      <GameId game="EU5" type="Province">norrejylland_province</GameId> <!-- Nørrejylland -->
+    </GameIds>
     <FallbackLocations>
       <LocationId>vendsyssel</LocationId>
     </FallbackLocations>
@@ -198675,6 +198697,7 @@
     <WikidataId>Q7943</WikidataId>
     <GameIds>
       <GameId game="CK2HIP">c_lausitz</GameId> <!-- Oberlausitz -->
+      <GameId game="EU5" type="Province">oberlausitz_province</GameId> <!-- Upper Lusatia -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Lūsātiyā al-ʿAliyā" />
@@ -233427,7 +233450,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>nobatia</Id>
+    <Id>nobatia_nubia</Id>
     <WikidataId>Q568523</WikidataId>
     <GameIds>
       <GameId game="CK2">c_nobatia</GameId> <!-- Nobatia -->
@@ -233444,6 +233467,7 @@
       <GameId game="CK3MBP">d_nobatia</GameId> <!-- Nobadia -->
       <GameId game="CK3MBP">k_nobadia</GameId> <!-- Nobadia -->
       <GameId game="CK3SoW">d_nobatia</GameId> <!-- Nobatia -->
+      <GameId game="EU5" type="Province">nobatia_province</GameId> <!-- Nobatia -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Nūbātīā" />
@@ -233891,6 +233915,7 @@
       <GameId game="CK3MBP">c_norfolk</GameId> <!-- Norfolk -->
       <GameId game="CK3SoW">c_norfolk</GameId> <!-- Norfolk -->
       <GameId game="CK3TFE">c_norfolk</GameId> <!-- Norfolk -->
+      <GameId game="EU5" type="Province">norfolk_province</GameId> <!-- Norfolk -->
       <GameId game="HOI4" type="City" parent="362">788</GameId> <!-- Norfolk -->
       <GameId game="HOI4TGW" type="City" parent="362">788</GameId> <!-- Norfolk -->
       <GameId game="IR_AoE">2031</GameId> <!-- Norþfolc -->
@@ -234668,6 +234693,7 @@
       <GameId game="CK3MBP">c_northamptonshire</GameId> <!-- Northamptonshire -->
       <GameId game="CK3SoW">c_northamptonshire</GameId> <!-- Northamptonshire -->
       <GameId game="CK3TFE">c_northamptonshire</GameId> <!-- Northamptonshire -->
+      <GameId game="EU5" type="Province">northamptonshire_province</GameId> <!-- Northamptonshire -->
     </GameIds>
     <FallbackLocations>
       <LocationId>northampton_england</LocationId>
@@ -234725,6 +234751,7 @@
       <GameId game="CK3SoW">d_northumberland</GameId> <!-- Northumbria -->
       <GameId game="CK3TFE">d_northumberland</GameId> <!-- Northumbria -->
       <GameId game="CK3TFE">k_northumbria</GameId> <!-- Northumbria -->
+      <GameId game="EU5" type="Province">northumberland_province</GameId> <!-- Northumberland -->
       <GameId game="HOI4" type="State">131</GameId> <!-- Northumberland -->
     </GameIds>
     <FallbackLocations>
@@ -235477,6 +235504,7 @@
       <GameId game="CK3IBL">c_nottinghamshire</GameId> <!-- Nottinghamshire -->
       <GameId game="CK3MBP">c_nottinghamshire</GameId> <!-- Nottinghamshire -->
       <GameId game="CK3SoW">c_nottinghamshire</GameId> <!-- Nottinghamshire -->
+      <GameId game="EU5" type="Province">nottinghamshire_province</GameId> <!-- Nottinghamshire -->
     </GameIds>
     <FallbackLocations>
       <LocationId>nottingham_england</LocationId>
@@ -235639,6 +235667,7 @@
       <GameId game="CK3TFE">b_novara</GameId> <!-- Novara -->
       <GameId game="CK3TFE">c_novara</GameId> <!-- Novaria -->
       <GameId game="EU5" type="Location">novara</GameId> <!-- Novara -->
+      <GameId game="EU5" type="Province">novara_province</GameId> <!-- Novara -->
       <GameId game="HOI4MDM" type="City" parent="77">3782</GameId> <!-- Novara -->
       <GameId game="IR">3566</GameId> <!-- Novaria -->
       <GameId game="IR_AoE">3566</GameId> <!-- Novaria -->
@@ -235911,6 +235940,7 @@
       <GameId game="CK3SoW">c_novgorod_seversky</GameId> <!-- Novgorod Seversky -->
       <GameId game="CK3TFE">b_novgorod_seversky</GameId> <!-- Novgorod-Seversky -->
       <GameId game="CK3TFE">c_novgorod_seversky</GameId> <!-- Novgorod Seversky -->
+      <GameId game="EU5" type="Province">novhorod_siverskyi_province</GameId> <!-- Novhorod-Siverskyi -->
       <GameId game="HOI4MDM" type="City" parent="697">238</GameId> <!-- Novhorod-Siverskyi -->
     </GameIds>
     <Names>
@@ -236140,6 +236170,7 @@
       <GameId game="CK3TFE">c_novosil</GameId> <!-- Novosil -->
       <GameId game="CK3TFE">d_novosil</GameId> <!-- Novosil -->
       <GameId game="EU5" type="Location">novosil</GameId> <!-- Novosil -->
+      <GameId game="EU5" type="Province">novosil_province</GameId> <!-- Novosil -->
     </GameIds>
     <Names>
       <Name language="Catalan" value="Novossil" />
@@ -236265,11 +236296,12 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>nowy_sacz</Id>
+    <Id>nowy_sacz_poland</Id>
     <WikidataId>Q802</WikidataId>
     <GameIds>
       <GameId game="CK2">b_nowysacz</GameId> <!-- Nowy Sacz -->
       <GameId game="CK2RoI">b_nowysacz</GameId> <!-- Nowy Sacz -->
+      <GameId game="EU5" type="Province">nowy_sacz_province</GameId> <!-- Nowy Sącz -->
     </GameIds>
     <Names>
       <Name language="Armenian" value="Novi-sonč" />
@@ -237376,6 +237408,7 @@
     <Id>oaxaca_mexico</Id>
     <WikidataId>Q34110</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">oaxaca_province</GameId> <!-- Oaxaca -->
       <GameId game="HOI4" type="State">476</GameId> <!-- Oaxaca -->
       <GameId game="HOI4TGW" type="State">476</GameId> <!-- Oaxaca -->
       <GameId game="Vic3" type="Country">OAX</GameId> <!-- Oaxaca -->
@@ -238515,6 +238548,7 @@
       <GameId game="CK3TFE">b_odoyev</GameId> <!-- Odoyev -->
       <GameId game="CK3TFE">c_odoyev</GameId> <!-- Odoyev -->
       <GameId game="EU5" type="Location">odoyev</GameId> <!-- Odoyev -->
+      <GameId game="EU5" type="Province">odoyev_province</GameId> <!-- Odoyev -->
     </GameIds>
     <Names>
       <Name language="Armenian" value="Òdoew" />
@@ -239687,6 +239721,7 @@
       <GameId game="CK3MBP">b_oleshye</GameId> <!-- Oleshye -->
       <GameId game="CK3SoW">b_oleshye</GameId> <!-- Oleshye -->
       <GameId game="CK3TFE">b_oleshye</GameId> <!-- Oleshye -->
+      <GameId game="EU5" type="Province">oleshia_province</GameId> <!-- Oleshia -->
     </GameIds>
     <Names>
       <Name language="Belarussian" value="Alešky" />
@@ -239723,7 +239758,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>olesnica_lowersilesia</Id>
+    <Id>olesnica_silesia</Id>
     <WikidataId>Q138229</WikidataId>
     <GameIds>
       <GameId game="CK2">b_olesnica</GameId> <!-- Olesnica -->
@@ -239737,6 +239772,7 @@
       <GameId game="CK3MBP">b_olesnica</GameId> <!-- Oleśnica -->
       <GameId game="CK3SoW">b_olesnica</GameId> <!-- Oleśnica -->
       <GameId game="CK3TFE">b_olesnica</GameId> <!-- Oleśnica -->
+      <GameId game="EU5" type="Province">olesnica_province</GameId> <!-- Oleśnica -->
     </GameIds>
     <FallbackLocations>
       <LocationId>olesnica_swietokrzyskie</LocationId>
@@ -240263,6 +240299,7 @@
     <WikidataId>Q43199</WikidataId>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_OMAHA</GameId> <!-- Omaha -->
+      <GameId game="EU5" type="Province">omaha_province</GameId> <!-- Omaha -->
       <GameId game="HOI4" type="City" parent="384">12586</GameId> <!-- Omaha -->
       <GameId game="HOI4MDM" type="City" parent="785">12586</GameId> <!-- Omaha -->
       <GameId game="HOI4TGW" type="City" parent="384">12586</GameId> <!-- Omaha -->
@@ -240551,6 +240588,7 @@
       <GameId game="CK3SoW">b_onega</GameId> <!-- Onega -->
       <GameId game="CK3SoW">c_onega_BJA</GameId> <!-- Onega -->
       <GameId game="EU5" type="Location">village_onega</GameId> <!-- Onega -->
+      <GameId game="EU5" type="Province">onega_province</GameId> <!-- Onega -->
       <GameId game="HOI4" type="State">215</GameId> <!-- Onega -->
       <GameId game="HOI4TGW" type="State">215</GameId> <!-- Onega -->
       <GameId game="Vic3" type="Hub">STATE_ARKHANGELSK_city</GameId> <!-- Onega -->
@@ -240963,6 +241001,7 @@
       <GameId game="CK3SoW">c_opole</GameId> <!-- Opole -->
       <GameId game="CK3TFE">b_opole</GameId> <!-- Opole -->
       <GameId game="CK3TFE">c_opole</GameId> <!-- Opole -->
+      <GameId game="EU5" type="Province">opole_province</GameId> <!-- Opole -->
       <GameId game="HOI4" type="City" parent="67">9511</GameId> <!-- Oppeln -->
       <GameId game="HOI4TGW" type="City" parent="67">9511</GameId> <!-- Oppeln -->
       <GameId game="Vic3" type="Hub">STATE_UPPER_SILESIA_city</GameId> <!-- Oppeln -->
@@ -241068,6 +241107,7 @@
       <GameId game="CK3MBP">d_dalir</GameId> <!-- Upplönd -->
       <GameId game="CK3SoW">d_dalir</GameId> <!-- Upplönd -->
       <GameId game="CK3TFE">d_dalir</GameId> <!-- Upplönd -->
+      <GameId game="EU5" type="Province">oppland_province</GameId> <!-- Oppland -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="ʾAūblānd" />
@@ -241629,6 +241669,7 @@
     <Id>oregon</Id>
     <WikidataId>Q824</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">oregon_province</GameId> <!-- Oregon -->
       <GameId game="HOI4" type="State">385</GameId> <!-- Oregon -->
       <GameId game="HOI4MDM" type="State">810</GameId> <!-- Oregon -->
       <GameId game="HOI4TGW" type="State">385</GameId> <!-- Oregon -->
@@ -241869,7 +241910,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>orhei</Id>
+    <Id>orhei_moldova</Id>
     <WikidataId>Q423258</WikidataId>
     <GameIds>
       <GameId game="CK2">b_orhei</GameId> <!-- Orhei -->
@@ -241891,6 +241932,7 @@
       <GameId game="CK3SoW">c_orhei</GameId> <!-- Orhei -->
       <GameId game="CK3TFE">b_orhei</GameId> <!-- Orhei -->
       <GameId game="CK3TFE">c_orhei</GameId> <!-- Orhei -->
+      <GameId game="EU5" type="Province">orhei_province</GameId> <!-- Orhei -->
       <GameId game="IR_ABW">1738</GameId> <!-- Orhei -->
     </GameIds>
     <Names>
@@ -242322,6 +242364,7 @@
       <GameId game="CK3MBP">d_orleans</GameId> <!-- Orléanais -->
       <GameId game="CK3SoW">d_orleans</GameId> <!-- Orleans -->
       <GameId game="CK3TFE">d_orleans</GameId> <!-- Orleans -->
+      <GameId game="EU5" type="Province">orleanais_province</GameId> <!-- Orléanais -->
     </GameIds>
     <FallbackLocations>
       <LocationId>orleans</LocationId>
@@ -242446,9 +242489,10 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>oromia</Id>
+    <Id>oromia_somalia</Id>
     <WikidataId>Q202107</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">oromia_province</GameId> <!-- Oromia -->
       <GameId game="HOI4MDM" type="State">233</GameId> <!-- Oromia -->
       <GameId game="Vic3" type="State">STATE_OROMIA</GameId> <!-- Oromia -->
     </GameIds>
@@ -242539,6 +242583,7 @@
       <GameId game="CK3SoW">c_orsha</GameId> <!-- Orsha -->
       <GameId game="CK3TFE">b_orsha</GameId> <!-- Orsha -->
       <GameId game="CK3TFE">c_orsha</GameId> <!-- Orsha -->
+      <GameId game="EU5" type="Province">orsha_province</GameId> <!-- Orsha -->
       <GameId game="HOI4MDM" type="City" parent="1094">11220</GameId> <!-- Orsha -->
       <GameId game="Vic3" type="State">STATE_ORSHA</GameId> <!-- Orsha -->
       <GameId game="Vic3" type="Hub">STATE_MOGILEV_farm</GameId> <!-- Orsha -->
@@ -244234,6 +244279,7 @@
       <GameId game="CK3TFE">b_wagadugu</GameId> <!-- Wagadugu -->
       <GameId game="CK3TFE">c_wagadugu</GameId> <!-- Wagadugu -->
       <GameId game="CK3TFE">d_wagadugu</GameId> <!-- Wagadugu -->
+      <GameId game="EU5" type="Province">ouagadougou_province</GameId> <!-- Ouagadougou -->
       <GameId game="HOI4" type="City" parent="778">10836</GameId> <!-- Ouagadougou -->
       <GameId game="HOI4MDM" type="City" parent="350">10836</GameId> <!-- Ouagadougou -->
       <GameId game="HOI4TGW" type="City" parent="778">10836</GameId> <!-- Ouagadougou -->
@@ -244344,6 +244390,7 @@
       <GameId game="CK3SoW">c_wargla</GameId> <!-- Wargla -->
       <GameId game="CK3TFE">b_wargla</GameId> <!-- Wargla -->
       <GameId game="CK3TFE">c_wargla</GameId> <!-- Wargla -->
+      <GameId game="EU5" type="Province">ouargla_province</GameId> <!-- Ouargla -->
       <GameId game="HOI4MDM" type="City" parent="379">5035</GameId> <!-- Ouargla -->
       <GameId game="IR_ABW">4756</GameId> <!-- Ouargla -->
       <GameId game="IR_INV">9451</GameId> <!-- Ouargla -->
@@ -244579,6 +244626,7 @@
       <GameId game="CK3SoW">c_wajda</GameId> <!-- Wajda -->
       <GameId game="CK3TFE">b_wajda</GameId> <!-- Wajda -->
       <GameId game="CK3TFE">c_wajda</GameId> <!-- Wajda -->
+      <GameId game="EU5" type="Province">oujda_province</GameId> <!-- Oujda -->
       <GameId game="HOI4MDM" type="City" parent="1175">989</GameId> <!-- Oujda -->
     </GameIds>
     <Names>
@@ -244887,7 +244935,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>oversticht</Id>
+    <Id>oversticht_frisia</Id>
     <WikidataId>Q773</WikidataId>
     <GameIds>
       <GameId game="CK2">c_overijssel</GameId> <!-- Overijssel -->
@@ -244901,6 +244949,7 @@
       <GameId game="CK3MBP">c_oversticht</GameId> <!-- Overijssel -->
       <GameId game="CK3SoW">c_oversticht</GameId> <!-- Oversticht -->
       <GameId game="CK3TFE">c_oversticht</GameId> <!-- Oversticht -->
+      <GameId game="EU5" type="Province">overijssel_province</GameId> <!-- Overijssel -->
     </GameIds>
     <Names>
       <Name language="Danish_Middle" value="Ovisæl" />
@@ -245097,7 +245146,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>oxfordshire</Id>
+    <Id>oxfordshire_england</Id>
     <WikidataId>Q23169</WikidataId>
     <GameIds>
       <GameId game="CK2">c_oxford</GameId> <!-- Oxfordshire -->
@@ -245114,6 +245163,7 @@
       <GameId game="CK3MBP">c_oxfordshire</GameId> <!-- Oxfordshire -->
       <GameId game="CK3SoW">c_oxfordshire</GameId> <!-- Oxfordshire -->
       <GameId game="CK3TFE">c_oxfordshire</GameId> <!-- Oxfordshire -->
+      <GameId game="EU5" type="Province">oxfordshire_province</GameId> <!-- Oxfordshire -->
     </GameIds>
     <FallbackLocations>
       <LocationId>oxford</LocationId>
@@ -245375,7 +245425,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>padua</Id>
+    <Id>padua_italy</Id>
     <WikidataId>Q617</WikidataId>
     <GameIds>
       <GameId game="CK2">b_padova</GameId> <!-- Padova -->
@@ -245403,6 +245453,7 @@
       <GameId game="CK3SoW">c_padua</GameId> <!-- Padua -->
       <GameId game="CK3TFE">b_padua</GameId> <!-- Patavium -->
       <GameId game="CK3TFE">c_padua</GameId> <!-- Patavium -->
+      <GameId game="EU5" type="Province">padua_province</GameId> <!-- Padua -->
       <GameId game="HOI4" type="City" parent="160">3604</GameId> <!-- Padova -->
       <GameId game="HOI4MDM" type="City" parent="78">3604</GameId> <!-- Padova -->
       <GameId game="HOI4TGW" type="City" parent="160">3604</GameId> <!-- Padova -->
@@ -245574,6 +245625,7 @@
       <GameId game="CK3SoW">c_pagan</GameId> <!-- Pagan -->
       <GameId game="CK3SoW">d_pagan</GameId> <!-- Pagan -->
       <GameId game="CK3SoW">k_pagan</GameId> <!-- Pagan -->
+      <GameId game="EU5" type="Province">pagan_province</GameId> <!-- Pagan -->
     </GameIds>
     <Names>
       <Name language="Azeri" value="Paqan" />
@@ -245620,13 +245672,14 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>pagaruyung</Id>
+    <Id>pagaruyung_sumatra</Id>
     <WikidataId>Q3177715</WikidataId>
     <GameIds>
       <GameId game="CK3">b_SUM_Pagaruyung</GameId> <!-- Pagaruyung -->
       <GameId game="CK3CE">b_SUM_Pagaruyung</GameId> <!-- Pagaruyung -->
       <GameId game="CK3CMH">b_SUM_Pagaruyung</GameId> <!-- Pagaruyung -->
       <GameId game="CK3IBL">b_SUM_Pagaruyung</GameId> <!-- Pagaruyung -->
+      <GameId game="EU5" type="Province">pagaruyung_province</GameId> <!-- Pagaruyung -->
     </GameIds>
     <Names>
       <Name language="Indonesian" value="Pagaruyung" />
@@ -246645,6 +246698,7 @@
     <Id>panama</Id>
     <WikidataId>Q804</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">panama_province</GameId> <!-- Panama -->
       <GameId game="HOI4" type="State">304</GameId> <!-- Panamá -->
       <GameId game="HOI4MDM" type="State">853</GameId> <!-- Panama -->
       <GameId game="HOI4TGW" type="City" parent="304">7630</GameId> <!-- Panamá -->
@@ -246914,6 +246968,7 @@
       <GameId game="CK3MBP">d_pandya_nadu</GameId> <!-- Pandya Nadu -->
       <GameId game="CK3SoW">d_pandya_nadu</GameId> <!-- Pandya Nadu -->
       <GameId game="CK3TFE">d_pandya_nadu</GameId> <!-- Pandya Nadu -->
+      <GameId game="EU5" type="Province">pandya_nadu</GameId> <!-- Pandya Nadu -->
     </GameIds>
     <Names>
       <Name language="Hindi" value="Pandya Nadu" />
@@ -247642,6 +247697,7 @@
     <Id>paraguay</Id>
     <WikidataId>Q733</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">paraguay_province</GameId> <!-- Paraguay -->
       <GameId game="HOI4" type="State">301</GameId> <!-- Paraguay -->
       <GameId game="HOI4MDM" type="State">895</GameId> <!-- Paraguay -->
       <GameId game="HOI4TGW" type="State">301</GameId> <!-- Paraguay -->
@@ -247717,6 +247773,7 @@
     <GeoNamesId>3393098</GeoNamesId>
     <WikidataId>Q38088</WikidataId>
     <GameIds>
+      <GameId game="EU5" type="Province">paraiba_province</GameId> <!-- Paraiba -->
       <GameId game="HOI4MDM" type="State">1028</GameId> <!-- Paraíba -->
       <GameId game="Vic3" type="State">STATE_PARAIBA</GameId> <!-- Paraíba -->
       <GameId game="Vic3" type="Hub">STATE_PARAIBA_port</GameId> <!-- Parahyba -->
@@ -248177,6 +248234,7 @@
       <GameId game="CK3SoW">b_parma</GameId> <!-- Parma -->
       <GameId game="CK3SoW">c_parma</GameId> <!-- Parma -->
       <GameId game="CK3TFE">b_parma</GameId> <!-- Parma -->
+      <GameId game="EU5" type="Province">parma_province</GameId> <!-- Parma -->
       <GameId game="HOI4" type="City" parent="161">9752</GameId> <!-- Parma -->
       <GameId game="HOI4MDM" type="City" parent="265">9752</GameId> <!-- Parma -->
       <GameId game="HOI4TGW" type="City" parent="161">9752</GameId> <!-- Parma -->
@@ -250577,7 +250635,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>perekop</Id>
+    <Id>perekop_crimea</Id>
     <WikidataId>Q532838</WikidataId>
     <GameIds>
       <GameId game="CK2">b_perekop</GameId> <!-- Perekop -->
@@ -250591,6 +250649,7 @@
       <GameId game="CK3SoW">b_perekop</GameId> <!-- Or Qapi -->
       <GameId game="CK3TFE">b_perekop</GameId> <!-- Taphrus -->
       <GameId game="CK3TFE">c_perekop</GameId> <!-- Taphrus -->
+      <GameId game="EU5" type="Province">or_qapi_province</GameId> <!-- Or Qapi -->
     </GameIds>
     <Names>
       <Name language="Azeri" value="Or Qapı" />
@@ -252298,6 +252357,7 @@
       <GameId game="CK2RoI">c_pfalz</GameId> <!-- Pfalzgrafschaft bei Rhein -->
       <GameId game="CK3MBP">c_speyer</GameId> <!-- Palatinate -->
       <GameId game="CK3MBP">d_pfalz</GameId> <!-- Pfalzgrafschaft bei Rhein -->
+      <GameId game="EU5" type="Province">palatinate_province</GameId> <!-- Palatinate -->
     </GameIds>
     <Names>
       <Name language="Alemannic_Medieval" value="Pfalinza" />
@@ -270916,6 +270976,7 @@
       <GameId game="CK3IBL">c_north_riding</GameId> <!-- North Riding -->
       <GameId game="CK3MBP">c_north_riding</GameId> <!-- North Riding -->
       <GameId game="CK3SoW">c_north_riding</GameId> <!-- North Riding -->
+      <GameId game="EU5" type="Province">north_riding_province</GameId> <!-- North Riding -->
     </GameIds>
     <FallbackLocations>
       <LocationId>york_uk</LocationId>
@@ -340165,7 +340226,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>uusimaa</Id>
+    <Id>uusimaa_finalnd</Id>
     <WikidataId>Q5711</WikidataId>
     <GameIds>
       <GameId game="CK2">c_nyland</GameId> <!-- Nyland -->
@@ -340178,6 +340239,7 @@
       <GameId game="CK3IBL">c_nyland</GameId> <!-- Nyland -->
       <GameId game="CK3MBP">c_nyland</GameId> <!-- Nyland -->
       <GameId game="CK3SoW">c_nyland</GameId> <!-- Nyland -->
+      <GameId game="EU5" type="Province">nyland_province</GameId> <!-- Nyland -->
       <GameId game="HOI4" type="State">111</GameId> <!-- Uusimaa -->
       <GameId game="HOI4MDM" type="State">102</GameId> <!-- Uusimaa -->
       <GameId game="HOI4TGW" type="State">111</GameId> <!-- Uusimaa -->
@@ -340883,12 +340945,13 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>valais</Id>
+    <Id>valais_switzerland</Id>
     <WikidataId>Q834</WikidataId>
     <GameIds>
       <GameId game="CK2">c_valais</GameId> <!-- Valais -->
       <GameId game="CK2HIP">c_valais</GameId> <!-- Valais -->
       <GameId game="CK2RoI">c_valais</GameId> <!-- Valais -->
+      <GameId game="EU5" type="Province">oberwallis_province</GameId> <!-- Wallis -->
     </GameIds>
     <Names>
       <Name language="Arpitan" value="Valês" />
@@ -374448,7 +374511,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>arta</Id>
+    <Id>arta_greece</Id>
     <GameIds>
       <GameId game="CK2">b_arta</GameId> <!-- Arta -->
       <GameId game="CK2">c_arta</GameId> <!-- Arta -->
@@ -374464,6 +374527,7 @@
       <GameId game="CK3MBP">b_arta</GameId> <!-- Arta -->
       <GameId game="CK3SoW">b_arta</GameId> <!-- Arta -->
       <GameId game="CK3TFE">b_arta</GameId> <!-- Arta -->
+      <GameId game="EU5" type="Location">arta</GameId> <!-- Árta -->
       <GameId game="Vic3" type="Hub">STATE_THESSALIA_mine</GameId> <!-- Arta -->
     </GameIds>
     <Names>
@@ -377230,6 +377294,7 @@
       <GameId game="CK3MBP">b_ovruch</GameId> <!-- Ovruch -->
       <GameId game="CK3SoW">b_ovruch</GameId> <!-- Ovruch -->
       <GameId game="CK3TFE">b_ovruch</GameId> <!-- Ovruch -->
+      <GameId game="EU5" type="Province">ovruch_province</GameId> <!-- Ovruch -->
       <GameId game="IR_ABW">2915</GameId> <!-- Ovruch -->
     </GameIds>
     <Names>
@@ -377525,6 +377590,7 @@
       <GameId game="CK3SoW">c_novogrudok</GameId> <!-- Novogrudok -->
       <GameId game="CK3TFE">b_novogrudok</GameId> <!-- Novogrudok -->
       <GameId game="CK3TFE">c_novogrudok</GameId> <!-- Novogrudok -->
+      <GameId game="EU5" type="Province">novogrudok_province</GameId> <!-- Novogrudok -->
       <GameId game="HOI4" type="State">95</GameId> <!-- Nowogródek -->
       <GameId game="HOI4TGW" type="State">95</GameId> <!-- Nowogródek -->
     </GameIds>
@@ -379898,6 +379964,7 @@
       <GameId game="CK3SoW">b_nograd</GameId> <!-- Nógrád -->
       <GameId game="CK3TFE">b_nograd</GameId> <!-- Nógrád -->
       <GameId game="EU5" type="Location">nograd</GameId> <!-- Nógrád -->
+      <GameId game="EU5" type="Province">nograd_province</GameId> <!-- Nógrád -->
     </GameIds>
     <Names>
       <Name language="Czech" value="Novohrad" />
@@ -382176,6 +382243,7 @@
       <GameId game="CK3TBA">c_nasibina</GameId> <!-- Nasibina -->
       <GameId game="CK3TFE">b_nasibin</GameId> <!-- Nasibin -->
       <GameId game="CK3TFE">c_nasibin</GameId> <!-- Nisibis -->
+      <GameId game="EU5" type="Province">nusaybin_province</GameId> <!-- Nusaybin -->
       <GameId game="IR">830</GameId> <!-- Nisibis -->
       <GameId game="IR_AoE">830</GameId> <!-- Nisibis -->
       <GameId game="IR_INV">6647</GameId> <!-- Nisibis -->
@@ -383888,6 +383956,7 @@
       <GameId game="CK3SoW">d_western_isles</GameId> <!-- Isles -->
       <GameId game="CK3TFE">c_outer_hebrides</GameId> <!-- Outer Hebrides -->
       <GameId game="CK3TFE">d_western_isles</GameId> <!-- Isles -->
+      <GameId game="EU5" type="Province">outer_hebrides_province</GameId> <!-- Outer Hebrides -->
       <GameId game="HOI4MDM" type="State">1196</GameId> <!-- Outer Hebrides -->
     </GameIds>
     <Names>
@@ -387967,11 +388036,12 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>osona</Id>
+    <Id>osona_catalonia</Id>
     <GameIds>
       <GameId game="CK2">b_osona</GameId> <!-- Osona -->
       <GameId game="CK2HIP">b_osona</GameId> <!-- Osona -->
       <GameId game="CK2RoI">b_osona</GameId> <!-- Osona -->
+      <GameId game="EU5" type="Province">osona_province</GameId> <!-- Osona -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Awshúna" />
@@ -389934,6 +390004,7 @@
       <GameId game="CK3SoW">b_oran</GameId> <!-- Oran -->
       <GameId game="CK3TBA">b_3508</GameId> <!-- Oran -->
       <GameId game="CK3TFE">b_oran</GameId> <!-- Oran -->
+      <GameId game="EU5" type="Province">oran_province</GameId> <!-- Oran -->
       <GameId game="HOI4" type="City" parent="459">7132</GameId> <!-- Oran -->
       <GameId game="HOI4MDM" type="City" parent="387">7132</GameId> <!-- Oran -->
       <GameId game="HOI4MDM" type="City" parent="449">10944</GameId> <!-- Orán -->
@@ -399549,7 +399620,7 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>oriel</Id>
+    <Id>oriel_ireland</Id>
     <GameIds>
       <GameId game="CK2">c_oriel</GameId> <!-- Oriel -->
       <GameId game="CK2HIP">c_oriel</GameId> <!-- Oriel -->
@@ -399562,6 +399633,7 @@
       <GameId game="CK3MBP">c_oriel</GameId> <!-- Oriel -->
       <GameId game="CK3SoW">c_oriel</GameId> <!-- Oriel -->
       <GameId game="CK3TFE">c_oriel</GameId> <!-- Oriel -->
+      <GameId game="EU5" type="Province">oriel_province</GameId> <!-- Oriel -->
     </GameIds>
     <Names>
       <Name language="Breton_Middle" value="Airgíalla" />
@@ -405198,6 +405270,21 @@
     </Names>
   </LocationEntity>
   <LocationEntity>
+    <Id>austfold</Id>
+    <GameIds>
+      <GameId game="EU5" type="Province">ostfold_province</GameId> <!-- Østfold -->
+    </GameIds>
+    <Names>
+      <Name language="Danish" value="Østfold" />
+      <Name language="Greek" value="Anatolikḗ Phold" />
+      <Name language="Icelandic" value="Austfold" />
+      <Name language="Latin" value="Fold Orientalis" />
+      <Name language="Norse" value="Austfold" />
+      <Name language="Norwegian" value="Østfold" />
+      <Name language="Swedish" value="Østfold" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
     <Id>otrar</Id>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_OTRAR</GameId> <!-- Otrar -->
@@ -405223,6 +405310,7 @@
       <GameId game="CK3SoW">c_otrar</GameId> <!-- Otrar -->
       <GameId game="CK3TFE">b_otrar</GameId> <!-- Otrar -->
       <GameId game="CK3TFE">c_otrar</GameId> <!-- Otrar -->
+      <GameId game="EU5" type="Province">otrar_province</GameId> <!-- Otrar -->
       <GameId game="IR">6793</GameId> <!-- Otrar -->
       <GameId game="IR_AoE">6793</GameId> <!-- Otrar -->
       <GameId game="IR_INV">6793</GameId> <!-- Otrar -->
@@ -417586,6 +417674,7 @@
       <GameId game="CK3TFE">b_nizwa</GameId> <!-- Nizwa -->
       <GameId game="CK3TFE">c_nizwa</GameId> <!-- Nizwa -->
       <GameId game="EU5" type="Location">nizwa</GameId> <!-- Nizwā -->
+      <GameId game="EU5" type="Province">nizwa_province</GameId> <!-- Nizwā -->
       <GameId game="HOI4" type="City" parent="1015">5049</GameId> <!-- Nizwa -->
       <GameId game="HOI4MDM" type="City" parent="183">3496</GameId> <!-- Nizwā -->
       <GameId game="HOI4TGW" type="City" parent="818">5049</GameId> <!-- Nizwa -->
@@ -420375,7 +420464,21 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>anka</Id>
+    <Id>arafura_sea</Id>
+    <WikidataId>Q128880</WikidataId>
+    <GameIds>
+      <GameId game="EU5" type="Location">arafura_sea</GameId> <!-- Arafura Sea -->
+    </GameIds>
+    <Names>
+      <Name language="Afrikaans" value="Arafurasee" />
+      <Name language="English" value="Arafura Sea" />
+      <Name language="Indonesian" value="Laut Arafura" />
+      <Name language="Javanese" value="Segara Aru" />
+      <Name language="Latin" value="Mare Arafuranum" />
+    </Names>
+  </LocationEntity>
+  <LocationEntity>
+    <Id>anka_hausaland</Id>
     <GameIds>
       <GameId game="CK2">b_anka</GameId> <!-- Anka -->
       <GameId game="CK2HIP">b_anka</GameId> <!-- Anka -->
@@ -420388,6 +420491,7 @@
       <GameId game="CK3MBP">b_anka</GameId> <!-- Anka -->
       <GameId game="CK3SoW">b_anka</GameId> <!-- Anka -->
       <GameId game="CK3TFE">b_anka</GameId> <!-- Anka -->
+      <GameId game="EU5" type="Location">anka</GameId> <!-- Anka -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -420514,10 +420618,11 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>arona</Id>
+    <Id>arona_italy</Id>
     <GameIds>
       <GameId game="CK2HIP">b_arona</GameId> <!-- Arona -->
       <GameId game="CK3MBP">b_arona</GameId> <!-- Arona -->
+      <GameId game="EU5" type="Location">arona</GameId> <!-- Arona -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -421244,9 +421349,10 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>bardi</Id>
+    <Id>bardi_italy</Id>
     <GameIds>
       <GameId game="CK2HIP">b_bardi</GameId> <!-- Bardi -->
+      <GameId game="EU5" type="Location">bardi</GameId> <!-- Bardi -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -447189,7 +447295,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>arrayda</Id>
+    <Id>arrayda_yemen</Id>
     <GameIds>
       <GameId game="CK3">b_ar-rayda</GameId> <!-- Ar-Rayda -->
       <GameId game="CK3AEP">b_ar-rayda</GameId> <!-- Ar-Rayda -->
@@ -447199,6 +447305,7 @@
       <GameId game="CK3MBP">b_ar-rayda</GameId> <!-- Ar-Rayda -->
       <GameId game="CK3SoW">b_ar-rayda</GameId> <!-- Ar-Rayda -->
       <GameId game="CK3TFE">b_ar-rayda</GameId> <!-- Ar-Rayda -->
+      <GameId game="EU5" type="Location">arrayda</GameId> <!-- Arrayda -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -450145,7 +450252,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>barasuru</Id>
+    <Id>barasuru_gondwana</Id>
     <GameIds>
       <GameId game="CK2">b_barasuru</GameId> <!-- Barasuru -->
       <GameId game="CK2">c_barasuru</GameId> <!-- Barasuru -->
@@ -450167,6 +450274,7 @@
       <GameId game="CK3SoW">c_barasuru</GameId> <!-- Barasuru -->
       <GameId game="CK3TFE">b_barasuru</GameId> <!-- Barasuru -->
       <GameId game="CK3TFE">c_barasuru</GameId> <!-- Barasuru -->
+      <GameId game="EU5" type="Location">barasuru</GameId> <!-- Barasuru -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -477372,6 +477480,7 @@
       <GameId game="CK3SoW">b_nungu</GameId> <!-- Nungu -->
       <GameId game="CK3TFE">b_nungu</GameId> <!-- Nungu -->
       <GameId game="EU5" type="Location">nungu</GameId> <!-- Nungu -->
+      <GameId game="EU5" type="Province">nungu_province</GameId> <!-- Nungu -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -477435,7 +477544,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>nura</Id>
+    <Id>nura_kipchak</Id>
     <GameIds>
       <GameId game="CK3">b_nura</GameId> <!-- Nura -->
       <GameId game="CK3AEP">b_nura</GameId> <!-- Nura -->
@@ -477446,6 +477555,7 @@
       <GameId game="CK3SoW">b_nura</GameId> <!-- Nura -->
       <GameId game="CK3TBA">b_6219</GameId> <!-- Nura -->
       <GameId game="CK3TFE">b_nura</GameId> <!-- Nura -->
+      <GameId game="EU5" type="Province">nura_province</GameId> <!-- Nura -->
       <GameId game="IR_INV">3483</GameId> <!-- Nura -->
       <GameId game="IR_TBA">6219</GameId> <!-- Nura -->
       <GameId game="IR_TI">3483</GameId> <!-- Nura -->
@@ -477564,6 +477674,7 @@
       <GameId game="CK3IBL">b_nyang</GameId> <!-- Nyang -->
       <GameId game="CK3SoW">b_nyang</GameId> <!-- Nyang -->
       <GameId game="CK3TFE">b_nyang</GameId> <!-- Nyang -->
+      <GameId game="EU5" type="Province">nyang_province</GameId> <!-- Nyang -->
       <GameId game="IR">5656</GameId> <!-- Nyang -->
       <GameId game="IR_AoE">5656</GameId> <!-- Nyang -->
       <GameId game="IR_INV">5656</GameId> <!-- Nyang -->
@@ -478603,7 +478714,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>oyo</Id>
+    <Id>oyo_yoruba</Id>
     <GameIds>
       <GameId game="CK3">b_oyo</GameId> <!-- Oyo -->
       <GameId game="CK3">c_oyo</GameId> <!-- Oyo -->
@@ -478629,6 +478740,7 @@
       <GameId game="CK3TFE">b_oyo</GameId> <!-- Oyo -->
       <GameId game="CK3TFE">c_oyo</GameId> <!-- Oyo -->
       <GameId game="CK3TFE">d_oyo</GameId> <!-- Oyo -->
+      <GameId game="EU5" type="Province">oyo_province</GameId> <!-- Oyo -->
       <GameId game="Vic3" type="Country">OYO</GameId> <!-- Oyo -->
     </GameIds>
   </LocationEntity>
@@ -478760,6 +478872,7 @@
       <GameId game="CK3MBP">b_palamau</GameId> <!-- Palamau -->
       <GameId game="CK3SoW">b_palamau</GameId> <!-- Palamau -->
       <GameId game="CK3TFE">b_palamau</GameId> <!-- Palamau -->
+      <GameId game="EU5" type="Province">palamau_province</GameId> <!-- Palamau -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -478817,7 +478930,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>pandua</Id>
+    <Id>pandua_bengal</Id>
     <GameIds>
       <GameId game="CK2">b_pandua</GameId> <!-- Pandua -->
       <GameId game="CK2RoI">b_pandua</GameId> <!-- Pandua -->
@@ -478829,6 +478942,7 @@
       <GameId game="CK3MBP">b_pandua</GameId> <!-- Pandua -->
       <GameId game="CK3SoW">b_pandua</GameId> <!-- Pandua -->
       <GameId game="CK3TFE">b_pandua</GameId> <!-- Pandua -->
+      <GameId game="EU5" type="Province">pandua_province</GameId> <!-- Pandua -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -499238,7 +499352,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>nupe</Id>
+    <Id>nupe_niger</Id>
     <GameIds>
       <GameId game="CK3">c_nupe</GameId> <!-- Nupe -->
       <GameId game="CK3">d_nupe</GameId> <!-- Nupe -->
@@ -499256,6 +499370,7 @@
       <GameId game="CK3SoW">d_nupe</GameId> <!-- Nupe -->
       <GameId game="CK3TFE">c_nupe</GameId> <!-- Nupe -->
       <GameId game="CK3TFE">d_nupe</GameId> <!-- Nupe -->
+      <GameId game="EU5" type="Province">nupe_province</GameId> <!-- Nupe -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -502516,6 +502631,7 @@
       <GameId game="CK3MBP">d_northern_isles</GameId> <!-- Northern Isles -->
       <GameId game="CK3SoW">d_northern_isles</GameId> <!-- Northern Isles -->
       <GameId game="CK3TFE">d_northern_isles</GameId> <!-- Northern Isles -->
+      <GameId game="EU5" type="Province">northern_isles_province</GameId> <!-- Northern Isles -->
     </GameIds>
     <Names>
       <Name language="English" value="Northern Isles" />
@@ -513770,11 +513886,6 @@
     <GameIds>
       <GameId game="CK2">b_darkhan_orkhon</GameId> <!-- Darkhan -->
       <GameId game="CK2RoI">b_darkhan_orkhon</GameId> <!-- Darkhan -->
-      <GameId game="CK3">d_orkhon</GameId> <!-- Orkhon -->
-      <GameId game="CK3CE">d_orkhon</GameId> <!-- Orkhon -->
-      <GameId game="CK3CMH">d_orkhon</GameId> <!-- Orkhon -->
-      <GameId game="CK3IBL">d_orkhon</GameId> <!-- Orkhon -->
-      <GameId game="CK3TFE">d_orkhon</GameId> <!-- Orkhon -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -533343,10 +533454,11 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>nizhyn</Id>
+    <Id>nizhyn_severia</Id>
     <GameIds>
       <GameId game="CK2">b_nizhyn</GameId> <!-- Nizhyn -->
       <GameId game="CK2RoI">b_nizhyn</GameId> <!-- Nizhyn -->
+      <GameId game="EU5" type="Province">nizhyn_province</GameId> <!-- Nizhyn -->
       <GameId game="IR_ABW">4688</GameId> <!-- Nizhyn -->
       <GameId game="Vic3" type="Hub">STATE_CHERNIHIV_wood</GameId> <!-- Nizhyn -->
     </GameIds>
@@ -534076,10 +534188,11 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>olevsk</Id>
+    <Id>olevsk_ukraine</Id>
     <GameIds>
       <GameId game="CK2">b_olevsk</GameId> <!-- Olevsk -->
       <GameId game="CK2RoI">b_olevsk</GameId> <!-- Olevsk -->
+      <GameId game="EU5" type="Province">olevsk_province</GameId> <!-- Olevsk -->
       <GameId game="IR_ABW">2758</GameId> <!-- Olevsk -->
     </GameIds>
   </LocationEntity>
@@ -534346,7 +534459,13 @@
       <GameId game="CK2">c_orkhon</GameId> <!-- Orkhon -->
       <GameId game="CK2RoI">b_orkhon</GameId> <!-- Orkhon -->
       <GameId game="CK2RoI">c_orkhon</GameId> <!-- Orkhon -->
+      <GameId game="CK3">d_orkhon</GameId> <!-- Orkhon -->
       <GameId game="CK3AEP">d_orkhon</GameId> <!-- Orkhon -->
+      <GameId game="CK3CE">d_orkhon</GameId> <!-- Orkhon -->
+      <GameId game="CK3CMH">d_orkhon</GameId> <!-- Orkhon -->
+      <GameId game="CK3IBL">d_orkhon</GameId> <!-- Orkhon -->
+      <GameId game="CK3TFE">d_orkhon</GameId> <!-- Orkhon -->
+      <GameId game="EU5" type="Province">orkhon_province</GameId> <!-- Orkhon -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -563456,9 +563575,13 @@
   <LocationEntity>
     <Id>sakhalin_north</Id>
     <GameIds>
+      <GameId game="EU5" type="Province">northern_sakhalin_province</GameId> <!-- Northern Sakhalin -->
       <GameId game="HOI4TGW" type="State">655</GameId> <!-- North Sakhalin -->
       <GameId game="Vic1" type="Province">491</GameId> <!-- North Sakhalin -->
     </GameIds>
+    <Names>
+      <Name language="English" value="Northern Sakhalin" adjective="Northern Sakhalian" comment=" Or North Sakhalin" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>sakhalin_south</Id>
@@ -589701,6 +589824,7 @@
       <GameId game="CK3MBP">b_ordos_china</GameId> <!-- Ordos -->
       <GameId game="CK3MBP">c_ordos_china</GameId> <!-- Ordos -->
       <GameId game="CK3MBP">d_ordos_china</GameId> <!-- Ordos -->
+      <GameId game="EU5" type="Province">ordos_province</GameId> <!-- Ordos -->
       <GameId game="HOI4" type="City" parent="746">3427</GameId> <!-- Ordos -->
       <GameId game="HOI4" type="State">746</GameId> <!-- Ordos -->
       <GameId game="HOI4MDM" type="City" parent="556">3427</GameId> <!-- Ordos -->
@@ -589786,10 +589910,11 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>pajang</Id>
+    <Id>pajang_java</Id>
     <GameIds>
       <GameId game="CK3AEP">b_pajang</GameId> <!-- Pajang -->
       <GameId game="CK3MBP">b_pajang</GameId> <!-- Pajang -->
+      <GameId game="EU5" type="Province">pajang_province</GameId> <!-- Pajang -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -599833,12 +599958,16 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>omi</Id>
+    <Id>omi_tosando</Id>
     <GameIds>
       <GameId game="Civ5">TXT_KEY_CITY_NAME_OMI</GameId> <!-- Omi -->
       <GameId game="CK3AEP">c_omi</GameId> <!-- Ōmi -->
       <GameId game="CK3MBP">c_omi</GameId> <!-- Ōmi -->
+      <GameId game="EU5" type="Province">oumi_province</GameId> <!-- Ōmi -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Ōmi" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>ondur</Id>
@@ -599860,21 +599989,26 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>osumi</Id>
+    <Id>osumi_saikaido</Id>
     <GameIds>
       <GameId game="CK3AEP">b_osumi</GameId> <!-- Ōsumi -->
       <GameId game="CK3AEP">c_osumi</GameId> <!-- Ōsumi -->
       <GameId game="CK3MBP">b_osumi</GameId> <!-- Ōsumi -->
       <GameId game="CK3MBP">c_osumi</GameId> <!-- Ōsumi -->
+      <GameId game="EU5" type="Province">oosumi_province</GameId> <!-- Ōsumi -->
     </GameIds>
+    <Names>
+      <Name language="Japanese" value="Ōsumi" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
-    <Id>owari</Id>
+    <Id>owari_tokaido</Id>
     <GameIds>
       <GameId game="CK3AEP">b_nakashima</GameId> <!-- Owari -->
       <GameId game="CK3AEP">c_owari</GameId> <!-- Owari -->
       <GameId game="CK3MBP">b_nakashima</GameId> <!-- Owari -->
       <GameId game="CK3MBP">c_owari</GameId> <!-- Owari -->
+      <GameId game="EU5" type="Province">owari_province</GameId> <!-- Owari -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -602791,6 +602925,7 @@
       <GameId game="CK3AEP">d_panduranga</GameId> <!-- Panduranga -->
       <GameId game="CK3MBP">c_panduranga</GameId> <!-- Panduranga -->
       <GameId game="CK3MBP">d_panduranga</GameId> <!-- Panduranga -->
+      <GameId game="EU5" type="Province">panduranga_province</GameId> <!-- Panduranga -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -603558,12 +603693,13 @@
       <GameId game="EU1" type="Province">860</GameId> <!-- Coast of Oregon -->
       <GameId game="EU2" type="Province">860</GameId> <!-- Coast of Oregon -->
       <GameId game="EU3" type="Province">1557</GameId> <!-- Coast of Oregon -->
+      <GameId game="EU5" type="Province">oregon_sea_zones_province</GameId> <!-- Oregon Coast -->
       <GameId game="FTG" type="Province">860</GameId> <!-- Coast of Oregon -->
       <GameId game="FTGA" type="Province">860</GameId> <!-- Coast of Oregon -->
       <GameId game="Vic2" type="Province">3010</GameId> <!-- Coast of Oregon -->
     </GameIds>
     <Names>
-      <Name language="English" value="Coast of Oregon" />
+      <Name language="English" value="Coast of Oregon" comment="Or Oregon Coast" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -604996,7 +605132,7 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>pahang</Id>
+    <Id>pahang_malay</Id>
     <GameIds>
       <GameId game="CK3">c_MAL_pahang</GameId> <!-- Pahang -->
       <GameId game="CK3">d_MAL_pahang</GameId> <!-- Pahang -->
@@ -605008,6 +605144,7 @@
       <GameId game="CK3IBL">d_MAL_pahang</GameId> <!-- Pahang -->
       <GameId game="CK3MBP">d_pahang</GameId> <!-- Pahang -->
       <GameId game="CK3MBP">k_pahang</GameId> <!-- Pahang -->
+      <GameId game="EU5" type="Province">pahang_province</GameId> <!-- Pahang -->
       <GameId game="HOI4" type="State">1063</GameId> <!-- Pahang -->
     </GameIds>
   </LocationEntity>
@@ -609344,6 +609481,7 @@
     <Id>panay</Id>
     <GameIds>
       <GameId game="CK3MBP">d_panay</GameId> <!-- Panay -->
+      <GameId game="EU5" type="Province">panay_province</GameId> <!-- Panay -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -666351,6 +666489,7 @@
     <Id>palopo</Id>
     <GameIds>
       <GameId game="CK3AEP">b_palopo</GameId> <!-- Palopo -->
+      <GameId game="EU5" type="Province">palopo_province</GameId> <!-- Palopo -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
@@ -682486,10 +682625,11 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>anak</Id>
+    <Id>anak_korea</Id>
     <GameIds>
       <GameId game="CK3CE">b_Goryeo_Seohae_Anak</GameId> <!-- Anak -->
       <GameId game="CK3MBP">b_Goryeo_Seohae_Anak</GameId> <!-- Anak -->
+      <GameId game="EU5" type="Location">anak</GameId> <!-- Anak -->
     </GameIds>
   </LocationEntity>
   <LocationEntity>
