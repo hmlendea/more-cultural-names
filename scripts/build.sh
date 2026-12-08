@@ -73,17 +73,27 @@ function build-edition {
     fi
 
     echo "   > Copying extras..."
-    cp -rf "${EXTRAS_DIR}/${GAME}"/* "${EDITION_DIR}/"
+    if [ -d "${EXTRAS_DIR}/${GAME}" ]; then
+        cp -rf "${EXTRAS_DIR}/${GAME}"/* "${EDITION_DIR}/"
+    fi
 
     echo "   > Building the package..."
     cd "${EDITION_DIR}"
-    zip -q -r "${PACKAGE_NAME}.zip" "./${ID}" "./${ID}.mod"
+    if [[ "${GAME}" == Civ5* ]]; then
+        zip -q -r "${PACKAGE_NAME}.zip" "./${ID}"
+    else
+        zip -q -r "${PACKAGE_NAME}.zip" "./${ID}" "./${ID}.mod"
+    fi
     mv "${PACKAGE_NAME}.zip" "${EDITION_PACKAGE}"
 
     cd "${ORIGINAL_WORKING_DIRECTORY}"
 
     echo "${CHECKSUM}" > "${EDITION_CHECKSUM_FILE}"
 }
+
+build-edition \
+    'more-cultural-names' 'More Cultural Names' \
+    'Civ5' '1.0.3.279'
 
 build-edition \
     "more-cultural-names" "More Cultural Names" \
@@ -119,7 +129,7 @@ build-edition \
 
 build-edition \
     'ce-more-cultural-names' 'Culture Expanded - More Cultural Names' \
-    'CK3CE' '1.20.*' \
+    'CK3CE' '1.21.*' \
     --landed-titles "${VANILLA_FILES_DIR}/ck3ce_landed_titles.txt" --landed-titles-name '873_MoreCulturalNames.txt'
 
 build-edition \
@@ -151,6 +161,10 @@ build-edition \
     'tfe-more-cultural-names' 'The Fallen Eagle - More Cultural Names' \
     'CK3TFE' '1.19.*' \
     --landed-titles "${VANILLA_FILES_DIR}/ck3tfe_landed_titles.txt" --landed-titles-name '873_MoreCulturalNames.txt'
+
+build-edition \
+    'more-cultural-names' 'More Cultural Names' \
+    'EU5' '1.4.*'
 
 build-edition \
     'more-cultural-names' 'More Cultural Names' \

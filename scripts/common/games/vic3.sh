@@ -165,7 +165,7 @@ function list_surplus_vic3_states() {
                             sort | uniq \
                         ) | \
                         grep "^>" | sed 's/^> //g'); do
-        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${HUB_ID} is defined but it does not exist. Find it with: ${GAME_ID}[^A-Z].*${LOCATION_TYPE}.*>${HUB_ID}<"
+        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${STATE_ID} is defined but it does not exist. Find it with: ${GAME_ID}[^A-Z].*${LOCATION_TYPE}.*>${STATE_ID}<"
     done
 }
 

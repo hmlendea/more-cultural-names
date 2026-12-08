@@ -3,6 +3,89 @@ source "scripts/common/paths.sh"
 source "${SCRIPTS_COMMON_DIR}/utils.sh"
 source "${SCRIPTS_COMMON_GAMES_DIR}/hoi4.sh"
 
+function get_civ5_assets_dir() {
+    # The Windows and Proton builds ship the assets under Assets, while the
+    # native Aspyr Linux build ships them under steamassets/assets.
+    local CANDIDATE_DIR=''
+
+    for CANDIDATE_DIR in "${CIV5_DIR}/Assets" "${CIV5_DIR}/steamassets/assets"; do
+        if [[ -d "${CANDIDATE_DIR}" ]]; then
+            echo "${CANDIDATE_DIR}"
+            return
+        fi
+    done
+}
+
+function update_civ5_city_names_file() {
+    local TARGET_FILE="${1}"
+    local ASSETS_DIR
+    ASSETS_DIR=$(get_civ5_assets_dir)
+
+    [[ -z "${ASSETS_DIR}" ]] && return
+
+    # Only the English localisations are read, so the names are never taken
+    # from another language that happens to be read first.
+    local CITY_TEXT_FILES=()
+    local CITY_TEXT_FILE
+    while IFS= read -r CITY_TEXT_FILE; do
+        CITY_TEXT_FILES+=("${CITY_TEXT_FILE}")
+    done < <(find "${ASSETS_DIR}" -ipath '*/en_us/*' -iname '*gametext*cit*.xml' | sort)
+
+    [[ ${#CITY_TEXT_FILES[@]} -eq 0 ]] && return
+
+    # City names are keyed by four families only; the city-states and the
+    # Iroquois, Siamese and Songhai civilisations deviate from the default one.
+    # The _ADJ keys hold city adjectives rather than names, so they are dropped.
+    grep -h -oP '<Row Tag="\K(TXT_KEY_(CITY_NAME_|IROQ_CITY_NAME_|SIAM_CITY_NAME_|SONG_CITY_NAME_|CITYSTATE_)[^"]*)' \
+        "${CITY_TEXT_FILES[@]}" | \
+        grep -v '_ADJ$' | \
+        sort -u > "${TARGET_FILE}.keys"
+
+    local CITY_KEY=''
+    local CITY_NAME=''
+    while IFS= read -r CITY_KEY; do
+        CITY_NAME=$(grep -h -A1 "Tag=\"${CITY_KEY}\"" "${CITY_TEXT_FILES[@]}" | \
+                        sed -n 's/.*<Text>\([^<]*\)<\/Text>.*/\1/p' | head -n 1)
+        CITY_NAME="${CITY_NAME%"${CITY_NAME##*[![:space:]]}"}"
+        echo "${CITY_KEY}=${CITY_NAME}"
+    done < "${TARGET_FILE}.keys" > "${TARGET_FILE}"
+
+    rm "${TARGET_FILE}.keys"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+    sed -i 's/\r$//' "${TARGET_FILE}"
+}
+
+function update_civ5_civilizations_file() {
+    local TARGET_FILE="${1}"
+    local ASSETS_DIR
+    ASSETS_DIR=$(get_civ5_assets_dir)
+
+    [[ -z "${ASSETS_DIR}" ]] && return
+
+    local CIVILIZATION_FILES=()
+    local CIVILIZATION_FILE
+    while IFS= read -r CIVILIZATION_FILE; do
+        CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
+    done < <(find "${ASSETS_DIR}" -iname 'civ5civilization*.xml' | sort)
+
+    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
+
+    grep -h -oP '<Type>\KCIVILIZATION_[A-Z_0-9]+' "${CIVILIZATION_FILES[@]}" | \
+        grep -vE '^CIVILIZATION_(BARBARIAN|MINOR)$' | \
+        sort -u > "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+    sed -i 's/\r$//' "${TARGET_FILE}"
+}
+
+function update_civ5_files() {
+    update_civ5_city_names_file "${CIV5_VANILLA_CITY_NAMES_FILE}"
+    update_civ5_civilizations_file "${CIV5_VANILLA_CIVILIZATIONS_FILE}"
+}
+
 function update-vanilla-file() {
     local SOURCE_FILE="${1}"
     local TARGET_FILE="${2}"
@@ -154,9 +237,120 @@ function update-vic3-files() {
     local COUNTRIES_DIR="${3}"
     local STATES_DIR="${4}"
 
-    #update-vic3-countries "${GAME_ID}" "${LOCALISATIONS_DIR}" "${COUNTRIES_DIR}"
-    #update-vic3-states "${GAME_ID}" "${LOCALISATIONS_DIR}" "${STATES_DIR}"
+    update-vic3-countries "${GAME_ID}" "${LOCALISATIONS_DIR}" "${COUNTRIES_DIR}"
+    update-vic3-states "${GAME_ID}" "${LOCALISATIONS_DIR}" "${STATES_DIR}"
     update-vic3-hubs "${GAME_ID}" "${LOCALISATIONS_DIR}"
+}
+
+function update_eu5_locations_file() {
+    local TARGET_FILE="${1}"
+    local SOURCE_FILE="${EU5_LOCATION_NAMES_DIR}/location_names_l_english.yml"
+
+    [ ! -f "${SOURCE_FILE}" ] && return
+
+    grep -E '^ [a-z_0-9]+:\s*"' "${SOURCE_FILE}" | \
+        sed 's/^ \([a-z_0-9]*\):\s*"\([^"]*\)".*/\1=\2/g' | \
+        grep -v '^dummy=' | \
+        sort | uniq > "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+}
+
+function update_eu5_provinces_file() {
+    local TARGET_FILE="${1}"
+    local SOURCE_FILE="${EU5_LOCALISATIONS_DIR}/province_names_l_english.yml"
+
+    [ ! -f "${SOURCE_FILE}" ] && return
+
+    grep -E '^ [a-z_0-9]+:\s*"' "${SOURCE_FILE}" | \
+        sed 's/^ \([a-z_0-9_]*\):\s*"\([^"]*\)".*/\1=\2/g' | \
+        sort | uniq > "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+}
+
+function update_eu5_parentage_file() {
+    local TARGET_FILE="${1}"
+    local SOURCE_FILE="${EU5_MAP_DATA_DIR}/definitions.txt"
+
+    [ ! -f "${SOURCE_FILE}" ] && return
+
+    awk '
+        function trim(token) { gsub(/^[ \t]+/, "", token); gsub(/[ \t]+$/, "", token); return token }
+        function emit(token,   value) {
+            value = trim(token)
+            if (value == "" || value !~ /^[a-z0-9_]+$/) return
+            if (depth == 5 && levelName[5] != "") print value "=" levelName[5]
+        }
+        BEGIN { depth = 0 }
+        {
+            line = $0
+            sub(/#.*/, "", line)
+            gsub(/[A-Za-z0-9_]+[ \t]*=[ \t]*[A-Za-z0-9_]+/, "", line)
+            gsub(/[ \t]*=[ \t]*\{/, "{", line)
+            lineLength = length(line)
+            buffer = ""
+            for (position = 1; position <= lineLength; position++) {
+                character = substr(line, position, 1)
+                if (character == "{") {
+                    name = trim(buffer)
+                    buffer = ""
+                    if (depth == 4 && name != "" && levelName[4] != "") print name "=" levelName[4]
+                    depth++
+                    levelName[depth] = name
+                }
+                else if (character == "}") { emit(buffer); buffer = ""; levelName[depth] = ""; depth-- }
+                else if (character == " " || character == "\t") { emit(buffer); buffer = "" }
+                else { buffer = buffer character }
+            }
+            emit(buffer)
+        }
+    ' "${SOURCE_FILE}" | sort | uniq > "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+}
+
+function update_eu5_areas_file() {
+    local TARGET_FILE="${1}"
+    local SOURCE_FILE="${EU5_LOCALISATIONS_DIR}/area_l_english.yml"
+
+    [ ! -f "${SOURCE_FILE}" ] && return
+
+    grep -E '^ [a-z_0-9]+_area:\s*"' "${SOURCE_FILE}" | \
+        sed 's/^ \([a-z_0-9_]*\):\s*"\([^"]*\)".*/\1=\2/g' | \
+        sort | uniq > "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+}
+
+function update_eu5_languages_file() {
+    local TARGET_FILE="${1}"
+    local SOURCE_DIR="${EU5_LANGUAGES_DIR}"
+
+    [ ! -d "${SOURCE_DIR}" ] && return
+
+    # Each file starts with a UTF-8 BOM and dialects are nested one level deeper
+    # than languages, so both the BOM and the indentation have to be tolerated.
+    grep -h -oP '^[\x{FEFF}]?[ \t]*[a-z_0-9]+_(language|dialect)[ \t]*= \{' "${SOURCE_DIR}"/*.txt | \
+        sed -e 's/^\xEF\xBB\xBF//' \
+            -e 's/^[ \t]*//' \
+            -e 's/[ \t]*= {.*//' | \
+        sort -u > "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+}
+
+function update_eu5_files() {
+    update_eu5_locations_file "${EU5_VANILLA_LOCATIONS_FILE}"
+    update_eu5_provinces_file "${EU5_VANILLA_PROVINCES_FILE}"
+    update_eu5_areas_file "${EU5_VANILLA_AREAS_FILE}"
+    update_eu5_parentage_file "${EU5_VANILLA_PARENTAGE_FILE}"
+    update_eu5_languages_file "${EU5_VANILLA_LANGUAGES_FILE}"
 }
 
 update-vanilla-file \
@@ -243,3 +437,5 @@ update-vic3-files 'Vic3' \
     "${Vic3_LOCALISATIONS_DIR}" \
     "${Vic3_COUNTRIES_DIR}" \
     "${Vic3_STATES_DIR}"
+update_eu5_files
+update_civ5_files
