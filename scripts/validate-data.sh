@@ -309,7 +309,7 @@ function validate_links() {
         #list_missing_vic3_states "${GAME_ID}"
         list_surplus_vic3_hubs "${GAME_ID}"
         list_surplus_vic3_states "${GAME_ID}"
-        #checkForMismatchingLanguageLinks "${GAME_ID}"
+        list_mismatching_vic3_cultures "${GAME_ID}"
         checkDefaultVic3Localisations "${GAME_ID}" "${LOCALISATIONS_DIR}"
     fi
 }

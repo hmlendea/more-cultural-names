@@ -42,6 +42,93 @@ function isVic3HubCultureVariant() {
     [[ ${HUB_ID} =~ _(city|farm|mine|port|wood)_ ]]
 }
 
+function normalise_vic3_culture_id() {
+    echo "${1}" | tr -d '_-' | tr '[:upper:]' '[:lower:]'
+}
+
+function getMatchingVic3LanguageId() {
+    local CULTURE_ID="${1}"
+    local NORMALISED_ID=$(normalise_vic3_culture_id "${CULTURE_ID}")
+    local QUALIFIER
+    local STRIPPED_ID
+
+    [[ -n "${VIC3_LANGUAGE_IDS_BY_NORMALISED_ID[${NORMALISED_ID}]:-}" ]] && {
+        echo "${VIC3_LANGUAGE_IDS_BY_NORMALISED_ID[${NORMALISED_ID}]}"
+        return
+    }
+
+    # A directional or qualifying prefix (north_italian, south_german) keeps the
+    # same base name as its language (north_italian -> italian -> Italian).
+    for QUALIFIER in north south east west central upper lower new old high low; do
+        case "${NORMALISED_ID}" in
+            "${QUALIFIER}"*)
+                STRIPPED_ID="${NORMALISED_ID#"${QUALIFIER}"}"
+                [[ -n "${VIC3_LANGUAGE_IDS_BY_NORMALISED_ID[${STRIPPED_ID}]:-}" ]] && {
+                    echo "${VIC3_LANGUAGE_IDS_BY_NORMALISED_ID[${STRIPPED_ID}]}"
+                    return
+                }
+                ;;
+        esac
+    done
+}
+
+declare -A VIC3_LANGUAGE_IDS_BY_NORMALISED_ID=()
+VIC3_LANGUAGE_IDS_LOADED=''
+
+function loadVic3LanguageIdsByNormalisedId() {
+    [ -n "${VIC3_LANGUAGE_IDS_LOADED}" ] && return
+    VIC3_LANGUAGE_IDS_LOADED=true
+
+    local LANGUAGE_ID
+    while IFS= read -r LANGUAGE_ID; do
+        [[ -n "${LANGUAGE_ID}" ]] || continue
+        VIC3_LANGUAGE_IDS_BY_NORMALISED_ID["$(normalise_vic3_culture_id "${LANGUAGE_ID}")"]="${LANGUAGE_ID}"
+    done < <(xmlstarlet sel -t -m '//Language/Id' -v '.' -n "${LANGUAGES_FILE}")
+}
+
+function list_mismatching_vic3_cultures() {
+    local GAME_ID="${1}"
+    local VANILLA_CULTURES_FILE="${VANILLA_FILES_DIR}/${GAME_ID}_cultures.txt"
+
+    [[ ! -f "${VANILLA_CULTURES_FILE}" ]] && return
+
+    local -A VANILLA_CULTURES=()
+    local CULTURE_ID
+    local LANGUAGE_ID
+
+    while IFS= read -r CULTURE_ID; do
+        [[ -n "${CULTURE_ID}" ]] && VANILLA_CULTURES["${CULTURE_ID}"]=1
+    done < "${VANILLA_CULTURES_FILE}"
+
+    loadVic3LanguageIdsByNormalisedId
+
+    while IFS= read -r CULTURE_ID; do
+        [[ -z "${CULTURE_ID}" ]] && continue
+        if [[ -z "${VANILLA_CULTURES[${CULTURE_ID}]+x}" ]]; then
+            echo "    > ${GAME_ID}: Culture ${CULTURE_ID} is defined but it does not exist. Find it with: ${GAME_ID}\">${CULTURE_ID}<"
+        fi
+    done < <(
+        grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" |
+            sed 's/.*>\([^<]*\)<\/GameId.*/\1/g' |
+            sort -u
+    )
+
+    while IFS= read -r CULTURE_ID; do
+        [[ -z "${CULTURE_ID}" ]] && continue
+        [[ -n "${VANILLA_CULTURES[${CULTURE_ID}]+x}" ]] || continue
+        LANGUAGE_ID=$(getMatchingVic3LanguageId "${CULTURE_ID}")
+        [[ -z "${LANGUAGE_ID}" ]] && continue
+        echo "    > ${GAME_ID}: Culture ${CULTURE_ID} is missing a language link. Find it with: <Id>${LANGUAGE_ID}</Id>"
+        echo "      <GameId game=\"${GAME_ID}\">${CULTURE_ID}</GameId>"
+    done < <(
+        comm -23 \
+            <(sort -u "${VANILLA_CULTURES_FILE}") \
+            <(grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" |
+                sed 's/.*>\([^<]*\)<\/GameId.*/\1/g' |
+                sort -u)
+    )
+}
+
 function list_missing_vic3_hubs() {
     local GAME_ID="${1}"
     local VANILLA_HUBS_FILE="${VANILLA_FILES_DIR}/${GAME_ID}_hubs.txt"
@@ -169,20 +256,38 @@ function list_surplus_vic3_states() {
     done
 }
 
+function getVic3LocationFindHint() {
+    local GAME_ID="${1}"
+    local LOCATION_TYPE="${2}"
+    local LOCATION_GAME_ID="${3}"
+    local REASON="${4}"
+
+    if [[ ${REASON} =~ \<Id\>([^<]*)\</Id\> ]]; then
+        echo "<Id>${BASH_REMATCH[1]}</Id>"
+    elif [[ ${REASON} == *'default name'* ]] && [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
+        echo "<!-- ${BASH_REMATCH[1]} -->"
+    elif [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
+        echo "value=\"${BASH_REMATCH[1]}\""
+    else
+        echo "${GAME_ID}[^A-Z].*${LOCATION_TYPE}.*>${LOCATION_GAME_ID}<"
+    fi
+}
+
 function log_missing_vic3_location() {
     local GAME_ID="${1}"
     local LOCATION_TYPE="${2}"
     local LOCATION_GAME_ID="${3}"
     local LOCATION_NAME="${4}"
     local REASON="${5}"
+    local FIND_HINT=$(getVic3LocationFindHint "${GAME_ID}" "${LOCATION_TYPE}" "${LOCATION_GAME_ID}" "${REASON}")
 
     if [ "${LOCATION_TYPE}" = 'Hub' ]; then
         local STATE_ID=$(echo "${LOCATION_GAME_ID}" | sed 's/^\(STATE_[A-Z_]*\)_[a-z].*$/\1/g')
         local STATE_NAME=$(grep "^${STATE_ID}=" "${VANILLA_FILES_DIR}/${GAME_ID}_states.txt" | awk -F"=" '{print $2}')
 
-        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) (State: ${STATE_NAME}) could potentially be linked with ${REASON}"
+        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) (State: ${STATE_NAME}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
     else
-        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) could potentially be linked with ${REASON}"
+        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
     fi
 
     echo '    <GameIds>'
