@@ -231,15 +231,43 @@ function update-vic3-hubs() {
     done
 }
 
+function update-vic3-cultures-file() {
+    local GAME_ID="${1}"
+    local CULTURES_DIR="${2}"
+    local TARGET_FILE="${VANILLA_FILES_DIR}/${GAME_ID}_cultures.txt"
+
+    [ ! -d "${CULTURES_DIR}" ] && return
+
+    if [ -f "${TARGET_FILE}" ]; then
+        rm "${TARGET_FILE}"
+        touch "${TARGET_FILE}"
+    fi
+
+    # Culture blocks sit at column zero as <id>= { ... }, where the brace may be
+    # followed by a comment (e.g. "british= { # \"English\" in localization").
+    # Nested keys are indented, so requiring column zero excludes them, and the
+    # UTF-8 BOM is stripped because it precedes the first culture name.
+    local LINE
+    while IFS= read -r LINE; do
+        LINE="${LINE#$'\xEF\xBB\xBF'}"
+        [[ ${LINE} =~ ^([a-z_0-9]+)[[:space:]]*=[[:space:]]*\{([[:space:]]*#.*)?$ ]] || continue
+        echo "${BASH_REMATCH[1]}" >> "${TARGET_FILE}"
+    done < <(cat "${CULTURES_DIR}"/*.txt | sort)
+
+    [ -f "${TARGET_FILE}" ] && sort -u -o "${TARGET_FILE}" "${TARGET_FILE}"
+}
+
 function update-vic3-files() {
     local GAME_ID="${1}"
     local LOCALISATIONS_DIR="${2}"
     local COUNTRIES_DIR="${3}"
     local STATES_DIR="${4}"
+    local CULTURES_DIR="${5}"
 
     update-vic3-countries "${GAME_ID}" "${LOCALISATIONS_DIR}" "${COUNTRIES_DIR}"
     update-vic3-states "${GAME_ID}" "${LOCALISATIONS_DIR}" "${STATES_DIR}"
     update-vic3-hubs "${GAME_ID}" "${LOCALISATIONS_DIR}"
+    update-vic3-cultures-file "${GAME_ID}" "${CULTURES_DIR}"
 }
 
 function update_eu5_locations_file() {
@@ -436,6 +464,7 @@ update-vanilla-files \
 update-vic3-files 'Vic3' \
     "${Vic3_LOCALISATIONS_DIR}" \
     "${Vic3_COUNTRIES_DIR}" \
-    "${Vic3_STATES_DIR}"
+    "${Vic3_STATES_DIR}" \
+    "${Vic3_CULTURES_DIR}"
 update_eu5_files
 update_civ5_files

@@ -42,6 +42,59 @@ function isVic3HubCultureVariant() {
     [[ ${HUB_ID} =~ _(city|farm|mine|port|wood)_ ]]
 }
 
+function normalise_vic3_culture_id() {
+    echo "${1}" | tr -d '_-' | tr '[:upper:]' '[:lower:]'
+}
+
+function list_mismatching_vic3_cultures() {
+    local GAME_ID="${1}"
+    local VANILLA_CULTURES_FILE="${VANILLA_FILES_DIR}/${GAME_ID}_cultures.txt"
+
+    [[ ! -f "${VANILLA_CULTURES_FILE}" ]] && return
+
+    local -A VANILLA_CULTURES=()
+    local -A LANGUAGE_IDS_BY_NORMALISED_ID=()
+    local CULTURE_ID
+    local LANGUAGE_ID
+    local NORMALISED_ID
+
+    while IFS= read -r CULTURE_ID; do
+        [[ -n "${CULTURE_ID}" ]] && VANILLA_CULTURES["${CULTURE_ID}"]=1
+    done < "${VANILLA_CULTURES_FILE}"
+
+    while IFS= read -r LANGUAGE_ID; do
+        NORMALISED_ID=$(normalise_vic3_culture_id "${LANGUAGE_ID}")
+        LANGUAGE_IDS_BY_NORMALISED_ID["${NORMALISED_ID}"]="${LANGUAGE_ID}"
+    done < <(xmlstarlet sel -t -m '//Language/Id' -v '.' -n "${LANGUAGES_FILE}")
+
+    while IFS= read -r CULTURE_ID; do
+        [[ -z "${CULTURE_ID}" ]] && continue
+        if [[ -z "${VANILLA_CULTURES[${CULTURE_ID}]+x}" ]]; then
+            echo "    > ${GAME_ID}: Culture ${CULTURE_ID} is defined but it does not exist"
+        fi
+    done < <(
+        grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" |
+            sed 's/.*>\([^<]*\)<\/GameId.*/\1/g' |
+            sort -u
+    )
+
+    while IFS= read -r CULTURE_ID; do
+        [[ -z "${CULTURE_ID}" ]] && continue
+        [[ -n "${VANILLA_CULTURES[${CULTURE_ID}]+x}" ]] || continue
+        NORMALISED_ID=$(normalise_vic3_culture_id "${CULTURE_ID}")
+        LANGUAGE_ID="${LANGUAGE_IDS_BY_NORMALISED_ID[${NORMALISED_ID}]:-}"
+        [[ -z "${LANGUAGE_ID}" ]] && continue
+        echo "    > ${GAME_ID}: Culture ${CULTURE_ID} is missing a language link"
+        echo "      <GameId game=\"${GAME_ID}\">${CULTURE_ID}</GameId> (Language: ${LANGUAGE_ID})"
+    done < <(
+        comm -23 \
+            <(sort -u "${VANILLA_CULTURES_FILE}") \
+            <(grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}" |
+                sed 's/.*>\([^<]*\)<\/GameId.*/\1/g' |
+                sort -u)
+    )
+}
+
 function list_missing_vic3_hubs() {
     local GAME_ID="${1}"
     local VANILLA_HUBS_FILE="${VANILLA_FILES_DIR}/${GAME_ID}_hubs.txt"
