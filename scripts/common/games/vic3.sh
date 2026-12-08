@@ -256,20 +256,38 @@ function list_surplus_vic3_states() {
     done
 }
 
+function getVic3LocationFindHint() {
+    local GAME_ID="${1}"
+    local LOCATION_TYPE="${2}"
+    local LOCATION_GAME_ID="${3}"
+    local REASON="${4}"
+
+    if [[ ${REASON} =~ \<Id\>([^<]*)\</Id\> ]]; then
+        echo "<Id>${BASH_REMATCH[1]}</Id>"
+    elif [[ ${REASON} == *'default name'* ]] && [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
+        echo "<!-- ${BASH_REMATCH[1]} -->"
+    elif [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
+        echo "value=\"${BASH_REMATCH[1]}\""
+    else
+        echo "${GAME_ID}[^A-Z].*${LOCATION_TYPE}.*>${LOCATION_GAME_ID}<"
+    fi
+}
+
 function log_missing_vic3_location() {
     local GAME_ID="${1}"
     local LOCATION_TYPE="${2}"
     local LOCATION_GAME_ID="${3}"
     local LOCATION_NAME="${4}"
     local REASON="${5}"
+    local FIND_HINT=$(getVic3LocationFindHint "${GAME_ID}" "${LOCATION_TYPE}" "${LOCATION_GAME_ID}" "${REASON}")
 
     if [ "${LOCATION_TYPE}" = 'Hub' ]; then
         local STATE_ID=$(echo "${LOCATION_GAME_ID}" | sed 's/^\(STATE_[A-Z_]*\)_[a-z].*$/\1/g')
         local STATE_NAME=$(grep "^${STATE_ID}=" "${VANILLA_FILES_DIR}/${GAME_ID}_states.txt" | awk -F"=" '{print $2}')
 
-        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) (State: ${STATE_NAME}) could potentially be linked with ${REASON}"
+        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) (State: ${STATE_NAME}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
     else
-        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) could potentially be linked with ${REASON}"
+        echo "    > ${GAME_ID}: ${LOCATION_TYPE} ${LOCATION_GAME_ID} (${LOCATION_NAME}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
     fi
 
     echo '    <GameIds>'
