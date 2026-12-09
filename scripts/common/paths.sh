@@ -37,6 +37,7 @@ CK2_LOCAL_MODS_DIR="${HOME}/.paradoxinteractive/Crusader Kings II/mod"
 CIV5_DIR="${STEAM_GAMES_DIR}/Sid Meier's Civilization V"
 CIV5_VANILLA_CITY_NAMES_FILE="${VANILLA_FILES_DIR}/Civ5_city_names.txt"
 CIV5_VANILLA_CITY_OWNERS_FILE="${VANILLA_FILES_DIR}/Civ5_city_owners.txt"
+CIV5_VANILLA_CIVILIZATION_NAMES_FILE="${VANILLA_FILES_DIR}/Civ5_civilization_names.txt"
 CIV5_VANILLA_CIVILIZATIONS_FILE="${VANILLA_FILES_DIR}/Civ5_civilizations.txt"
 
 AOD_DIR="${STEAM_GAMES_DIR}/Arsenal of Democracy"

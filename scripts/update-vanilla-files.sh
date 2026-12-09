@@ -72,13 +72,74 @@ function update_civ5_city_owners_file() {
 
     [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
 
+    local CIVILIZATION_ID=''
+    # The Fall of Rome scenario reuses the Germany and Songhai engine slots for
+    # the Goths and the Vandals, so its roster is handled separately below.
+    local FALL_OF_ROME_CITIES_FILE="${ASSETS_DIR}/DLC/Expansion/Scenarios/FallOfRomeScenario/NewMajorCivCities.xml"
+
     for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        [ "${CIVILIZATION_FILE}" = "${FALL_OF_ROME_CITIES_FILE}" ] && continue
         xmlstarlet sel -t -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
             -v 'CityName' -o '=' -v 'CivilizationType' -n < "${CIVILIZATION_FILE}"
     done | sort -u > "${TARGET_FILE}"
 
-    sed -n 's/^\(TXT_KEY_CITYSTATE_[^=]*\)=.*/\1=City State/p' \
-        "${CIV5_VANILLA_CITY_NAMES_FILE}" >> "${TARGET_FILE}"
+    if [[ -f "${FALL_OF_ROME_CITIES_FILE}" ]]; then
+        xmlstarlet sel -t -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
+            -v 'CityName' -o '=' -v 'CivilizationType' -n < "${FALL_OF_ROME_CITIES_FILE}" | \
+            sed -e 's/=CIVILIZATION_GERMANY$/=CIVILIZATION_GOTHS/' \
+                -e 's/=CIVILIZATION_SONGHAI$/=CIVILIZATION_VANDALS/' >> "${TARGET_FILE}"
+        sort -u -o "${TARGET_FILE}" "${TARGET_FILE}"
+    fi
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+    sed -i 's/\r$//' "${TARGET_FILE}"
+}
+
+function update_civ5_civilization_names_file() {
+    local TARGET_FILE="${1}"
+    local ASSETS_DIR
+    ASSETS_DIR=$(get_civ5_assets_dir)
+
+    [[ -z "${ASSETS_DIR}" ]] && return
+
+    local CIVILIZATION_FILES=()
+    local CIVILIZATION_FILE
+    while IFS= read -r CIVILIZATION_FILE; do
+        CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
+    done < <(find "${ASSETS_DIR}" -iname '*.xml' | sort)
+
+    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
+
+    declare -A CIVILIZATION_DESCRIPTIONS=()
+    declare -A CIVILIZATION_NAMES=()
+    local CIVILIZATION_ID=''
+    local DESCRIPTION_KEY=''
+    local DISPLAY_NAME=''
+
+    while IFS='=' read -r CIVILIZATION_ID DESCRIPTION_KEY; do
+        [ -n "${CIVILIZATION_ID}" ] && CIVILIZATION_DESCRIPTIONS["${CIVILIZATION_ID}"]="${DESCRIPTION_KEY}"
+    done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        xmlstarlet sel -t -m '//Civilizations/Row' \
+            -v 'Type' -o '=' -v 'Description' -n < "${CIVILIZATION_FILE}"
+    done | sort -u)
+
+    while IFS='=' read -r DESCRIPTION_KEY DISPLAY_NAME; do
+        [ -n "${DESCRIPTION_KEY}" ] && CIVILIZATION_NAMES["${DESCRIPTION_KEY}"]="${DISPLAY_NAME}"
+    done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        [[ ${CIVILIZATION_FILE,,} == *'/en_us/'* ]] || continue
+        xmlstarlet sel -t -m '//Row[starts-with(@Tag, "TXT_KEY_CIV_")]' \
+            -v '@Tag' -o '=' -v 'Text' -n < "${CIVILIZATION_FILE}"
+    done | sort -u)
+
+    for CIVILIZATION_ID in "${!CIVILIZATION_DESCRIPTIONS[@]}"; do
+        DESCRIPTION_KEY="${CIVILIZATION_DESCRIPTIONS[${CIVILIZATION_ID}]}"
+        DISPLAY_NAME="${CIVILIZATION_NAMES[${DESCRIPTION_KEY}]:-${CIVILIZATION_ID}}"
+        echo "${CIVILIZATION_ID}=${DISPLAY_NAME}"
+    done > "${TARGET_FILE}"
+
+    echo 'CIVILIZATION_GOTHS=Goths' >> "${TARGET_FILE}"
+    echo 'CIVILIZATION_VANDALS=Vandals' >> "${TARGET_FILE}"
     sort -u -o "${TARGET_FILE}" "${TARGET_FILE}"
 
     chmod 755 "${TARGET_FILE}"
@@ -113,6 +174,7 @@ function update_civ5_civilizations_file() {
 function update_civ5_files() {
     update_civ5_city_names_file "${CIV5_VANILLA_CITY_NAMES_FILE}"
     update_civ5_city_owners_file "${CIV5_VANILLA_CITY_OWNERS_FILE}"
+    update_civ5_civilization_names_file "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}"
     update_civ5_civilizations_file "${CIV5_VANILLA_CIVILIZATIONS_FILE}"
 }
 

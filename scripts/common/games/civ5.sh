@@ -4,6 +4,7 @@ source "${SCRIPTS_COMMON_DIR}/name_normalisation.sh"
 
 declare -A CIV5_CITY_NAMES=()
 declare -A CIV5_CITY_OWNERS=()
+declare -A CIV5_CIVILIZATION_NAMES=()
 declare -A CIV5_CIVILIZATIONS=()
 declare -A CIV5_LINKED_CITY_KEYS=()
 declare -A CIV5_LINKED_CIVILIZATIONS=()
@@ -15,6 +16,7 @@ declare -A CIV5_LOCATION_NAME_VALUES=()
 declare -A CIV5_UNUSED_LOCATION_NAME_VALUES=()
 CIV5_CITY_NAMES_LOADED=''
 CIV5_CITY_OWNERS_LOADED=''
+CIV5_CIVILIZATION_NAMES_LOADED=''
 CIV5_CIVILIZATIONS_LOADED=''
 CIV5_LOCATION_SETS_LOADED=''
 CIV5_LINKED_CITY_KEYS_LOADED=''
@@ -55,6 +57,20 @@ function loadCiv5CityOwners() {
     while IFS='=' read -r CITY_KEY CITY_OWNER; do
         [ -n "${CITY_KEY}" ] && CIV5_CITY_OWNERS["${CITY_KEY}"]="${CITY_OWNER}"
     done < "${CIV5_VANILLA_CITY_OWNERS_FILE}"
+}
+
+function loadCiv5CivilizationNames() {
+    [ -n "${CIV5_CIVILIZATION_NAMES_LOADED}" ] && return
+    CIV5_CIVILIZATION_NAMES_LOADED=true
+
+    local CIVILIZATION_ID=''
+    local CIVILIZATION_NAME=''
+
+    [ ! -f "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}" ] && return
+
+    while IFS='=' read -r CIVILIZATION_ID CIVILIZATION_NAME; do
+        [ -n "${CIVILIZATION_ID}" ] && CIV5_CIVILIZATION_NAMES["${CIVILIZATION_ID}"]="${CIVILIZATION_NAME}"
+    done < "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}"
 }
 
 function loadCiv5Civilizations() {
@@ -115,8 +131,12 @@ function log_missing_civ5_city() {
     local CITY_KEY="${2}"
     local CITY_NAME="${3}"
     local REASON="${4}"
-    local CITY_OWNER="${CIV5_CITY_OWNERS[${CITY_KEY}]:-City State}"
+    local CITY_OWNER_ID="${CIV5_CITY_OWNERS[${CITY_KEY}]:-}"
+    local CITY_OWNER='City State'
     local FIND_HINT="${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
+
+    [ -n "${CITY_OWNER_ID}" ] && \
+        CITY_OWNER="${CIV5_CIVILIZATION_NAMES[${CITY_OWNER_ID}]:-${CITY_OWNER_ID}}"
 
     echo "    > ${GAME_ID}: City ${CITY_KEY} (${CITY_NAME}) (${CITY_OWNER}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
     echo '    <GameIds>'
@@ -133,6 +153,7 @@ function list_missing_civ5_cities() {
 
     loadCiv5CityNames
     loadCiv5CityOwners
+    loadCiv5CivilizationNames
     loadCiv5LocationSets
     loadCiv5LinkedCityKeys "${GAME_ID}"
 
