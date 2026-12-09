@@ -666,13 +666,14 @@ cat "${LOCATIONS_FILE}" "${UNUSED_LOCATIONS_FILE}" | \
     sort | uniq -c | \
     grep "^\s*[2-9]"
 
-# Find duplicated game IDs (same game + scenario + id = duplicate)
+# Find duplicated game IDs (same game + scenario + type + id = duplicate)
 grep "<GameId game=" *.xml | \
     sed -e 's/[ \t]*<!--.*-->.*//g' -e 's/^[ \t]*//g' | \
     awk '
         {
             game = ""
             scenario = ""
+            type = ""
             id = $0
 
             if (match($0, /game="[^"]*"/)) {
@@ -683,11 +684,15 @@ grep "<GameId game=" *.xml | \
                 scenario = substr($0, RSTART + 10, RLENGTH - 11)
             }
 
+            if (match($0, /type="[^"]*"/)) {
+                type = substr($0, RSTART + 6, RLENGTH - 7)
+            }
+
             if (match($0, />[^<]*<\/GameId/)) {
                 id = substr($0, RSTART + 1, RLENGTH - 9)
             }
 
-            print game "|" scenario "|" id
+            print game "|" scenario "|" type "|" id
         }' | \
     sort | uniq -c | \
     grep "^ *[2-9]"
