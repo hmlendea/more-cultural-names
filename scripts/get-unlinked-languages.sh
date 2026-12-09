@@ -175,12 +175,28 @@ function getVic3Cultures() {
 function getCiv5Civilizations() {
     local GAME_ID="${1}"
     local CIVILIZATIONS_FILE="${CIV5_VANILLA_CIVILIZATIONS_FILE}"
+    local CIVILIZATION_ID=''
+    local CIVILIZATION_SCENARIO=''
+    local SCENARIO_SEARCH_PATTERN=''
+    local SCENARIO_OUTPUT=''
 
     [[ -f "${CIVILIZATIONS_FILE}" ]] || return
 
-    while IFS= read -r CIVILIZATION_ID; do
-        grep -q "<GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>" "${LANGUAGES_FILE}" || \
-            echo "      <GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>"
+    while IFS='=' read -r CIVILIZATION_ID CIVILIZATION_SCENARIO; do
+        [ -n "${CIVILIZATION_ID}" ] || continue
+
+        # The standard game accepts a link with no scenario attribute or with the
+        # explicit vanilla scenario; every other scenario must match its own id.
+        if [ -z "${CIVILIZATION_SCENARIO}" ]; then
+            SCENARIO_SEARCH_PATTERN='( scenario="vanilla")?'
+            SCENARIO_OUTPUT=' scenario="vanilla"'
+        else
+            SCENARIO_SEARCH_PATTERN=" scenario=\"${CIVILIZATION_SCENARIO}\""
+            SCENARIO_OUTPUT=" scenario=\"${CIVILIZATION_SCENARIO}\""
+        fi
+
+        grep -qE "<GameId game=\"${GAME_ID}\"${SCENARIO_SEARCH_PATTERN}>${CIVILIZATION_ID}</GameId>" "${LANGUAGES_FILE}" || \
+            echo "      <GameId game=\"${GAME_ID}\"${SCENARIO_OUTPUT}>${CIVILIZATION_ID}</GameId>"
     done < "${CIVILIZATIONS_FILE}"
 }
 

@@ -16,6 +16,35 @@ function get_civ5_assets_dir() {
     done
 }
 
+# Scenario city rosters, as "<scenario id>|<path relative to the assets directory>".
+# The ids match the scenario values used in the data store, so a vanilla file
+# carries the same scenario as the links that reference it. A scenario reuses the
+# base-game engine civilisation slots, so its rows keep the reused slot id.
+CIV5_SCENARIO_ROSTERS=(
+    '1066|DLC/DLC_04/Scenarios/1066Scenario/NewMajorCivCities.xml'
+    'conquestDeluxe|DLC/DLC_07/Scenarios/Conquest of the New World Deluxe/DatabaseUpdates/NewMajorCivCities.xml'
+    'fallOfRome|DLC/Expansion/Scenarios/FallOfRomeScenario/NewMajorCivCities.xml'
+    'korea|DLC/DLC_05/Scenarios/KoreaScenario/NewMajorCivCities.xml'
+    'mongol|DLC/DLC_01/Scenarios/Mongol Scenario/NewMajorCivCities.xml'
+    'newWorld|DLC/DLC_02/Scenarios/NewWorldScenario/NewMajorCivCities.xml'
+    'polynesia|DLC/DLC_03/Scenarios/PolynesiaScenario/NewMajorCivCities.xml'
+    'steampunk|DLC/Expansion/Scenarios/SteampunkScenario/NewMajorCivCities.xml'
+    'wonder|DLC/DLC_06/Scenarios/WonderScenario/NewMajorCivCities.xml'
+)
+
+# Emits "<city key>=<civilisation type>" rows for one civilization city roster.
+# The city-states and the Iroquois, Siamese and Songhai civilisations use their
+# own key family, and the roster tables hold them as ordinary rows.
+function get_civ5_roster_rows() {
+    local ROSTER_FILE="${1}"
+
+    [ ! -f "${ROSTER_FILE}" ] && return
+
+    xmlstarlet sel -t \
+        -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
+        -v 'CityName' -o '=' -v 'CivilizationType' -n < "${ROSTER_FILE}"
+}
+
 function update_civ5_city_names_file() {
     local TARGET_FILE="${1}"
     local ASSETS_DIR
@@ -64,6 +93,8 @@ function update_civ5_city_owners_file() {
 
     [[ -z "${ASSETS_DIR}" ]] && return
 
+    # Find all Civilization_CityNames rosters: base-game rosters plus every
+    # scenario roster declared in CIV5_SCENARIO_ROSTERS.
     local CIVILIZATION_FILES=()
     local CIVILIZATION_FILE
     while IFS= read -r CIVILIZATION_FILE; do
@@ -72,24 +103,40 @@ function update_civ5_city_owners_file() {
 
     [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
 
+    # Base-game rosters belong to the standard game (empty scenario); scenes
+    # rows carry their own scenario id.
     local CIVILIZATION_ID=''
-    # The Fall of Rome scenario reuses the Germany and Songhai engine slots for
-    # the Goths and the Vandals, so its roster is handled separately below.
-    local FALL_OF_ROME_CITIES_FILE="${ASSETS_DIR}/DLC/Expansion/Scenarios/FallOfRomeScenario/NewMajorCivCities.xml"
-
+    local CIVILIZATION_ID_FILES=()
     for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
-        [ "${CIVILIZATION_FILE}" = "${FALL_OF_ROME_CITIES_FILE}" ] && continue
-        xmlstarlet sel -t -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
-            -v 'CityName' -o '=' -v 'CivilizationType' -n < "${CIVILIZATION_FILE}"
-    done | sort -u > "${TARGET_FILE}"
+        CIVILIZATION_ID_FILES+=("|${CIVILIZATION_FILE}")
+    done
 
-    if [[ -f "${FALL_OF_ROME_CITIES_FILE}" ]]; then
-        xmlstarlet sel -t -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
-            -v 'CityName' -o '=' -v 'CivilizationType' -n < "${FALL_OF_ROME_CITIES_FILE}" | \
-            sed -e 's/=CIVILIZATION_GERMANY$/=CIVILIZATION_GOTHS/' \
-                -e 's/=CIVILIZATION_SONGHAI$/=CIVILIZATION_VANDALS/' >> "${TARGET_FILE}"
-        sort -u -o "${TARGET_FILE}" "${TARGET_FILE}"
-    fi
+    # Scenario rosters carry their own scenario id.
+    local ENTRY=''
+    local SCENARIO_ID=''
+    local SCENARIO_FILE=''
+    for ENTRY in "${CIV5_SCENARIO_ROSTERS[@]}"; do
+        SCENARIO_ID="${ENTRY%%|*}"
+        SCENARIO_FILE="${ASSETS_DIR}/${ENTRY#*|}"
+        [[ -f "${SCENARIO_FILE}" ]] && CIVILIZATION_ID_FILES+=("${SCENARIO_ID}|${SCENARIO_FILE}")
+    done
+
+    local ROWS=()
+    for ENTRY in "${CIVILIZATION_ID_FILES[@]}"; do
+        SCENARIO_ID="${ENTRY%%|*}"
+        CIVILIZATION_FILE="${ENTRY#*|}"
+        while IFS='=' read -r CITY_KEY CIVILIZATION_ID; do
+            [ -z "${CITY_KEY}" ] && continue
+
+            if [ -z "${SCENARIO_ID}" ]; then
+                ROWS+=("${CITY_KEY}=${CIVILIZATION_ID}")
+            else
+                ROWS+=("${CITY_KEY}=${CIVILIZATION_ID}=${SCENARIO_ID}")
+            fi
+        done < <(get_civ5_roster_rows "${CIVILIZATION_FILE}")
+    done
+
+    printf '%s\n' "${ROWS[@]}" | sort -u > "${TARGET_FILE}"
 
     chmod 755 "${TARGET_FILE}"
     chown "${USER}:${USER}" "${TARGET_FILE}"
@@ -136,11 +183,7 @@ function update_civ5_civilization_names_file() {
         DESCRIPTION_KEY="${CIVILIZATION_DESCRIPTIONS[${CIVILIZATION_ID}]}"
         DISPLAY_NAME="${CIVILIZATION_NAMES[${DESCRIPTION_KEY}]:-${CIVILIZATION_ID}}"
         echo "${CIVILIZATION_ID}=${DISPLAY_NAME}"
-    done > "${TARGET_FILE}"
-
-    echo 'CIVILIZATION_GOTHS=Goths' >> "${TARGET_FILE}"
-    echo 'CIVILIZATION_VANDALS=Vandals' >> "${TARGET_FILE}"
-    sort -u -o "${TARGET_FILE}" "${TARGET_FILE}"
+    done | sort -u > "${TARGET_FILE}"
 
     chmod 755 "${TARGET_FILE}"
     chown "${USER}:${USER}" "${TARGET_FILE}"
@@ -154,6 +197,9 @@ function update_civ5_civilizations_file() {
 
     [[ -z "${ASSETS_DIR}" ]] && return
 
+    # Emits "<CIVILIZATION>=<scenario>" rows: base-game civilisations under the
+    # standard game (empty scenario) and scenario civilisations under their own
+    # id, so the same engine slot stays distinct per scenario.
     local CIVILIZATION_FILES=()
     local CIVILIZATION_FILE
     while IFS= read -r CIVILIZATION_FILE; do
@@ -162,9 +208,35 @@ function update_civ5_civilizations_file() {
 
     [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
 
-    grep -h -oP '<Type>\KCIVILIZATION_[A-Z_0-9]+' "${CIVILIZATION_FILES[@]}" | \
-        grep -vE '^CIVILIZATION_(BARBARIAN|MINOR)$' | \
-        sort -u > "${TARGET_FILE}"
+    local SCOPED_CIVILIZATIONS=()
+    for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        while IFS= read -r CIVILIZATION_ID; do
+            [[ ${CIVILIZATION_ID} == CIVILIZATION_BARBARIAN ]] && continue
+            [[ ${CIVILIZATION_ID} == CIVILIZATION_MINOR ]] && continue
+            SCOPED_CIVILIZATIONS+=("${CIVILIZATION_ID}=")
+        done < <(xmlstarlet sel -t -m '//Civilizations/Row' -v 'Type' -n < "${CIVILIZATION_FILE}" | grep -E '^CIVILIZATION_[A-Z_0-9]+$')
+    done
+
+    local ENTRY=''
+    local SCENARIO_ID=''
+    local SCENARIO_FILE=''
+    local CIVILIZATION_ID=''
+
+    # Scenario civilisations are derived from the scenario roster files, where
+    # the CivilizationType column carries the reused engine slot id.
+    local CITY_KEY=''
+    for ENTRY in "${CIV5_SCENARIO_ROSTERS[@]}"; do
+        SCENARIO_ID="${ENTRY%%|*}"
+        SCENARIO_FILE="${ASSETS_DIR}/${ENTRY#*|}"
+
+        [ ! -f "${SCENARIO_FILE}" ] && continue
+
+        while IFS='=' read -r CITY_KEY CIVILIZATION_ID; do
+            [ -n "${CIVILIZATION_ID}" ] && SCOPED_CIVILIZATIONS+=("${CIVILIZATION_ID}=${SCENARIO_ID}")
+        done < <(get_civ5_roster_rows "${SCENARIO_FILE}")
+    done
+
+    printf '%s\n' "${SCOPED_CIVILIZATIONS[@]}" | sort -u > "${TARGET_FILE}"
 
     chmod 755 "${TARGET_FILE}"
     chown "${USER}:${USER}" "${TARGET_FILE}"
