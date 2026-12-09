@@ -3,6 +3,7 @@ source 'scripts/common/paths.sh'
 source "${SCRIPTS_COMMON_DIR}/name_normalisation.sh"
 
 declare -A CIV5_CITY_NAMES=()
+declare -A CIV5_CITY_OWNERS=()
 declare -A CIV5_CIVILIZATIONS=()
 declare -A CIV5_LINKED_CITY_KEYS=()
 declare -A CIV5_LINKED_CIVILIZATIONS=()
@@ -13,6 +14,7 @@ declare -A CIV5_UNUSED_LOCATION_GAMEID_COMMENTS=()
 declare -A CIV5_LOCATION_NAME_VALUES=()
 declare -A CIV5_UNUSED_LOCATION_NAME_VALUES=()
 CIV5_CITY_NAMES_LOADED=''
+CIV5_CITY_OWNERS_LOADED=''
 CIV5_CIVILIZATIONS_LOADED=''
 CIV5_LOCATION_SETS_LOADED=''
 CIV5_LINKED_CITY_KEYS_LOADED=''
@@ -39,6 +41,20 @@ function loadCiv5CityNames() {
     while IFS='=' read -r CITY_KEY CITY_NAME; do
         [ -n "${CITY_KEY}" ] && CIV5_CITY_NAMES["${CITY_KEY}"]="${CITY_NAME}"
     done < "${CIV5_VANILLA_CITY_NAMES_FILE}"
+}
+
+function loadCiv5CityOwners() {
+    [ -n "${CIV5_CITY_OWNERS_LOADED}" ] && return
+    CIV5_CITY_OWNERS_LOADED=true
+
+    local CITY_KEY=''
+    local CITY_OWNER=''
+
+    [ ! -f "${CIV5_VANILLA_CITY_OWNERS_FILE}" ] && return
+
+    while IFS='=' read -r CITY_KEY CITY_OWNER; do
+        [ -n "${CITY_KEY}" ] && CIV5_CITY_OWNERS["${CITY_KEY}"]="${CITY_OWNER}"
+    done < "${CIV5_VANILLA_CITY_OWNERS_FILE}"
 }
 
 function loadCiv5Civilizations() {
@@ -99,8 +115,10 @@ function log_missing_civ5_city() {
     local CITY_KEY="${2}"
     local CITY_NAME="${3}"
     local REASON="${4}"
+    local CITY_OWNER="${CIV5_CITY_OWNERS[${CITY_KEY}]:-City State}"
+    local FIND_HINT="${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
 
-    echo "    > ${GAME_ID}: City ${CITY_KEY} (${CITY_NAME}) could potentially be linked with ${REASON}"
+    echo "    > ${GAME_ID}: City ${CITY_KEY} (${CITY_NAME}) (${CITY_OWNER}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
     echo '    <GameIds>'
     echo "      <GameId game=\"${GAME_ID}\">${CITY_KEY}</GameId> <!-- ${CITY_NAME} -->"
     echo '    </GameIds>'
@@ -114,6 +132,7 @@ function list_missing_civ5_cities() {
     local LOCATION_ID=''
 
     loadCiv5CityNames
+    loadCiv5CityOwners
     loadCiv5LocationSets
     loadCiv5LinkedCityKeys "${GAME_ID}"
 
@@ -150,7 +169,7 @@ function list_surplus_civ5_cities() {
 
     for CITY_KEY in "${!CIV5_LINKED_CITY_KEYS[@]}"; do
         [ -n "${CIV5_CITY_NAMES[${CITY_KEY}]+x}" ] || \
-            echo "    > ${GAME_ID}: City ${CITY_KEY} is defined but it does not exist"
+            echo "    > ${GAME_ID}: City ${CITY_KEY} is defined but it does not exist. Find it with: ${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
     done
 }
 
@@ -163,7 +182,7 @@ function list_surplus_civ5_civilizations() {
 
     for CIVILIZATION_ID in "${!CIV5_LINKED_CIVILIZATIONS[@]}"; do
         [ -n "${CIV5_CIVILIZATIONS[${CIVILIZATION_ID}]+x}" ] || \
-            echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is defined but it does not exist"
+            echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is defined but it does not exist. Find it with: ${GAME_ID}[^A-Z].*${CIVILIZATION_ID}<"
     done
 }
 
@@ -172,10 +191,12 @@ function log_missing_civ5_civilization() {
     local CIVILIZATION_ID="${2}"
     local REASON="${3}"
 
+    local FIND_HINT="${GAME_ID}[^A-Z].*${CIVILIZATION_ID}<"
+
     if [ -n "${REASON}" ]; then
-        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing but it could potentially be linked to ${REASON}"
+        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing but it could potentially be linked to ${REASON}. Find it with: ${FIND_HINT}"
     else
-        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing"
+        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing. Find it with: ${FIND_HINT}"
     fi
 
     echo "      <GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>"

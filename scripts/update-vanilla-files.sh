@@ -57,6 +57,35 @@ function update_civ5_city_names_file() {
     sed -i 's/\r$//' "${TARGET_FILE}"
 }
 
+function update_civ5_city_owners_file() {
+    local TARGET_FILE="${1}"
+    local ASSETS_DIR
+    ASSETS_DIR=$(get_civ5_assets_dir)
+
+    [[ -z "${ASSETS_DIR}" ]] && return
+
+    local CIVILIZATION_FILES=()
+    local CIVILIZATION_FILE
+    while IFS= read -r CIVILIZATION_FILE; do
+        CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
+    done < <(find "${ASSETS_DIR}" -iname '*.xml' | sort)
+
+    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
+
+    for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        xmlstarlet sel -t -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
+            -v 'CityName' -o '=' -v 'CivilizationType' -n < "${CIVILIZATION_FILE}"
+    done | sort -u > "${TARGET_FILE}"
+
+    sed -n 's/^\(TXT_KEY_CITYSTATE_[^=]*\)=.*/\1=City State/p' \
+        "${CIV5_VANILLA_CITY_NAMES_FILE}" >> "${TARGET_FILE}"
+    sort -u -o "${TARGET_FILE}" "${TARGET_FILE}"
+
+    chmod 755 "${TARGET_FILE}"
+    chown "${USER}:${USER}" "${TARGET_FILE}"
+    sed -i 's/\r$//' "${TARGET_FILE}"
+}
+
 function update_civ5_civilizations_file() {
     local TARGET_FILE="${1}"
     local ASSETS_DIR
@@ -83,6 +112,7 @@ function update_civ5_civilizations_file() {
 
 function update_civ5_files() {
     update_civ5_city_names_file "${CIV5_VANILLA_CITY_NAMES_FILE}"
+    update_civ5_city_owners_file "${CIV5_VANILLA_CITY_OWNERS_FILE}"
     update_civ5_civilizations_file "${CIV5_VANILLA_CIVILIZATIONS_FILE}"
 }
 
