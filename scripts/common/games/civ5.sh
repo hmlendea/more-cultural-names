@@ -126,6 +126,22 @@ function loadCiv5LinkedCivilizations() {
                 sed 's/.*>\([^<]*\)<\/GameId>.*/\1/')
 }
 
+function getCiv5FindHint() {
+    local GAME_ID="${1}"
+    local CITY_KEY="${2}"
+    local REASON="${3}"
+
+    if [[ ${REASON} =~ \<Id\>([^<]*)\</Id\> ]]; then
+        echo "<Id>${BASH_REMATCH[1]}</Id>"
+    elif [[ ${REASON} == *'default name'* ]] && [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
+        echo "<!-- ${BASH_REMATCH[1]} -->"
+    elif [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
+        echo "value=\"${BASH_REMATCH[1]}\""
+    else
+        echo "${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
+    fi
+}
+
 function log_missing_civ5_city() {
     local GAME_ID="${1}"
     local CITY_KEY="${2}"
@@ -133,12 +149,16 @@ function log_missing_civ5_city() {
     local REASON="${4}"
     local CITY_OWNER_ID="${CIV5_CITY_OWNERS[${CITY_KEY}]:-}"
     local CITY_OWNER='City State'
-    local FIND_HINT="${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
+    local FIND_HINT=$(getCiv5FindHint "${GAME_ID}" "${CITY_KEY}" "${REASON}")
+    local REASON_SUFFIX='.'
+    local REASON_TAIL="${REASON: -1}"
 
     [ -n "${CITY_OWNER_ID}" ] && \
         CITY_OWNER="${CIV5_CIVILIZATION_NAMES[${CITY_OWNER_ID}]:-${CITY_OWNER_ID}}"
 
-    echo "    > ${GAME_ID}: City ${CITY_KEY} (${CITY_NAME}) (${CITY_OWNER}) could potentially be linked with ${REASON}. Find it with: ${FIND_HINT}"
+    [[ ${REASON_TAIL} == '>' ]] && REASON_SUFFIX=' .'
+
+    echo "    > ${GAME_ID}: City ${CITY_KEY} (${CITY_NAME}) (${CITY_OWNER}) could potentially be linked with ${REASON}${REASON_SUFFIX} Find it with: ${FIND_HINT}"
     echo '    <GameIds>'
     echo "      <GameId game=\"${GAME_ID}\">${CITY_KEY}</GameId> <!-- ${CITY_NAME} -->"
     echo '    </GameIds>'
