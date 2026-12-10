@@ -46935,17 +46935,6 @@
     </GameIds>
   </LocationEntity>
   <LocationEntity>
-    <Id>arsinoe_cyprus</Id>
-    <GameIds>
-      <GameId game="CK2" defaultLanguage="Greek_Ancient">b_arsinoe</GameId> <!-- Arsinoë -->
-      <GameId game="CK2HIP" defaultLanguage="Greek_Ancient">b_arsinoecyprus</GameId> <!-- Arsinoe -->
-      <GameId game="CK2RoI" defaultLanguage="Greek_Ancient">b_arsinoe</GameId> <!-- Arsinoë -->
-    </GameIds>
-    <Names>
-      <Name language="Minoan" value="Arasinu" />
-    </Names>
-  </LocationEntity>
-  <LocationEntity>
     <Id>arsissa</Id>
     <GameIds>
       <GameId game="IR_INV">990</GameId> <!-- Arsissa -->
@@ -73276,8 +73265,27 @@
     <Id>barca</Id>
     <GameIds>
       <GameId game="CK2">b_barca</GameId> <!-- Barca -->
+      <GameId game="CK2">c_cyrenaica</GameId> <!-- Barqa -->
+      <GameId game="CK2HIP">b_barca</GameId> <!-- Barqa -->
+      <GameId game="CK2HIP">c_benghazi</GameId> <!-- Barqa -->
+      <GameId game="CK2HIP">d_cyrenaica</GameId> <!-- Barqa -->
       <GameId game="CK2RoI">b_barca</GameId> <!-- Barca -->
+      <GameId game="CK2RoI">c_cyrenaica</GameId> <!-- Barqa -->
+      <GameId game="CK3">c_barqa</GameId> <!-- Barqa -->
+      <GameId game="CK3AEP">c_barqa</GameId> <!-- Barqa -->
+      <GameId game="CK3CE">c_barqa</GameId> <!-- Barqa -->
+      <GameId game="CK3CMH">c_barqa</GameId> <!-- Barqa -->
+      <GameId game="CK3IBL">c_barqa</GameId> <!-- Barqa -->
+      <GameId game="CK3MBP">c_barqa</GameId> <!-- Barqa -->
+      <GameId game="CK3MBP">k_cyrenaica</GameId> <!-- Barqah -->
+      <GameId game="CK3SoW">c_barqa</GameId> <!-- Barqa -->
     </GameIds>
+    <Names>
+      <Name language="Arabic" value="Barqah" />
+      <Name language="Greek" value="Barke" />
+      <Name language="Latin" value="Barca" />
+      <Name language="Tuareg" value="Barqet" />
+    </Names>
   </LocationEntity>
   <LocationEntity>
     <Id>barcelona_spain</Id>
@@ -139791,9 +139799,8 @@
       <Name language="Bulgarian" value="Kiuzi" />
       <Name language="Chinese" value="Qiūxī" />
       <Name language="English" value="Chiusi" />
-      <Name language="Etruscan" value="Cleusi" />
+      <Name language="Etruscan" value="Clevsin" comment="Or Cleusi" />
       <Name language="Greek_Ancient" value="Klousion" />
-      <Name language="Greek_Medieval" value="Klysion" />
       <Name language="Greek" value="Kioúzi" />
       <Name language="Italian" value="Chiusi" />
       <Name language="Japanese" value="Kiuuji" />
@@ -139803,6 +139810,7 @@
       <Name language="Lithuanian" value="Kiuzis" />
       <Name language="Russian" value="K’yuzi" />
       <Name language="Ukrainian" value="K'yuzi" />
+      <Name language="Umbrian_Ancint" value="Camars" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -147842,12 +147850,14 @@
       <Name language="Galician" value="Constancia" />
       <Name language="Georgian" value="K’onst’antsa" />
       <Name language="German" value="Konstanza" />
-      <Name language="Greek_Ancient" value="Tómis" />
-      <Name language="Greek_Medieval" value="Kōnstántia" />
+      <Name language="Greek_Before950" value="Tómis" />
+      <Name language="Greek_Before1907" value="Kōnstántia" />
       <Name language="Greek" value="Kōnstántza" />
       <Name language="Hindi" value="Kostainta" />
       <Name language="Hungarian" value="Konstanca" adjective="Konstancai" />
-      <Name language="Italian" value="Costanza" comment="Or Tomi" />
+      <Name language="Italian_Before1320" value="Tomi" />
+      <Name language="Italian_Before1322" value="Constanza" />
+      <Name language="Italian" value="Costanza" />
       <Name language="Japanese" value="Konsutantsua" />
       <Name language="Kannada" value="Kānsṭānṭā" />
       <Name language="Kazakh" value="Konstantsa" />
@@ -147937,9 +147947,8 @@
       <Name language="Esperanto" value="Konstantino" />
       <Name language="Frisian_West" value="Konstantine" />
       <Name language="Galician" value="Constantina" />
-      <Name language="Greek_Ancient" value="Kírta" />
-      <Name language="Greek_Medieval" value="Kōnstantínē" comment="Or Konstantina" />
-      <Name language="Greek" value="Kōnstantínē" />
+      <Name language="Greek_Before313" value="Kírta" />
+      <Name language="Greek" value="Kōnstantínē" comment="Or Kōnstantína" />
       <Name language="Gujarati" value="Konsṭenṭāina" />
       <Name language="Hausa" value="Kusantina" />
       <Name language="Hebrew" value="Qewnestenteyn" />
@@ -147951,11 +147960,8 @@
       <Name language="Kabyle" value="Qsenṭina" />
       <Name language="Kannada" value="Kānsṭaṇṭain" />
       <Name language="Korean" value="Kongseutangchin" />
-      <Name language="Latin_Before27BC" value="Cirta" comment="Or Cirta Sittianorum" />
-      <Name language="Latin_Before312" value="Cirta" comment="Or Cirta Julia" />
-      <Name language="Latin_Medieval" value="Constantina" comment="Or Constantina Cirtensium" />
-      <Name language="Latin_Old" value="Cirta" comment="Or Cirta Sittianorum" />
-      <Name language="Latin" value="Constantina" />
+      <Name language="Latin_Before312" value="Cirta" comment="Or Cirta Sittianorum, Cirta Julia" />
+      <Name language="Latin" value="Constantina" comment="Or Constantina Cirtensium" />
       <Name language="Latvian" value="Konstantina" />
       <Name language="Lithuanian" value="Konstantina" />
       <Name language="Marathi" value="Konstetin" />
@@ -154729,27 +154735,14 @@
   <LocationEntity>
     <Id>cyrenaica</Id>
     <GameIds>
-      <GameId game="CK2">c_cyrenaica</GameId> <!-- Barqa -->
       <GameId game="CK2">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK2HIP">b_barca</GameId> <!-- Barqa -->
-      <GameId game="CK2HIP">c_benghazi</GameId> <!-- Barqa -->
-      <GameId game="CK2HIP">d_cyrenaica</GameId> <!-- Barqa -->
-      <GameId game="CK2RoI">c_cyrenaica</GameId> <!-- Barqa -->
       <GameId game="CK2RoI">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3AEP">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3AEP">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3CE">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3CE">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3CMH">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3CMH">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3IBL">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3IBL">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3MBP">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3MBP">d_cyrenaica</GameId> <!-- Cyrenaica -->
-      <GameId game="CK3MBP">k_cyrenaica</GameId> <!-- Barqah -->
-      <GameId game="CK3SoW">c_barqa</GameId> <!-- Barqa -->
       <GameId game="CK3SoW">d_cyrenaica</GameId> <!-- Cyrenaica -->
       <GameId game="HOI4RT56" type="State">663</GameId> <!-- Cyrenaica -->
       <GameId game="HOI4TGW" type="State">663</GameId> <!-- Cyrenaica -->
@@ -154759,14 +154752,9 @@
       <GameId game="IR_TI">5993</GameId> <!-- Cyrenaica -->
     </GameIds>
     <Names>
-      <Name language="Arabic" value="Barqah" />
-      <Name language="Catalan" value="Bengasi" />
-      <Name language="Greek_Ancient" value="Kyrēnaïkḗ" />
-      <Name language="Greek_Medieval" value="Barke" />
-      <Name language="Latin_Medieval" value="Barca" />
-      <Name language="Latin_Old" value="Cyrenaica" />
+      <Name language="Greek" value="Kyrēnaïkḗ" />
+      <Name language="Latin" value="Cyrenaica" />
       <Name language="Romanian" value="Cirene" />
-      <Name language="Tuareg" value="Barqet" />
     </Names>
   </LocationEntity>
   <LocationEntity>
@@ -160667,8 +160655,7 @@
       <Name language="Azeri" value="Çanaqqala" />
       <Name language="Dutch" value="Dardanellen" />
       <Name language="English" value="Dardanelles" adjective="Dardanellian" />
-      <Name language="Greek_Ancient" value="Hellēspontos" />
-      <Name language="Greek_Medieval" value="Hellēspontos" comment="Or Dardanéllia" />
+      <Name language="Greek_Before1534" value="Hellēspontos" />
       <Name language="Greek" value="Dardanéllia" />
       <Name language="Latin" value="Hellespontus" adjective="Hellespontensis" />
       <Name language="Latvian" value="Čanakale" />
@@ -199329,26 +199316,29 @@
     <Id>famagusta</Id>
     <WikidataId>Q193190</WikidataId>
     <GameIds>
-      <GameId game="CK2">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK2">c_famagusta</GameId> <!-- Ammókhõstos -->
-      <GameId game="CK2HIP">b_famagusta</GameId> <!-- Ammókhõstos -->
-      <GameId game="CK2HIP">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK2RoI">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK2RoI">c_famagusta</GameId> <!-- Ammókhõstos -->
-      <GameId game="CK3">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3AEP">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3AEP">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3CE">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3CE">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3CMH">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3CMH">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3IBL">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3IBL">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3MBP">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3MBP">c_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3SoW">b_famagusta</GameId> <!-- Famagusta -->
-      <GameId game="CK3SoW">c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK2" defaultLanguage="Greek_Ancient">b_arsinoe</GameId> <!-- Arsinoë -->
+      <GameId game="CK2" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK2" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Ammókhõstos -->
+      <GameId game="CK2HIP" defaultLanguage="Greek_Ancient">b_arsinoecyprus</GameId> <!-- Arsinoe -->
+      <GameId game="CK2HIP" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Ammókhõstos -->
+      <GameId game="CK2HIP" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK2RoI" defaultLanguage="Greek_Ancient">b_arsinoe</GameId> <!-- Arsinoë -->
+      <GameId game="CK2RoI" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK2RoI" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Ammókhõstos -->
+      <GameId game="CK3" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3AEP" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3AEP" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3CE" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3CE" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3CMH" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3CMH" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3IBL" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3IBL" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3MBP" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3MBP" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3SoW" defaultLanguage="Greek_Ancient">>b_famagusta</GameId> <!-- Famagusta -->
+      <GameId game="CK3SoW" defaultLanguage="Greek_Ancient">>c_famagusta</GameId> <!-- Famagusta -->
     </GameIds>
     <Names>
       <Name language="Arabic" value="Magosha" comment="Or Fāmāġūstā (transliterated)" />
@@ -199363,9 +199353,8 @@
       <Name language="English" value="Famagusta" />
       <Name language="French" value="Famagouste" />
       <Name language="Georgian" value="Pamagust’a" />
-      <Name language="Greek_Before244" value="Arsinóē" />
-      <Name language="Greek_Medieval" value="Ammókhṓstos" comment="First mentioned in the second half of the 3rd century AD" />
-      <Name language="Greek" value="Ammóchōstos" />
+      <Name language="Greek_Before235" value="Arsinóē" />
+      <Name language="Greek_Before1997" value="Ammókhṓstos" comment="First mentioned in the second half of the 3rd century AD. Some argue it is from 234/235 AD" />
       <Name language="Gujarati" value="Femāgustā" />
       <Name language="Hebrew" value="Pemgewseth" />
       <Name language="Hindi" value="Phāmāgusta" />
@@ -199380,7 +199369,7 @@
       <Name language="Limburgish" value="Mağusa" />
       <Name language="Macedonian_Slavic" value="Amohostos" />
       <Name language="Marathi" value="Farustaa" />
-      <Name language="Minoan" value="Amokosuto" />
+      <Name language="Minoan" value="Arasinu" comment="I also found Amokosuto but sounds like a reconstruction of the later name" />
       <Name language="Norman" value="Famagouste" />
       <Name language="Occitan" value="Famagosta" />
       <Name language="Portuguese" value="Famagusta" />
