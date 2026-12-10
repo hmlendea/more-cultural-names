@@ -5,10 +5,10 @@ source "${SCRIPTS_COMMON_DIR}/name_normalisation.sh"
 declare -A CIV5_CITY_NAMES=()
 declare -A CIV5_CITY_OWNERS=()
 declare -A CIV5_CIVILIZATION_NAMES=()
+declare -A CIV5_CIVILIZATION_LEADER_NAMES=()
 declare -A CIV5_CIVILIZATIONS=()
 declare -A CIV5_LINKED_CITY_KEYS=()
 declare -A CIV5_LINKED_CIVILIZATIONS=()
-declare -A CIV5_SCOPED_LINKED_CITY_KEYS=()
 declare -A CIV5_SCOPED_LINKED_CIVILIZATIONS=()
 declare -A CIV5_LOCATION_IDS=()
 declare -A CIV5_UNUSED_LOCATION_IDS=()
@@ -53,36 +53,91 @@ function loadCiv5CityOwners() {
 
     local CITY_KEY=''
     local CITY_OWNER=''
-    local CITY_SCENARIO=''
+    local SCENARIO_FILE=''
+    local SCENARIO_ID=''
+    local SCENARIO_BASE=''
 
-    [ ! -f "${CIV5_VANILLA_CITY_OWNERS_FILE}" ] && return
+    # The standard game lives in vanilla/city_owners.txt; scenarios each have
+    # their own directory and city_owners.txt file.
+    loadCiv5OwnerFile "${CIV5_VANILLA_CITY_OWNERS_FILE}" ''
 
-    while IFS='=' read -r CITY_KEY CITY_OWNER CITY_SCENARIO; do
-        [ -n "${CITY_KEY}" ] && CIV5_CITY_OWNERS["${CITY_KEY}=${CITY_SCENARIO}"]="${CITY_OWNER}"
-    done < "${CIV5_VANILLA_CITY_OWNERS_FILE}"
+    while IFS= read -r SCENARIO_FILE; do
+        SCENARIO_ID=$(basename "$(dirname "${SCENARIO_FILE}")")
+        loadCiv5OwnerFile "${SCENARIO_FILE}" "${SCENARIO_ID}"
+    done < <(find "${CIV5_VANILLA_FILES_DIR}" -mindepth 2 -maxdepth 2 -name 'city_owners.txt' \
+                ! -path "${CIV5_VANILLA_DIR}/*" | sort)
+}
+
+function loadCiv5OwnerFile() {
+    local OWNER_FILE="${1}"
+    local SCENARIO_ID="${2}"
+    local CITY_KEY=''
+    local CITY_OWNER=''
+
+    [ ! -f "${OWNER_FILE}" ] && return
+
+    while IFS='=' read -r CITY_KEY CITY_OWNER; do
+        [ -n "${CITY_KEY}" ] && CIV5_CITY_OWNERS["${CITY_KEY}=${SCENARIO_ID}"]="${CITY_OWNER}"
+    done < "${OWNER_FILE}"
 }
 
 function loadCiv5CivilizationNames() {
     [ -n "${CIV5_CIVILIZATION_NAMES_LOADED}" ] && return
     CIV5_CIVILIZATION_NAMES_LOADED=true
 
+    local SCENARIO_FILE=''
+    local SCENARIO_ID=''
+    local SCENARIO_BASE=''
+    local SCENARIO_FILE_NAME=''
+
+    # The standard game lives in vanilla/civilisations.txt; scenarios each have
+    # their own directory and civilisations.txt file.
+    loadCiv5CivilizationNameFile "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}" "${CIV5_VANILLA_LEADERS_FILE}" ''
+
+    while IFS= read -r SCENARIO_FILE; do
+        SCENARIO_ID=$(basename "$(dirname "${SCENARIO_FILE}")")
+        loadCiv5CivilizationNameFile "${SCENARIO_FILE}" "$(dirname "${SCENARIO_FILE}")/leaders.txt" "${SCENARIO_ID}"
+    done < <(find "${CIV5_VANILLA_FILES_DIR}" -mindepth 2 -maxdepth 2 -name 'civilisations.txt' \
+                ! -path "${CIV5_VANILLA_DIR}/*" | sort)
+}
+
+function loadCiv5CivilizationNameFile() {
+    local NAMES_FILE="${1}"
+    local LEADERS_FILE="${2}"
+    local SCENARIO_ID="${3}"
     local CIVILIZATION_ID=''
     local CIVILIZATION_NAME=''
+    local LEADER_NAME=''
 
-    [ ! -f "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}" ] && return
+    [ -f "${NAMES_FILE}" ] && while IFS='=' read -r CIVILIZATION_ID CIVILIZATION_NAME; do
+        [ -n "${CIVILIZATION_ID}" ] && CIV5_CIVILIZATION_NAMES["${CIVILIZATION_ID}=${SCENARIO_ID}"]="${CIVILIZATION_NAME}"
+    done < "${NAMES_FILE}"
 
-    while IFS='=' read -r CIVILIZATION_ID CIVILIZATION_NAME; do
-        [ -n "${CIVILIZATION_ID}" ] && CIV5_CIVILIZATION_NAMES["${CIVILIZATION_ID}"]="${CIVILIZATION_NAME}"
-    done < "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}"
+    [ -f "${LEADERS_FILE}" ] && while IFS='=' read -r CIVILIZATION_ID LEADER_NAME; do
+        [ -n "${CIVILIZATION_ID}" ] && CIV5_CIVILIZATION_LEADER_NAMES["${CIVILIZATION_ID}=${SCENARIO_ID}"]="${LEADER_NAME}"
+    done < "${LEADERS_FILE}"
 }
 
 function loadCiv5Civilizations() {
     [ -n "${CIV5_CIVILIZATIONS_LOADED}" ] && return
     CIV5_CIVILIZATIONS_LOADED=true
 
-    [ ! -f "${CIV5_VANILLA_CIVILIZATIONS_FILE}" ] && return
+    local SCENARIO_FILE=''
+    local SCENARIO_ID=''
+    local CIVILIZATION_ID=''
 
-    addLinesToCiv5Set CIV5_CIVILIZATIONS < "${CIV5_VANILLA_CIVILIZATIONS_FILE}"
+    while IFS='=' read -r CIVILIZATION_ID _; do
+        [ -n "${CIVILIZATION_ID}" ] && CIV5_CIVILIZATIONS["${CIVILIZATION_ID}="]=1
+    done < "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}"
+
+    while IFS= read -r SCENARIO_FILE; do
+        SCENARIO_ID=$(basename "$(dirname "${SCENARIO_FILE}")")
+
+        while IFS='=' read -r CIVILIZATION_ID _; do
+            [ -n "${CIVILIZATION_ID}" ] && CIV5_CIVILIZATIONS["${CIVILIZATION_ID}=${SCENARIO_ID}"]=1
+        done < "${SCENARIO_FILE}"
+    done < <(find "${CIV5_VANILLA_FILES_DIR}" -mindepth 2 -maxdepth 2 -name 'civilisations.txt' \
+                ! -path "${CIV5_VANILLA_DIR}/*" | sort)
 }
 
 function loadCiv5LocationSets() {
@@ -109,28 +164,13 @@ function loadCiv5LinkedCityKeys() {
 
     local GAME_ID="${1}"
     local CITY_KEY=''
-    local SCENARIO=''
-    local SCENARIO_KEY=''
 
-    # Links without a scenario attribute belong to the standard game; links with
-    # one are recorded under their own scenario key.
+    # City links are not scenario scoped: a city carries the same key whichever
+    # scenario introduces it, so any scenario attribute is ignored.
     while IFS= read -r CITY_KEY; do
         [ -n "${CITY_KEY}" ] && CIV5_LINKED_CITY_KEYS["${CITY_KEY}"]=1
     done < <(grep "GameId game=\"${GAME_ID}\"" "${LOCATIONS_FILE}" | \
-                grep -v 'scenario=' | \
                 sed 's/.*>\([^<]*\)<\/GameId>.*/\1/')
-
-    while IFS='=' read -r CITY_KEY SCENARIO; do
-        SCENARIO_KEY=$(getCiv5ScenarioKey "${SCENARIO}")
-        [ -z "${CITY_KEY}" ] && continue
-
-        if [ -z "${SCENARIO_KEY}" ]; then
-            CIV5_LINKED_CITY_KEYS["${CITY_KEY}"]=1
-        else
-            CIV5_SCOPED_LINKED_CITY_KEYS["${CITY_KEY}=${SCENARIO_KEY}"]=1
-        fi
-    done < <(grep "GameId game=\"${GAME_ID}\".*scenario=\"" "${LOCATIONS_FILE}" | \
-                sed -n 's/.*scenario="\([^"]*\)">\([^<]*\)<\/GameId>.*/\2=\1/p')
 }
 
 function loadCiv5LinkedCivilizations() {
@@ -188,7 +228,7 @@ function getCiv5FindHint() {
     elif [[ ${REASON} =~ \(([^\)]*)\)$ ]]; then
         echo "value=\"${BASH_REMATCH[1]}\""
     else
-        echo "${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
+        echo "${GAME_ID}[^>]*>${CITY_KEY}<"
     fi
 }
 
@@ -197,9 +237,9 @@ function log_missing_civ5_city() {
     local CITY_KEY="${2}"
     local CITY_NAME="${3}"
     local REASON="${4}"
-    local SCENARIO="${5}"
     local CLASSIFICATION=''
-    local CITY_OWNER_ID="${CIV5_CITY_OWNERS[${CITY_KEY}=${SCENARIO}]:-}"
+    local CITY_OWNER_ID="${CIV5_CITY_OWNERS[${CITY_KEY}=]:-}"
+    local CITY_OWNER_DISPLAY_NAME=''
     local CITY_OWNER='City State'
     local FIND_HINT
     FIND_HINT=$(getCiv5FindHint "${GAME_ID}" "${CITY_KEY}" "${REASON}")
@@ -207,35 +247,27 @@ function log_missing_civ5_city() {
     local REASON_TAIL="${REASON: -1}"
 
     if [ -n "${CITY_OWNER_ID}" ]; then
-        CITY_OWNER="${CIV5_CIVILIZATION_NAMES[${CITY_OWNER_ID}]:-${CITY_OWNER_ID}}"
-        CLASSIFICATION=" (${CITY_OWNER})"
-        if [ -n "${SCENARIO}" ]; then
-            CLASSIFICATION=" (${CITY_OWNER}, scenario: ${SCENARIO})"
-        fi
-    elif [ -n "${SCENARIO}" ]; then
-        CLASSIFICATION=" (scenario: ${SCENARIO})"
+        CITY_OWNER_DISPLAY_NAME="${CIV5_CIVILIZATION_NAMES[${CITY_OWNER_ID}=]:-${CITY_OWNER_ID}}"
+        CITY_OWNER="${CITY_OWNER_DISPLAY_NAME}"
+        CLASSIFICATION=" (Civilisation: ${CITY_OWNER})"
     fi
 
     [[ ${REASON_TAIL} == '>' ]] && REASON_SUFFIX=' .'
 
     echo "    > ${GAME_ID}: City ${CITY_KEY} (${CITY_NAME})${CLASSIFICATION} could potentially be linked with ${REASON}${REASON_SUFFIX} Find it with: ${FIND_HINT}"
     echo '    <GameIds>'
-    if [ -n "${SCENARIO}" ]; then
-        echo "      <GameId game=\"${GAME_ID}\" scenario=\"${SCENARIO}\">${CITY_KEY}</GameId> <!-- ${CITY_NAME} -->"
-    else
-        echo "      <GameId game=\"${GAME_ID}\">${CITY_KEY}</GameId> <!-- ${CITY_NAME} -->"
-    fi
+    echo "      <GameId game=\"${GAME_ID}\">${CITY_KEY}</GameId> <!-- ${CITY_NAME} -->"
     echo '    </GameIds>'
     echo ''
 }
 
 function list_missing_civ5_cities() {
     local GAME_ID="${1}"
+    local CITY_ENTRY=''
     local CITY_KEY=''
-    local CITY_SCENARIO_KEY=''
-    local SCENARIO=''
     local LOCATION_NAME=''
     local LOCATION_ID=''
+    declare -A CITY_KEYS=()
 
     loadCiv5CityNames
     loadCiv5CityOwners
@@ -243,21 +275,14 @@ function list_missing_civ5_cities() {
     loadCiv5LocationSets
     loadCiv5LinkedCityKeys "${GAME_ID}"
 
-    for CITY_KEY in "${!CIV5_CITY_OWNERS[@]}"; do
-        CITY_SCENARIO_KEY="${CITY_KEY#*=}"
-        CITY_KEY="${CITY_KEY%%=*}"
-        SCENARIO=''
+    # City links are not scenario scoped, so a city present in several scenario
+    # rosters is still reported once, using its standard game owner.
+    for CITY_ENTRY in "${!CIV5_CITY_OWNERS[@]}"; do
+        CITY_KEYS["${CITY_ENTRY%%=*}"]=1
+    done
 
-        case ${CITY_SCENARIO_KEY} in
-            '') ;;
-            *) SCENARIO="${CITY_SCENARIO_KEY}" ;;
-        esac
-
-        if [ -z "${SCENARIO}" ]; then
-            [ -n "${CIV5_LINKED_CITY_KEYS[${CITY_KEY}]+x}" ] && continue
-        else
-            [ -n "${CIV5_SCOPED_LINKED_CITY_KEYS[${CITY_KEY}=${CITY_SCENARIO_KEY}]+x}" ] && continue
-        fi
+    for CITY_KEY in "${!CITY_KEYS[@]}"; do
+        [ -n "${CIV5_LINKED_CITY_KEYS[${CITY_KEY}]+x}" ] && continue
 
         LOCATION_NAME="${CIV5_CITY_NAMES[${CITY_KEY}]:-}"
         LOCATION_ID=''
@@ -267,17 +292,17 @@ function list_missing_civ5_cities() {
         LOCATION_ID=$(nameToLocationId "${LOCATION_NAME}")
 
         if [ -n "${LOCATION_ID}" ] && [ -n "${CIV5_LOCATION_IDS[${LOCATION_ID}]+x}" ]; then
-            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "location <Id>${LOCATION_ID}</Id>" "${SCENARIO}"
+            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "location <Id>${LOCATION_ID}</Id>"
         elif [ -n "${LOCATION_ID}" ] && [ -n "${CIV5_UNUSED_LOCATION_IDS[${LOCATION_ID}]+x}" ]; then
-            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "unused location <Id>${LOCATION_ID}</Id>" "${SCENARIO}"
+            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "unused location <Id>${LOCATION_ID}</Id>"
         elif [ -n "${CIV5_LOCATION_GAMEID_COMMENTS[${LOCATION_NAME}]+x}" ]; then
-            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "a location with a link with the same default name (${LOCATION_NAME})" "${SCENARIO}"
+            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "a location with a link with the same default name (${LOCATION_NAME})"
         elif [ -n "${CIV5_UNUSED_LOCATION_GAMEID_COMMENTS[${LOCATION_NAME}]+x}" ]; then
-            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "an unused location with a link with the same default name (${LOCATION_NAME})" "${SCENARIO}"
+            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "an unused location with a link with the same default name (${LOCATION_NAME})"
         elif [ -n "${CIV5_LOCATION_NAME_VALUES[${LOCATION_NAME}]+x}" ]; then
-            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "a location with a localisation with the same name (CIV5)" "${SCENARIO}"
+            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "a location with a localisation with the same name (CIV5)"
         elif [ -n "${CIV5_UNUSED_LOCATION_NAME_VALUES[${LOCATION_NAME}]+x}" ]; then
-            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "an unused location with a localisation with the same name (CIV5)" "${SCENARIO}"
+            log_missing_civ5_city "${GAME_ID}" "${CITY_KEY}" "${LOCATION_NAME}" "an unused location with a localisation with the same name (CIV5)"
         fi
     done
 }
@@ -285,22 +310,13 @@ function list_missing_civ5_cities() {
 function list_surplus_civ5_cities() {
     local GAME_ID="${1}"
     local CITY_KEY=''
-    local CITY_SCENARIO=''
 
     loadCiv5CityNames
     loadCiv5LinkedCityKeys "${GAME_ID}"
 
     for CITY_KEY in "${!CIV5_LINKED_CITY_KEYS[@]}"; do
         [ -n "${CIV5_CITY_NAMES[${CITY_KEY}]+x}" ] || \
-            echo "    > ${GAME_ID}: City ${CITY_KEY} is defined but it does not exist. Find it with: ${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
-    done
-
-    for CITY_KEY in "${!CIV5_SCOPED_LINKED_CITY_KEYS[@]}"; do
-        CITY_SCENARIO="${CITY_KEY#*=}"
-        CITY_KEY="${CITY_KEY%%=*}"
-
-        [ -n "${CIV5_CITY_OWNERS[${CITY_KEY}=${CITY_SCENARIO}]+x}" ] || \
-            echo "    > ${GAME_ID}: City ${CITY_KEY} is defined but it does not exist in scenario ${CITY_SCENARIO:-the standard game}. Find it with: ${GAME_ID}[^A-Z].*City.*>${CITY_KEY}<"
+            echo "    > ${GAME_ID}: City ${CITY_KEY} is defined but it does not exist. Find it with: ${GAME_ID}[^>]*>${CITY_KEY}<"
     done
 }
 
@@ -331,27 +347,28 @@ function log_missing_civ5_civilization() {
     local CIVILIZATION_ID="${2}"
     local REASON="${3}"
     local SCENARIO="${4}"
-
+    SCENARIO=$(getCiv5ScenarioKey "${SCENARIO}")
+    local CIVILIZATION_DISPLAY_NAME="${CIV5_CIVILIZATION_NAMES[${CIVILIZATION_ID}=${SCENARIO}]:-${CIV5_CIVILIZATION_NAMES[${CIVILIZATION_ID}=]:-${CIVILIZATION_ID}}}"
     local FIND_HINT="${GAME_ID}[^A-Z].*${CIVILIZATION_ID}<"
 
     if [ -n "${SCENARIO}" ]; then
         if [ -n "${REASON}" ]; then
-            echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} in scenario ${SCENARIO} is missing but it could potentially be linked to ${REASON}. Find it with: ${FIND_HINT}"
+            echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} (${CIVILIZATION_DISPLAY_NAME}) in scenario ${SCENARIO} is missing but it could potentially be linked to ${REASON}. Find it with: ${FIND_HINT}"
         else
-            echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} in scenario ${SCENARIO} is missing. Find it with: ${FIND_HINT}"
+            echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} (${CIVILIZATION_DISPLAY_NAME}) in scenario ${SCENARIO} is missing. Find it with: ${FIND_HINT}"
         fi
 
-        echo "      <GameId game=\"${GAME_ID}\" scenario=\"${SCENARIO}\">${CIVILIZATION_ID}</GameId>"
+        echo "      <GameId game=\"${GAME_ID}\" scenario=\"${SCENARIO}\">${CIVILIZATION_ID}</GameId> <!-- ${CIVILIZATION_DISPLAY_NAME} -->"
         return
     fi
 
     if [ -n "${REASON}" ]; then
-        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing but it could potentially be linked to ${REASON}. Find it with: ${FIND_HINT}"
+        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} (${CIVILIZATION_DISPLAY_NAME}) is missing but it could potentially be linked to ${REASON}. Find it with: ${FIND_HINT}"
     else
-        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} is missing. Find it with: ${FIND_HINT}"
+        echo "    > ${GAME_ID}: Civilization ${CIVILIZATION_ID} (${CIVILIZATION_DISPLAY_NAME}) is missing. Find it with: ${FIND_HINT}"
     fi
 
-    echo "      <GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>"
+    echo "      <GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId> <!-- ${CIVILIZATION_DISPLAY_NAME} -->"
 }
 
 function list_missing_civ5_civilizations() {
@@ -363,6 +380,7 @@ function list_missing_civ5_civilizations() {
     local UNUSED_LANGUAGE_ID_WORDS=''
 
     loadCiv5Civilizations
+    loadCiv5CivilizationNames
     loadCiv5LinkedCivilizations "${GAME_ID}"
 
     LANGUAGE_ID_WORDS=$(grep "<Id>" "${LANGUAGES_FILE}" | \
@@ -375,6 +393,7 @@ function list_missing_civ5_civilizations() {
     for CIVILIZATION_ID in "${!CIV5_CIVILIZATIONS[@]}"; do
         CIVILIZATION_SCENARIO="${CIVILIZATION_ID#*=}"
         CIVILIZATION_ID="${CIVILIZATION_ID%%=*}"
+        CIVILIZATION_SCENARIO=$(getCiv5ScenarioKey "${CIVILIZATION_SCENARIO}")
 
         if [ -z "${CIVILIZATION_SCENARIO}" ]; then
             [ -n "${CIV5_LINKED_CIVILIZATIONS[${CIVILIZATION_ID}]+x}" ] && continue
@@ -392,4 +411,61 @@ function list_missing_civ5_civilizations() {
             log_missing_civ5_civilization "${GAME_ID}" "${CIVILIZATION_ID}" '' "${CIVILIZATION_SCENARIO}"
         fi
     done
+}
+
+# The default localisation of a city link is the city's own name, held in the
+# GameId comment and compared against the vanilla city name.
+function checkDefaultCiv5LocationLocalisations() {
+    local GAME_ID="${1}"
+    local LOCATION_LINE=''
+    local CITY_KEY=''
+    local CITY_NAME_ACTUAL=''
+    local CITY_NAME_EXPECTED=''
+
+    loadCiv5CityNames
+
+    while IFS= read -r LOCATION_LINE; do
+        CITY_KEY=$(sed -n 's/.*>\([^<]*\)<\/GameId>.*/\1/p' <<< "${LOCATION_LINE}")
+        [ -z "${CITY_KEY}" ] && continue
+
+        CITY_NAME_EXPECTED="${CIV5_CITY_NAMES[${CITY_KEY}]:-}"
+        [ -z "${CITY_NAME_EXPECTED}" ] && continue
+
+        CITY_NAME_ACTUAL=$(sed -n 's/.*<!-- \(.*\) -->.*/\1/p' <<< "${LOCATION_LINE}")
+
+        if [ "${CITY_NAME_ACTUAL}" != "${CITY_NAME_EXPECTED}" ]; then
+            echo "Wrong default localisation for ${GAME_ID} city ${CITY_KEY} (${CITY_NAME_ACTUAL}) ! Correct one is: ${CITY_NAME_EXPECTED} | Find it with ${GAME_ID}[^>]*>${CITY_KEY}<"
+        fi
+    done < <(grep "GameId game=\"${GAME_ID}\"" "${LOCATIONS_FILE}")
+}
+
+# The default localisation of a civilisation link is its display name, held in
+# the GameId comment, and compared against the vanilla civilisation name for
+# the link's scenario.
+function checkDefaultCiv5LanguageLocalisations() {
+    local GAME_ID="${1}"
+    local LANGUAGE_LINE=''
+    local CIVILIZATION_ID=''
+    local CIVILIZATION_SCENARIO=''
+    local CIVILIZATION_NAME_ACTUAL=''
+    local CIVILIZATION_NAME_EXPECTED=''
+
+    loadCiv5CivilizationNames
+
+    while IFS= read -r LANGUAGE_LINE; do
+        CIVILIZATION_ID=$(sed -n 's/.*>\([^<]*\)<\/GameId>.*/\1/p' <<< "${LANGUAGE_LINE}")
+        [ -z "${CIVILIZATION_ID}" ] && continue
+
+        CIVILIZATION_SCENARIO=$(sed -n 's/.*scenario="\([^"]*\)".*/\1/p' <<< "${LANGUAGE_LINE}")
+        CIVILIZATION_SCENARIO=$(getCiv5ScenarioKey "${CIVILIZATION_SCENARIO}")
+
+        CIVILIZATION_NAME_EXPECTED="${CIV5_CIVILIZATION_NAMES[${CIVILIZATION_ID}=${CIVILIZATION_SCENARIO}]:-${CIV5_CIVILIZATION_NAMES[${CIVILIZATION_ID}=]:-}}"
+        [ -z "${CIVILIZATION_NAME_EXPECTED}" ] && continue
+
+        CIVILIZATION_NAME_ACTUAL=$(sed -n 's/.*<!-- \(.*\) -->.*/\1/p' <<< "${LANGUAGE_LINE}")
+
+        if [ "${CIVILIZATION_NAME_ACTUAL}" != "${CIVILIZATION_NAME_EXPECTED}" ]; then
+            echo "Wrong default localisation for ${GAME_ID} civilization ${CIVILIZATION_ID} (${CIVILIZATION_NAME_ACTUAL}) ! Correct one is: ${CIVILIZATION_NAME_EXPECTED} | Find it with ${GAME_ID}[^A-Z].*${CIVILIZATION_ID}<"
+        fi
+    done < <(grep "GameId game=\"${GAME_ID}\"" "${LANGUAGES_FILE}")
 }

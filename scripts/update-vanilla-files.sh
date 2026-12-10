@@ -16,22 +16,6 @@ function get_civ5_assets_dir() {
     done
 }
 
-# Scenario city rosters, as "<scenario id>|<path relative to the assets directory>".
-# The ids match the scenario values used in the data store, so a vanilla file
-# carries the same scenario as the links that reference it. A scenario reuses the
-# base-game engine civilisation slots, so its rows keep the reused slot id.
-CIV5_SCENARIO_ROSTERS=(
-    '1066|DLC/DLC_04/Scenarios/1066Scenario/NewMajorCivCities.xml'
-    'conquestDeluxe|DLC/DLC_07/Scenarios/Conquest of the New World Deluxe/DatabaseUpdates/NewMajorCivCities.xml'
-    'fallOfRome|DLC/Expansion/Scenarios/FallOfRomeScenario/NewMajorCivCities.xml'
-    'korea|DLC/DLC_05/Scenarios/KoreaScenario/NewMajorCivCities.xml'
-    'mongol|DLC/DLC_01/Scenarios/Mongol Scenario/NewMajorCivCities.xml'
-    'newWorld|DLC/DLC_02/Scenarios/NewWorldScenario/NewMajorCivCities.xml'
-    'polynesia|DLC/DLC_03/Scenarios/PolynesiaScenario/NewMajorCivCities.xml'
-    'steampunk|DLC/Expansion/Scenarios/SteampunkScenario/NewMajorCivCities.xml'
-    'wonder|DLC/DLC_06/Scenarios/WonderScenario/NewMajorCivCities.xml'
-)
-
 # Emits "<city key>=<civilisation type>" rows for one civilization city roster.
 # The city-states and the Iroquois, Siamese and Songhai civilisations use their
 # own key family, and the roster tables hold them as ordinary rows.
@@ -43,6 +27,96 @@ function get_civ5_roster_rows() {
     xmlstarlet sel -t \
         -m '//Civilization_CityNames/Row[not(starts-with(CityName, "TXT_KEY_CITYSTATE_"))]' \
         -v 'CityName' -o '=' -v 'CivilizationType' -n < "${ROSTER_FILE}"
+}
+
+# Every file under the assets that defines a Civilization_CityNames table for a
+# major civilisation, other than scenario rosters. City-state rosters use the
+# separate MinorCivilization_CityNames table and are excluded by file name.
+function get_civ5_base_roster_files() {
+    local ASSETS_DIR="${1}"
+
+    grep -rIl --include='*.xml' 'Civilization_CityNames' "${ASSETS_DIR}" | \
+        grep -vi '/scenarios/' | \
+        grep -vi 'minorcivilization\|citystate' | \
+        sort
+}
+
+# Scenario city rosters, as "<scenario id>|<roster file>" rows. The scenario id
+# is derived from the scenario directory name by stripping a trailing "Scenario"
+# and lowercasing the first character, matching the ids used in the data store.
+function get_civ5_scenario_rosters() {
+    local ASSETS_DIR="${1}"
+    local ROSTER_FILE
+    local SCENARIO_DIR
+    local SCENARIO_BASE
+    local SCENARIO_ID
+
+    while IFS= read -r ROSTER_FILE; do
+        SCENARIO_DIR=$(dirname "${ROSTER_FILE}")
+        SCENARIO_BASE=$(basename "${SCENARIO_DIR}")
+
+        # The Conquest Deluxe roster sits in a DatabaseUpdates sub-directory, so
+        # descend to the scenario directory that actually carries the modinfo.
+        if [[ ${SCENARIO_BASE} == 'DatabaseUpdates' ]]; then
+            SCENARIO_DIR=$(dirname "${SCENARIO_DIR}")
+            SCENARIO_BASE=$(basename "${SCENARIO_DIR}")
+        fi
+
+        SCENARIO_ID=$(printf '%s' "${SCENARIO_BASE%Scenario}" | tr -d ' ')
+        SCENARIO_ID=$(printf '%s' "${SCENARIO_ID}" | sed 's/^\(.\)\(.*\)$/\l\1\2/')
+
+        echo "${SCENARIO_ID}|${ROSTER_FILE}"
+    done < <(grep -rIl --include='*.xml' 'Civilization_CityNames' "${ASSETS_DIR}" | \
+                grep -i '/scenarios/' | \
+                grep -i 'newmajorcivcities' | \
+                sort)
+}
+
+# Scenario leader overrides, as "<scenario id>|<leader id>=<civilopedia tag>"
+# rows, taken from the scenario's Leaders/Update blocks.
+function get_civ5_scenario_civilizations() {
+    local ASSETS_DIR="${1}"
+    local CIVILIZATION_FILE
+    local SCENARIO_DIR
+    local SCENARIO_BASE
+    local SCENARIO_ID
+
+    while IFS= read -r CIVILIZATION_FILE; do
+        SCENARIO_DIR=$(dirname "${CIVILIZATION_FILE}")
+        SCENARIO_BASE=$(basename "${SCENARIO_DIR}")
+        SCENARIO_ID=$(printf '%s' "${SCENARIO_BASE%Scenario}" | tr -d ' ' | sed 's/^\(.\)\(.*\)$/\l\1\2/')
+
+        xmlstarlet sel -t -m '//Civilizations/Update[Set/CivilopediaTag]' \
+            -v 'Where/@Type' -o '|' -v 'Set/CivilopediaTag' -n < "${CIVILIZATION_FILE}" | \
+            sed "s/^/${SCENARIO_ID}|/"
+    done < <(find "${ASSETS_DIR}" -ipath '*Scenarios*' -iname 'NewCivilizations.xml' | sort)
+
+    while IFS='|' read -r SCENARIO_ID ROSTER_FILE; do
+        while IFS='=' read -r CITY_KEY CIVILIZATION_ID; do
+            [ -n "${CIVILIZATION_ID}" ] && echo "${SCENARIO_ID}|${CIVILIZATION_ID}|"
+        done < <(get_civ5_roster_rows "${ROSTER_FILE}")
+    done < <(get_civ5_scenario_rosters "${ASSETS_DIR}")
+}
+
+function get_civ5_scenario_leader_overrides() {
+    local ASSETS_DIR="${1}"
+    local CIVILIZATION_FILE
+    local SCENARIO_DIR
+    local SCENARIO_BASE
+    local SCENARIO_ID
+
+    while IFS= read -r CIVILIZATION_FILE; do
+        SCENARIO_DIR=$(dirname "${CIVILIZATION_FILE}")
+        SCENARIO_BASE=$(basename "${SCENARIO_DIR}")
+        SCENARIO_ID=$(printf '%s' "${SCENARIO_BASE%Scenario}" | tr -d ' ')
+        SCENARIO_ID=$(printf '%s' "${SCENARIO_ID}" | sed 's/^\(.\)\(.*\)$/\l\1\2/')
+
+        xmlstarlet sel -t \
+            -m '//Leaders/Update[Set/CivilopediaTag]' \
+            -v 'Where/@Type' -o '=' -v 'Set/CivilopediaTag' -n < "${CIVILIZATION_FILE}" | \
+            grep -v '=$' | \
+            sed "s/^/${SCENARIO_ID}|/"
+    done < <(find "${ASSETS_DIR}" -ipath '*Scenarios*' -iname 'NewCivilizations.xml' | sort)
 }
 
 function update_civ5_city_names_file() {
@@ -87,68 +161,54 @@ function update_civ5_city_names_file() {
 }
 
 function update_civ5_city_owners_file() {
-    local TARGET_FILE="${1}"
+    local TARGET_DIR="${1}"
     local ASSETS_DIR
     ASSETS_DIR=$(get_civ5_assets_dir)
 
     [[ -z "${ASSETS_DIR}" ]] && return
 
-    # Find all Civilization_CityNames rosters: base-game rosters plus every
-    # scenario roster declared in CIV5_SCENARIO_ROSTERS.
-    local CIVILIZATION_FILES=()
-    local CIVILIZATION_FILE
-    while IFS= read -r CIVILIZATION_FILE; do
-        CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
-    done < <(find "${ASSETS_DIR}" -iname '*.xml' | sort)
+    mkdir -p "${TARGET_DIR}/vanilla"
 
-    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
-
-    # Base-game rosters belong to the standard game (empty scenario); scenes
-    # rows carry their own scenario id.
+    local ROSTER_FILE=''
+    local CITY_KEY=''
     local CIVILIZATION_ID=''
-    local CIVILIZATION_ID_FILES=()
-    for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
-        CIVILIZATION_ID_FILES+=("|${CIVILIZATION_FILE}")
-    done
+    local BASE_ROWS=()
 
-    # Scenario rosters carry their own scenario id.
-    local ENTRY=''
-    local SCENARIO_ID=''
-    local SCENARIO_FILE=''
-    for ENTRY in "${CIV5_SCENARIO_ROSTERS[@]}"; do
-        SCENARIO_ID="${ENTRY%%|*}"
-        SCENARIO_FILE="${ASSETS_DIR}/${ENTRY#*|}"
-        [[ -f "${SCENARIO_FILE}" ]] && CIVILIZATION_ID_FILES+=("${SCENARIO_ID}|${SCENARIO_FILE}")
-    done
-
-    local ROWS=()
-    for ENTRY in "${CIVILIZATION_ID_FILES[@]}"; do
-        SCENARIO_ID="${ENTRY%%|*}"
-        CIVILIZATION_FILE="${ENTRY#*|}"
+    while IFS= read -r ROSTER_FILE; do
         while IFS='=' read -r CITY_KEY CIVILIZATION_ID; do
-            [ -z "${CITY_KEY}" ] && continue
+            [ -n "${CITY_KEY}" ] && BASE_ROWS+=("${CITY_KEY}=${CIVILIZATION_ID}")
+        done < <(get_civ5_roster_rows "${ROSTER_FILE}")
+    done < <(get_civ5_base_roster_files "${ASSETS_DIR}")
 
-            if [ -z "${SCENARIO_ID}" ]; then
-                ROWS+=("${CITY_KEY}=${CIVILIZATION_ID}")
-            else
-                ROWS+=("${CITY_KEY}=${CIVILIZATION_ID}=${SCENARIO_ID}")
-            fi
-        done < <(get_civ5_roster_rows "${CIVILIZATION_FILE}")
-    done
+    printf '%s\n' "${BASE_ROWS[@]}" | sort -u > "${TARGET_DIR}/vanilla/city_owners.txt"
 
-    printf '%s\n' "${ROWS[@]}" | sort -u > "${TARGET_FILE}"
+    local SCENARIO_ID=''
+    local SCENARIO_ROWS=()
+    while IFS='|' read -r SCENARIO_ID ROSTER_FILE; do
+        [ -z "${SCENARIO_ID}" ] && continue
 
-    chmod 755 "${TARGET_FILE}"
-    chown "${USER}:${USER}" "${TARGET_FILE}"
-    sed -i 's/\r$//' "${TARGET_FILE}"
+        SCENARIO_ROWS=()
+        while IFS='=' read -r CITY_KEY CIVILIZATION_ID; do
+            [ -n "${CITY_KEY}" ] && SCENARIO_ROWS+=("${CITY_KEY}=${CIVILIZATION_ID}")
+        done < <(get_civ5_roster_rows "${ROSTER_FILE}")
+
+        mkdir -p "${TARGET_DIR}/${SCENARIO_ID}"
+        printf '%s\n' "${SCENARIO_ROWS[@]}" | sort -u > "${TARGET_DIR}/${SCENARIO_ID}/city_owners.txt"
+    done < <(get_civ5_scenario_rosters "${ASSETS_DIR}")
+
+    find "${TARGET_DIR}" -type f -name '*.txt' -exec chmod 755 {} +
+    find "${TARGET_DIR}" -type f -name '*.txt' -exec chown "${USER}:${USER}" {} +
+    find "${TARGET_DIR}" -type f -name '*.txt' -exec sed -i 's/\r$//' {} +
 }
 
-function update_civ5_civilization_names_file() {
-    local TARGET_FILE="${1}"
+function update_civ5_civilization_names_files() {
+    local TARGET_DIR="${1}"
     local ASSETS_DIR
     ASSETS_DIR=$(get_civ5_assets_dir)
 
     [[ -z "${ASSETS_DIR}" ]] && return
+
+    mkdir -p "${TARGET_DIR}/vanilla"
 
     local CIVILIZATION_FILES=()
     local CIVILIZATION_FILE
@@ -156,13 +216,22 @@ function update_civ5_civilization_names_file() {
         CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
     done < <(find "${ASSETS_DIR}" -iname '*.xml' | sort)
 
-    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
-
+    declare -A LOCALISED_TEXT=()
     declare -A CIVILIZATION_DESCRIPTIONS=()
-    declare -A CIVILIZATION_NAMES=()
-    local CIVILIZATION_ID=''
+    declare -A CIVILIZATION_SHORT_DESCRIPTIONS=()
+    declare -A CIVILIZATION_LEADERS=()
+    declare -A LEADER_DESCRIPTIONS=()
     local DESCRIPTION_KEY=''
-    local DISPLAY_NAME=''
+    local DISPLAY_VALUE=''
+    local CIVILIZATION_ID=''
+    local LEADER_ID=''
+
+    while IFS='=' read -r DESCRIPTION_KEY DISPLAY_VALUE; do
+        [ -n "${DESCRIPTION_KEY}" ] && LOCALISED_TEXT["${DESCRIPTION_KEY}"]="${DISPLAY_VALUE}"
+    done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        [[ ${CIVILIZATION_FILE,,} == *'/en_us/'* ]] || continue
+        xmlstarlet sel -t -m '//Row[@Tag]' -v '@Tag' -o '=' -v 'Text' -n < "${CIVILIZATION_FILE}"
+    done | sort -u)
 
     while IFS='=' read -r CIVILIZATION_ID DESCRIPTION_KEY; do
         [ -n "${CIVILIZATION_ID}" ] && CIVILIZATION_DESCRIPTIONS["${CIVILIZATION_ID}"]="${DESCRIPTION_KEY}"
@@ -171,83 +240,215 @@ function update_civ5_civilization_names_file() {
             -v 'Type' -o '=' -v 'Description' -n < "${CIVILIZATION_FILE}"
     done | sort -u)
 
-    while IFS='=' read -r DESCRIPTION_KEY DISPLAY_NAME; do
-        [ -n "${DESCRIPTION_KEY}" ] && CIVILIZATION_NAMES["${DESCRIPTION_KEY}"]="${DISPLAY_NAME}"
+    while IFS='=' read -r CIVILIZATION_ID DESCRIPTION_KEY; do
+        [ -n "${CIVILIZATION_ID}" ] && CIVILIZATION_SHORT_DESCRIPTIONS["${CIVILIZATION_ID}"]="${DESCRIPTION_KEY}"
     done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
-        [[ ${CIVILIZATION_FILE,,} == *'/en_us/'* ]] || continue
-        xmlstarlet sel -t -m '//Row[starts-with(@Tag, "TXT_KEY_CIV_")]' \
-            -v '@Tag' -o '=' -v 'Text' -n < "${CIVILIZATION_FILE}"
+        xmlstarlet sel -t -m '//Civilizations/Row' \
+            -v 'Type' -o '=' -v 'ShortDescription' -n < "${CIVILIZATION_FILE}"
     done | sort -u)
 
+    while IFS='=' read -r CIVILIZATION_ID LEADER_ID; do
+        [ -n "${CIVILIZATION_ID}" ] && CIVILIZATION_LEADERS["${CIVILIZATION_ID}"]="${LEADER_ID}"
+    done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        xmlstarlet sel -t -m '//Civilization_Leaders/Row' \
+            -v 'CivilizationType' -o '=' -v 'LeaderheadType' -n < "${CIVILIZATION_FILE}"
+    done | sort -u)
+
+    while IFS='=' read -r LEADER_ID DESCRIPTION_KEY; do
+        [ -n "${LEADER_ID}" ] && LEADER_DESCRIPTIONS["${LEADER_ID}"]="${DESCRIPTION_KEY}"
+    done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+        xmlstarlet sel -t -m '//Leaders/Row' \
+            -v 'Type' -o '=' -v 'Description' -n < "${CIVILIZATION_FILE}"
+    done | sort -u)
+
+    # Base-game rows are split into separate civilisation and leader files.
+    local BASE_CIVILIZATION_ROWS=()
+    local BASE_LEADER_ROWS=()
     for CIVILIZATION_ID in "${!CIVILIZATION_DESCRIPTIONS[@]}"; do
         DESCRIPTION_KEY="${CIVILIZATION_DESCRIPTIONS[${CIVILIZATION_ID}]}"
-        DISPLAY_NAME="${CIVILIZATION_NAMES[${DESCRIPTION_KEY}]:-${CIVILIZATION_ID}}"
-        echo "${CIVILIZATION_ID}=${DISPLAY_NAME}"
-    done | sort -u > "${TARGET_FILE}"
-
-    chmod 755 "${TARGET_FILE}"
-    chown "${USER}:${USER}" "${TARGET_FILE}"
-    sed -i 's/\r$//' "${TARGET_FILE}"
-}
-
-function update_civ5_civilizations_file() {
-    local TARGET_FILE="${1}"
-    local ASSETS_DIR
-    ASSETS_DIR=$(get_civ5_assets_dir)
-
-    [[ -z "${ASSETS_DIR}" ]] && return
-
-    # Emits "<CIVILIZATION>=<scenario>" rows: base-game civilisations under the
-    # standard game (empty scenario) and scenario civilisations under their own
-    # id, so the same engine slot stays distinct per scenario.
-    local CIVILIZATION_FILES=()
-    local CIVILIZATION_FILE
-    while IFS= read -r CIVILIZATION_FILE; do
-        CIVILIZATION_FILES+=("${CIVILIZATION_FILE}")
-    done < <(find "${ASSETS_DIR}" -iname 'civ5civilization*.xml' | sort)
-
-    [[ ${#CIVILIZATION_FILES[@]} -eq 0 ]] && return
-
-    local SCOPED_CIVILIZATIONS=()
-    for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
-        while IFS= read -r CIVILIZATION_ID; do
-            [[ ${CIVILIZATION_ID} == CIVILIZATION_BARBARIAN ]] && continue
-            [[ ${CIVILIZATION_ID} == CIVILIZATION_MINOR ]] && continue
-            SCOPED_CIVILIZATIONS+=("${CIVILIZATION_ID}=")
-        done < <(xmlstarlet sel -t -m '//Civilizations/Row' -v 'Type' -n < "${CIVILIZATION_FILE}" | grep -E '^CIVILIZATION_[A-Z_0-9]+$')
+        DISPLAY_VALUE="${LOCALISED_TEXT[${DESCRIPTION_KEY}]:-${CIVILIZATION_ID}}"
+        LEADER_ID="${CIVILIZATION_LEADERS[${CIVILIZATION_ID}]:-}"
+        BASE_CIVILIZATION_ROWS+=("${CIVILIZATION_ID}=${DISPLAY_VALUE}")
+        BASE_LEADER_ROWS+=("${CIVILIZATION_ID}=${LOCALISED_TEXT[${LEADER_DESCRIPTIONS[${LEADER_ID}]:-}]:-}")
     done
+    printf '%s\n' "${BASE_CIVILIZATION_ROWS[@]}" | sort -u > "${TARGET_DIR}/vanilla/civilisations.txt"
+    printf '%s\n' "${BASE_LEADER_ROWS[@]}" | sort -u > "${TARGET_DIR}/vanilla/leaders.txt"
 
-    local ENTRY=''
+    # Per-scenario rows: the scenario's leader-overridden civilisations, with the
+    # leader resolved from the scenario's CivilopediaTag column.
     local SCENARIO_ID=''
+    local OVERRIDE_LINE=''
+    local OVERRIDE_PAIR=''
+    local OVERRIDE_LEADER=''
+    local OVERRIDE_TAG=''
+    local OVERRIDE_CIVILIZATION=''
+    local OVERRIDE_NAME=''
+    local CANDIDATE_KEY=''
+    declare -A SCENARIO_ROWS=()
+
+    while IFS= read -r OVERRIDE_LINE; do
+        SCENARIO_ID="${OVERRIDE_LINE%%|*}"
+        OVERRIDE_PAIR="${OVERRIDE_LINE#*|}"
+        OVERRIDE_LEADER="${OVERRIDE_PAIR%%=*}"
+        OVERRIDE_TAG="${OVERRIDE_PAIR#*=}"
+
+        [ -z "${SCENARIO_ID}" ] && continue
+        [ -z "${OVERRIDE_LEADER}" ] && continue
+        [ -z "${OVERRIDE_TAG}" ] && continue
+
+        OVERRIDE_CIVILIZATION=''
+        for CANDIDATE_KEY in "${!CIVILIZATION_LEADERS[@]}"; do
+            if [ "${CIVILIZATION_LEADERS[${CANDIDATE_KEY}]}" = "${OVERRIDE_LEADER}" ]; then
+                OVERRIDE_CIVILIZATION="${CANDIDATE_KEY}"
+                break
+            fi
+        done
+
+        [ -z "${OVERRIDE_CIVILIZATION}" ] && continue
+
+        OVERRIDE_NAME=''
+            for CANDIDATE_KEY in "${OVERRIDE_TAG}_SHORT_DESC" "${OVERRIDE_TAG}_NAME" "${OVERRIDE_TAG}" \
+                             "${OVERRIDE_TAG}_DESC"; do
+            DISPLAY_VALUE="${LOCALISED_TEXT[${CANDIDATE_KEY}]:-}"
+            [[ ${#DISPLAY_VALUE} -gt 60 ]] && DISPLAY_VALUE=''
+            if [ -n "${DISPLAY_VALUE}" ]; then
+                OVERRIDE_NAME="${DISPLAY_VALUE}"
+                break
+            fi
+        done
+
+        [ -z "${OVERRIDE_NAME}" ] && continue
+
+        DESCRIPTION_KEY="${CIVILIZATION_DESCRIPTIONS[${OVERRIDE_CIVILIZATION}]:-}"
+        DISPLAY_VALUE="${LOCALISED_TEXT[${DESCRIPTION_KEY}]:-${OVERRIDE_CIVILIZATION}}"
+
+        SCENARIO_ROWS["${SCENARIO_ID}"]+="${OVERRIDE_CIVILIZATION}=${DISPLAY_VALUE}=${OVERRIDE_NAME}"$'\n'
+    done < <(get_civ5_scenario_leader_overrides "${ASSETS_DIR}")
+
+    # Write one names file for every discovered scenario, including scenarios
+    # whose leaders use the base-game leader name unchanged.
     local SCENARIO_FILE=''
-    local CIVILIZATION_ID=''
+    local SCENARIO_CIVILIZATION_ID=''
+    local SCENARIO_ROWS_TEXT=''
+    local SCENARIO_LEADER_NAME=''
+    local SCENARIO_DISPLAY_NAME=''
+    while IFS='|' read -r SCENARIO_ID SCENARIO_FILE; do
+        [ -z "${SCENARIO_ID}" ] && continue
+        mkdir -p "${TARGET_DIR}/${SCENARIO_ID}"
+        : > "${TARGET_DIR}/${SCENARIO_ID}/civilisations.txt"
+        : > "${TARGET_DIR}/${SCENARIO_ID}/leaders.txt"
 
-    # Scenario civilisations are derived from the scenario roster files, where
-    # the CivilizationType column carries the reused engine slot id.
-    local CITY_KEY=''
-    for ENTRY in "${CIV5_SCENARIO_ROSTERS[@]}"; do
-        SCENARIO_ID="${ENTRY%%|*}"
-        SCENARIO_FILE="${ASSETS_DIR}/${ENTRY#*|}"
+        declare -A SCENARIO_CIVILIZATION_DESCRIPTIONS=()
+        local SCENARIO_DIR=''
+        local SCENARIO_TEXT_PREFIX=''
+        local SCENARIO_TEXT_SQL=''
+        local SCENARIO_NEW_CIVILIZATIONS_FILE
+        SCENARIO_DIR=$(dirname "${SCENARIO_FILE}")
+        SCENARIO_NEW_CIVILIZATIONS_FILE=$(find "${SCENARIO_DIR}" -name 'NewCivilizations.xml' -print -quit)
+        if [ -f "${SCENARIO_NEW_CIVILIZATIONS_FILE}" ]; then
+            while IFS='=' read -r OVERRIDE_CIVILIZATION OVERRIDE_DESCRIPTION; do
+                [ -n "${CIVILIZATION_DESCRIPTIONS[${OVERRIDE_CIVILIZATION}]+x}" ] || continue
+                SCENARIO_CIVILIZATION_DESCRIPTIONS["${OVERRIDE_CIVILIZATION}"]="${OVERRIDE_DESCRIPTION}"
+            done < <(xmlstarlet sel -t -m '//Update[Set/CivilopediaTag]' \
+                -v 'Where/@Type' -o '=' -v 'Set/CivilopediaTag' -n < "${SCENARIO_NEW_CIVILIZATIONS_FILE}")
+        fi
+        # Scenario text rows are rewritten at runtime by the scenario's
+        # ScenarioText.sql, which strips its declared prefix, so a scenario
+        # overrides a base-game localisation key by prefixing it. The prefix is
+        # read from that SQL file and used to index the scenario's own rows
+        # under the resulting key, so a civilisation's ShortDescription can be
+        # resolved to its scenario name.
+        declare -A SCENARIO_LOCALISED_TEXT=()
+        SCENARIO_TEXT_PREFIX=''
+        SCENARIO_TEXT_SQL=$(find "${SCENARIO_DIR}" -maxdepth 2 -name 'ScenarioText.sql' -print -quit 2>/dev/null || true)
+        if [ -f "${SCENARIO_TEXT_SQL}" ]; then
+            SCENARIO_TEXT_PREFIX=$(grep -oP "Replace\(Tag, '\K[^']+" "${SCENARIO_TEXT_SQL}" | head -n 1)
+        fi
+        if [ -n "${SCENARIO_TEXT_PREFIX}" ]; then
+            local SCENARIO_REWRITTEN_TAG=''
+            while IFS='=' read -r SCENARIO_TAG SCENARIO_TEXT; do
+                [ -n "${SCENARIO_TAG}" ] || continue
+                SCENARIO_REWRITTEN_TAG="${SCENARIO_TAG#${SCENARIO_TEXT_PREFIX}}"
+                SCENARIO_LOCALISED_TEXT["TXT_KEY_${SCENARIO_REWRITTEN_TAG}"]="${SCENARIO_TEXT}"
+            done < <(for CIVILIZATION_FILE in "${CIVILIZATION_FILES[@]}"; do
+                [[ ${CIVILIZATION_FILE,,} == *'/en_us/'* || ${CIVILIZATION_FILE,,} == *'/en_us'*/* ]] || continue
+                xmlstarlet sel -t -m "//Row[starts-with(@Tag, '${SCENARIO_TEXT_PREFIX}')]" -v '@Tag' -o '=' -v 'Text' -n < "${CIVILIZATION_FILE}"
+            done)
+        fi
 
-        [ ! -f "${SCENARIO_FILE}" ] && continue
+        # Civilisation ids this scenario touches, collecting the CivilopediaTag
+        # override where the scenario provides one; the roster-only rows are
+        # visited first so a tag-bearing override always wins.
+        declare -A SCENARIO_CIVILIZATION_IDS=()
+        while IFS='|' read -r SCENARIO_CIVILIZATION_ID_FROM_ROSTER SCENARIO_CIVILIZATION_TAG; do
+            [ -n "${SCENARIO_CIVILIZATION_ID_FROM_ROSTER}" ] || continue
+            if [ -z "${SCENARIO_CIVILIZATION_IDS[${SCENARIO_CIVILIZATION_ID_FROM_ROSTER}]+x}" ] || [ -n "${SCENARIO_CIVILIZATION_TAG}" ]; then
+                SCENARIO_CIVILIZATION_IDS["${SCENARIO_CIVILIZATION_ID_FROM_ROSTER}"]="${SCENARIO_CIVILIZATION_TAG}"
+            fi
+        done < <(get_civ5_scenario_civilizations "${ASSETS_DIR}" | \
+                    awk -F'|' -v SCENARIO="${SCENARIO_ID}" '$1 == SCENARIO { print $2 "|" $3 }' | \
+                    sort -t'|' -k1,1 -k2,2)
 
-        while IFS='=' read -r CITY_KEY CIVILIZATION_ID; do
-            [ -n "${CIVILIZATION_ID}" ] && SCOPED_CIVILIZATIONS+=("${CIVILIZATION_ID}=${SCENARIO_ID}")
-        done < <(get_civ5_roster_rows "${SCENARIO_FILE}")
-    done
+        for SCENARIO_CIVILIZATION_ID in "${!SCENARIO_CIVILIZATION_IDS[@]}"; do
+            SCENARIO_CIVILIZATION_TAG="${SCENARIO_CIVILIZATION_IDS[${SCENARIO_CIVILIZATION_ID}]}"
+            DESCRIPTION_KEY="${SCENARIO_CIVILIZATION_DESCRIPTIONS[${SCENARIO_CIVILIZATION_ID}]:-${CIVILIZATION_DESCRIPTIONS[${SCENARIO_CIVILIZATION_ID}]:-}}"
+            SCENARIO_DISPLAY_NAME=''
+            SCENARIO_CIVILIZATION_SUFFIX="${SCENARIO_CIVILIZATION_ID#CIVILIZATION_}"
+            for CANDIDATE_KEY in \
+                "${SCENARIO_TEXT_PREFIX}CIV_${SCENARIO_CIVILIZATION_SUFFIX}_SHORT_DESC" \
+                "${SCENARIO_TEXT_PREFIX}CIV_${SCENARIO_CIVILIZATION_SUFFIX}_DESC" \
+                "${SCENARIO_CIVILIZATION_TAG}_SHORT_DESC" "${SCENARIO_CIVILIZATION_TAG}_DESC" \
+                "${SCENARIO_CIVILIZATION_TAG}" "${DESCRIPTION_KEY}_SHORT_DESC" "${DESCRIPTION_KEY}" \
+                "${CIVILIZATION_SHORT_DESCRIPTIONS[${SCENARIO_CIVILIZATION_ID}]:-}"; do
+                [ -n "${CANDIDATE_KEY}" ] || continue
+                SCENARIO_DISPLAY_NAME="${LOCALISED_TEXT[${CANDIDATE_KEY}]:-}"
+                [[ ${#SCENARIO_DISPLAY_NAME} -gt 60 ]] && SCENARIO_DISPLAY_NAME=''
+                [ -n "${SCENARIO_DISPLAY_NAME}" ] && break
+            done
 
-    printf '%s\n' "${SCOPED_CIVILIZATIONS[@]}" | sort -u > "${TARGET_FILE}"
+            # A scenario-rewritten ShortDescription wins over the base name.
+            SCENARIO_SHORT_DESCRIPTION_KEY="${CIVILIZATION_SHORT_DESCRIPTIONS[${SCENARIO_CIVILIZATION_ID}]:-}"
+            if [ -n "${SCENARIO_SHORT_DESCRIPTION_KEY}" ] && [ -n "${SCENARIO_LOCALISED_TEXT[${SCENARIO_SHORT_DESCRIPTION_KEY}]+x}" ]; then
+                SCENARIO_DISPLAY_NAME="${SCENARIO_LOCALISED_TEXT[${SCENARIO_SHORT_DESCRIPTION_KEY}]}"
+            fi
 
-    chmod 755 "${TARGET_FILE}"
-    chown "${USER}:${USER}" "${TARGET_FILE}"
-    sed -i 's/\r$//' "${TARGET_FILE}"
+            [ -n "${SCENARIO_DISPLAY_NAME}" ] || SCENARIO_DISPLAY_NAME="${SCENARIO_CIVILIZATION_ID}"
+            LEADER_ID="${CIVILIZATION_LEADERS[${SCENARIO_CIVILIZATION_ID}]:-}"
+            SCENARIO_LEADER_NAME="${LOCALISED_TEXT[${LEADER_DESCRIPTIONS[${LEADER_ID}]:-}]:-}"
+
+            SCENARIO_ROWS_TEXT="${SCENARIO_ROWS[${SCENARIO_ID}]:-}"
+            while IFS='=' read -r OVERRIDE_CIVILIZATION _ OVERRIDE_LEADER; do
+                if [ "${OVERRIDE_CIVILIZATION}" = "${SCENARIO_CIVILIZATION_ID}" ] && [ -n "${OVERRIDE_LEADER}" ]; then
+                    SCENARIO_LEADER_NAME="${OVERRIDE_LEADER}"
+                fi
+            done <<< "${SCENARIO_ROWS_TEXT}"
+
+            echo "${SCENARIO_CIVILIZATION_ID}=${SCENARIO_DISPLAY_NAME}" \
+                >> "${TARGET_DIR}/${SCENARIO_ID}/civilisations.txt"
+            echo "${SCENARIO_CIVILIZATION_ID}=${SCENARIO_LEADER_NAME}" \
+                >> "${TARGET_DIR}/${SCENARIO_ID}/leaders.txt"
+        done
+
+        sort -u -o "${TARGET_DIR}/${SCENARIO_ID}/civilisations.txt" \
+            "${TARGET_DIR}/${SCENARIO_ID}/civilisations.txt"
+        sort -u -o "${TARGET_DIR}/${SCENARIO_ID}/leaders.txt" \
+            "${TARGET_DIR}/${SCENARIO_ID}/leaders.txt"
+    done < <(get_civ5_scenario_rosters "${ASSETS_DIR}")
+
+    find "${TARGET_DIR}" -type f -name '*.txt' -exec chmod 755 {} +
+    find "${TARGET_DIR}" -type f -name '*.txt' -exec chown "${USER}:${USER}" {} +
+    find "${TARGET_DIR}" -type f -name '*.txt' -exec sed -i 's/\r$//' {} +
 }
 
 function update_civ5_files() {
-    update_civ5_city_names_file "${CIV5_VANILLA_CITY_NAMES_FILE}"
-    update_civ5_city_owners_file "${CIV5_VANILLA_CITY_OWNERS_FILE}"
-    update_civ5_civilization_names_file "${CIV5_VANILLA_CIVILIZATION_NAMES_FILE}"
-    update_civ5_civilizations_file "${CIV5_VANILLA_CIVILIZATIONS_FILE}"
+    local TARGET_DIR="${VANILLA_FILES_DIR}/Civ5"
+
+    mkdir -p "${TARGET_DIR}/vanilla"
+    find "${TARGET_DIR}" -maxdepth 1 -type f -name '*.txt' -delete
+
+    update_civ5_city_names_file "${TARGET_DIR}/vanilla/city_names.txt"
+    update_civ5_city_owners_file "${TARGET_DIR}"
+    update_civ5_civilization_names_files "${TARGET_DIR}"
 }
 
 function update-vanilla-file() {
@@ -545,6 +746,7 @@ function update_eu5_files() {
     update_eu5_languages_file "${EU5_VANILLA_LANGUAGES_FILE}"
 }
 
+update_civ5_files
 update-vanilla-file \
     "${CK2_LANDED_TITLES_DIR}/landed_titles.txt" \
     "${CK2_VANILLA_LANDED_TITLES_FILE}"
@@ -631,4 +833,3 @@ update-vic3-files 'Vic3' \
     "${Vic3_STATES_DIR}" \
     "${Vic3_CULTURES_DIR}"
 update_eu5_files
-update_civ5_files
