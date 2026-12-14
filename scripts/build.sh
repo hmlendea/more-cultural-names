@@ -177,7 +177,7 @@ build-edition \
 
 build-edition \
     'rt56-more-cultural-names' 'The Road to 56 - More Cultural Names' \
-    'HOI4RT56' '1.16.*' \
+    'HOI4RT56' '1.20.*' \
     --dependency 'The Road to 56'
 
 build-edition \
