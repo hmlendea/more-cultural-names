@@ -235,7 +235,7 @@ Boundary rules:
 
 Paths:
 - [.github/workflows](.github/workflows)
-- [docs](docs)
+- [pages](pages)
 - [README.md](README.md)
 
 Responsibilities:
@@ -245,7 +245,7 @@ Responsibilities:
 
 Boundary rules:
 - Publication workflows consume versioned archives; they neither rebuild release content nor create the required GitHub release assets.
-- Static documentation under [docs](docs) complements distribution channels but does not serve as source input to builds.
+- Static documentation under [pages](pages) complements distribution channels but does not serve as source input to builds.
 
 ## 💾 Data Architecture
 
@@ -292,6 +292,7 @@ flowchart LR
 | `Local Game File System` | Outbound | Linux Steam, workshop, and Paradox paths derived in [scripts/common/paths.sh](scripts/common/paths.sh) | [scripts/update-vanilla-files.sh](scripts/update-vanilla-files.sh) | Some absent single files retain an existing snapshot; unguarded multi-file globs can produce an empty or incomplete target |
 | `GitHub Actions Validation` | Inbound | Master pushes, pull requests, and manual dispatch in [.github/workflows/validate.yml](.github/workflows/validate.yml) | GitHub Actions | Non-empty validation output or `shellcheck` errors fail the corresponding job |
 | `GitHub Actions Build` | Inbound | Master pushes and manual dispatch in [.github/workflows/build.yml](.github/workflows/build.yml) | GitHub Actions | Builds all editions but defines no artefact upload or GitHub release creation step |
+| `GitHub Pages Deploy` | Outbound | Master pushes touching [pages](pages) or manual dispatch in [.github/workflows/pages.yml](.github/workflows/pages.yml) | GitHub Actions | Publishes the static distribution pages in [pages](pages); a failed deployment leaves the previously published site in place |
 | `GitHub Release Asset Hand-Off` | Outbound | `mcn_<GAME>_<VERSION>.zip` assets must exist beneath a `v*.*.*` release tag | External or manual process | Store jobs fail during download when the tag or archive is absent; no in-repository producer closes this hand-off |
 | `Steam Workshop Upload` | Outbound | Tag-triggered matrix publishes 19 configured edition directories with `hmlendea/steam-workshop-update@latest` | [.github/workflows/steam-workshop.yml](.github/workflows/steam-workshop.yml) | A failed matrix job records failure for that edition; jobs are serialised and include a 30-second cooldown |
 | `Nexus Mods Upload` | Outbound | Tag-triggered or manually dispatched matrix publishes all 22 archives with `Nexus-Mods/upload-action@v1.0.0-beta.10` | [.github/workflows/nexus-mods.yml](.github/workflows/nexus-mods.yml) | Download or upload failure terminates that edition's matrix job; jobs are serialised |
@@ -557,11 +558,11 @@ The extension must preserve caller expectations that validation emits actionable
 | Reference snapshots | [vanilla](vanilla) |
 | Edition extras overlays | [extras](extras) |
 | Store and CI workflows | [.github/workflows](.github/workflows) |
-| Static distribution pages | [docs](docs) |
+| Static distribution pages | [pages](pages) |
 | Publication and visual assets | [assets](assets) |
 
 ## 📚 Related Documentation
 
 [README.md](README.md) describes user-facing capabilities, supported games, installation paths, and contribution guidance.
 
-[docs/workshop.html](docs/workshop.html), [docs/nexus.html](docs/nexus.html), and [docs/paradox.html](docs/paradox.html) provide distribution-channel landing pages rather than internal architectural detail.
+[pages/workshop.html](pages/workshop.html), [pages/nexus.html](pages/nexus.html), and [pages/paradox.html](pages/paradox.html) provide distribution-channel landing pages rather than internal architectural detail.
