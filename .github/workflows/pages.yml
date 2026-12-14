@@ -2,10 +2,8 @@ name: GitHub Pages
 
 on:
   push:
-    branches: [ master ]
-    paths:
-      - 'pages/**'
-      - '.github/workflows/pages.yml'
+    branches: ["master"]
+
   workflow_dispatch:
 
 permissions:
@@ -19,22 +17,20 @@ concurrency:
 
 jobs:
   deploy:
+    name: Deploy
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v2
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v3
-
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v2
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: pages
-
+          path: 'pages'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v2
+        uses: actions/deploy-pages@v5
