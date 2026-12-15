@@ -15,6 +15,7 @@ This is a mod for various strategy games that adds new place names based on thei
 - [Compatibility](#-compatibility)
 - [Contributing](#-contributing)
 - [Architecture](#-architecture)
+- [Documentation](#-documentation)
 - [Project Engagement](#-project-engagement)
 - [License](#-license)
 
@@ -88,6 +89,20 @@ You can also:
 ## 🏛️ Architecture
 
 The current repository architecture is documented in [ARCHITECTURE.md](./ARCHITECTURE.md).
+
+## 📚 Documentation
+
+The repository documentation is maintained under [docs/](./docs/INDEX.md) and covers the canonical data model, validation and build automation, release publication, and contributor workflows in depth.
+
+| Resource | Description |
+|----------|-------------|
+| [Documentation index](./docs/INDEX.md) | Master index and navigation for the documentation tree |
+| [Quick start](./docs/quick-start.md) | Prerequisites and first validation/build for newcomers |
+| [Architecture supplement](./docs/architecture.md) | Component-level elaboration of `ARCHITECTURE.md` |
+| [Data model](./docs/data-model.md) | `languages.xml` and `locations.xml` schemas, counts, and relationships |
+| [Build and deployment](./docs/build-and-deployment.md) | Packaging, the external release hand-off, and store publication |
+| [API reference index](./docs/api-reference/INDEX.md) | Script and workflow entry-point reference summary |
+| [Troubleshooting](./docs/troubleshooting.md) | Symptom, cause, and remedy for common failures |
 
 ## 💝 Project Engagement
 
