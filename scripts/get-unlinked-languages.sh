@@ -174,14 +174,38 @@ function getVic3Cultures() {
 
 function getCiv5Civilizations() {
     local GAME_ID="${1}"
-    local CIVILIZATIONS_FILE="${CIV5_VANILLA_CIVILIZATIONS_FILE}"
+    local CIVILIZATIONS_DIR="${VANILLA_FILES_DIR}/Civ5"
+    local CIVILIZATIONS_FILE=''
+    local CIVILIZATION_ID=''
+    local CIVILIZATION_SCENARIO=''
+    local SCENARIO_SEARCH_PATTERN=''
+    local SCENARIO_OUTPUT=''
 
-    [[ -f "${CIVILIZATIONS_FILE}" ]] || return
+    [[ -d "${CIVILIZATIONS_DIR}" ]] || return
 
-    while IFS= read -r CIVILIZATION_ID; do
-        grep -q "<GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>" "${LANGUAGES_FILE}" || \
-            echo "      <GameId game=\"${GAME_ID}\">${CIVILIZATION_ID}</GameId>"
-    done < "${CIVILIZATIONS_FILE}"
+    for CIVILIZATIONS_FILE in "${CIVILIZATIONS_DIR}/vanilla/civilisations.txt" \
+        "${CIVILIZATIONS_DIR}"/*/civilisations.txt; do
+        [ -f "${CIVILIZATIONS_FILE}" ] || continue
+        CIVILIZATION_SCENARIO=''
+        if [[ ${CIVILIZATIONS_FILE} != */vanilla/civilisations.txt ]]; then
+            CIVILIZATION_SCENARIO=$(basename "$(dirname "${CIVILIZATIONS_FILE}")")
+        fi
+
+        while IFS= read -r CIVILIZATION_ID; do
+            [ -n "${CIVILIZATION_ID}" ] || continue
+
+            if [ -z "${CIVILIZATION_SCENARIO}" ]; then
+                SCENARIO_SEARCH_PATTERN='( scenario="vanilla")?'
+                SCENARIO_OUTPUT=' scenario="vanilla"'
+            else
+                SCENARIO_SEARCH_PATTERN=" scenario=\"${CIVILIZATION_SCENARIO}\""
+                SCENARIO_OUTPUT=" scenario=\"${CIVILIZATION_SCENARIO}\""
+            fi
+
+            grep -qE "<GameId game=\"${GAME_ID}\"${SCENARIO_SEARCH_PATTERN}>${CIVILIZATION_ID}</GameId>" "${LANGUAGES_FILE}" || \
+                echo "      <GameId game=\"${GAME_ID}\"${SCENARIO_OUTPUT}>${CIVILIZATION_ID}</GameId>"
+        done < "${CIVILIZATIONS_FILE}"
+    done
 }
 
 function getEu5Languages() {
